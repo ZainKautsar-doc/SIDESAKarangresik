@@ -1,13 +1,783 @@
+import { FormEvent, useEffect, useState } from 'react';
+import {
+  Building2,
+  Loader2,
+  Plus,
+  Save,
+  Trash2,
+  Upload,
+  Users,
+  Wallet,
+} from 'lucide-react';
+import { useToast } from '../../components/common/ToastContext';
+import { VillageLogo } from '../../components/common/VillageLogo';
+import {
+  FALLBACK_APBDES,
+  FALLBACK_DEMOGRAFI,
+  FALLBACK_IDENTITAS,
+  FALLBACK_PROFIL,
+} from '../../data/fallbackData';
+import { supabase } from '../../lib/supabase';
+import type {
+  InfoApbdes,
+  InfoDemografi,
+  InfoDesaKey,
+  InfoIdentitas,
+  InfoProfil,
+} from '../../types/database';
+import { uploadCompressedImage } from '../../utils/storage';
+
+type TabKey = InfoDesaKey;
+
 export function ManageProfilDesaPage() {
+  const { showToast } = useToast();
+  const [activeTab, setActiveTab] = useState<TabKey>('identitas');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const [identitas, setIdentitas] = useState<InfoIdentitas>(FALLBACK_IDENTITAS);
+  const [profil, setProfil] = useState<InfoProfil>(FALLBACK_PROFIL);
+  const [demografi, setDemografi] = useState<InfoDemografi>(FALLBACK_DEMOGRAFI);
+  const [apbdes, setApbdes] = useState<InfoApbdes>(FALLBACK_APBDES);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const { data } = await supabase.from('info_desa').select('key, konten');
+      if (!active) return;
+      if (data) {
+        const map = new Map(data.map((r) => [r.key, r.konten]));
+        if (map.get('identitas')) {
+          setIdentitas({
+            ...FALLBACK_IDENTITAS,
+            ...(map.get('identitas') as Partial<InfoIdentitas>),
+          });
+        }
+        if (map.get('profil')) {
+          setProfil({
+            ...FALLBACK_PROFIL,
+            ...(map.get('profil') as Partial<InfoProfil>),
+          });
+        }
+        if (map.get('demografi')) {
+          setDemografi({
+            ...FALLBACK_DEMOGRAFI,
+            ...(map.get('demografi') as Partial<InfoDemografi>),
+          });
+        }
+        if (map.get('apbdes')) {
+          setApbdes({
+            ...FALLBACK_APBDES,
+            ...(map.get('apbdes') as Partial<InfoApbdes>),
+          });
+        }
+      }
+      setLoading(false);
+    }
+    load();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function saveSection(key: InfoDesaKey, konten: unknown, label: string) {
+    setSaving(true);
+    const { error } = await supabase.from('info_desa').upsert(
+      {
+        key,
+        konten,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'key' }
+    );
+    setSaving(false);
+    if (error) {
+      showToast(`Gagal menyimpan ${label}: ${error.message}`, 'error');
+      return;
+    }
+    showToast(`${label} berhasil diperbarui.`, 'success');
+  }
+
+  async function handleLogoUpload(file: File | undefined) {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const url = await uploadCompressedImage(file, 'desa', 'logo');
+      setIdentitas((prev) => ({ ...prev, logo_url: url }));
+      showToast('Logo desa berhasil diunggah. Klik Simpan untuk menerapkan.', 'success');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Gagal unggah logo', 'error');
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function handleApbdesInfografisUpload(file: File | undefined) {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const url = await uploadCompressedImage(file, 'desa', 'apbdes');
+      setApbdes((prev) => ({ ...prev, infografis_url: url }));
+      showToast('Infografis APBDes berhasil diunggah.', 'success');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Gagal unggah infografis', 'error');
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function handleSubmitIdentitas(e: FormEvent) {
+    e.preventDefault();
+    saveSection('identitas', identitas, 'Identitas & Kontak Desa');
+  }
+
+  function handleSubmitProfil(e: FormEvent) {
+    e.preventDefault();
+    const cleanedProfil: InfoProfil = {
+      ...profil,
+      misi: profil.misi.map((m) => m.trim()).filter(Boolean),
+    };
+    saveSection('profil', cleanedProfil, 'Profil & Visi-Misi Desa');
+  }
+
+  function handleSubmitDemografi(e: FormEvent) {
+    e.preventDefault();
+    saveSection('demografi', demografi, 'Data Demografi Penduduk');
+  }
+
+  function handleSubmitApbdes(e: FormEvent) {
+    e.preventDefault();
+    saveSection('apbdes', apbdes, 'Transparansi APBDes');
+  }
+
+  const tabs: { key: TabKey; label: string; icon: typeof Building2 }[] = [
+    { key: 'identitas', label: 'Identitas & Logo', icon: Building2 },
+    { key: 'profil', label: 'Sejarah & Visi-Misi', icon: Building2 },
+    { key: 'demografi', label: 'Demografi', icon: Users },
+    { key: 'apbdes', label: 'APBDes', icon: Wallet },
+  ];
+
+  if (loading) {
+    return (
+      <div className="flex items-center gap-2 text-sm text-slate-500">
+        <Loader2 className="h-4 w-4 animate-spin text-emerald-700" />
+        Memuat data profil desa...
+      </div>
+    );
+  }
+
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-xl font-bold text-slate-900">
-        Kelola Profil, Demografi & APBDes
-      </h1>
-      <p className="mt-1 text-sm text-slate-600">
-        Form Update-Only untuk Identitas/Logo Desa, Visi-Misi, Sejarah, Demografi,
-        dan APBDes akan dibangun pada Fase 3.
-      </p>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900">
+          Kelola Profil, Demografi & APBDes
+        </h1>
+        <p className="mt-1 text-sm text-slate-600">
+          Perbarui informasi resmi Desa Karangresik (mode Update-Only agar data
+          utama desa tetap aman).
+        </p>
+      </div>
+
+      {/* Tabs */}
+      <div className="flex flex-wrap gap-2">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key)}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+                activeTab === tab.key
+                  ? 'bg-emerald-700 text-white shadow-sm'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tab 1: Identitas & Logo */}
+      {activeTab === 'identitas' && (
+        <form
+          onSubmit={handleSubmitIdentitas}
+          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <div className="flex flex-wrap items-center gap-4 border-b border-slate-100 pb-5">
+            <VillageLogo
+              logoUrl={identitas.logo_url || undefined}
+              disableFetch
+              className="h-16 w-16"
+            />
+            <div>
+              <p className="text-sm font-bold text-slate-900">Logo Resmi Desa</p>
+              <p className="text-xs text-slate-500">
+                Unggah logo desa (PNG/JPG/WebP) atau biarkan kosong untuk logo SVG
+                bawaan.
+              </p>
+              <div className="mt-2 flex items-center gap-2">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                  {uploading ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-700" />
+                  ) : (
+                    <Upload className="h-3.5 w-3.5 text-emerald-700" />
+                  )}
+                  Unggah Logo
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={uploading}
+                    onChange={(e) => handleLogoUpload(e.target.files?.[0])}
+                  />
+                </label>
+                {identitas.logo_url && (
+                  <button
+                    type="button"
+                    onClick={() => setIdentitas({ ...identitas, logo_url: '' })}
+                    className="text-xs font-medium text-red-600 hover:underline"
+                  >
+                    Reset ke default
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Nama Desa
+              </label>
+              <input
+                required
+                value={identitas.nama_desa}
+                onChange={(e) =>
+                  setIdentitas({ ...identitas, nama_desa: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Kecamatan
+              </label>
+              <input
+                value={identitas.kecamatan}
+                onChange={(e) =>
+                  setIdentitas({ ...identitas, kecamatan: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Kabupaten / Kota
+              </label>
+              <input
+                value={identitas.kabupaten}
+                onChange={(e) =>
+                  setIdentitas({ ...identitas, kabupaten: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Email Resmi
+              </label>
+              <input
+                type="email"
+                value={identitas.email}
+                onChange={(e) => setIdentitas({ ...identitas, email: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Telepon Kantor
+              </label>
+              <input
+                value={identitas.telepon}
+                onChange={(e) =>
+                  setIdentitas({ ...identitas, telepon: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Jam Pelayanan
+              </label>
+              <input
+                value={identitas.jam_kerja}
+                onChange={(e) =>
+                  setIdentitas({ ...identitas, jam_kerja: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Alamat Kantor Desa
+              </label>
+              <input
+                value={identitas.alamat}
+                onChange={(e) => setIdentitas({ ...identitas, alamat: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={saving || uploading}
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+            >
+              {saving ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="h-4 w-4" />
+              )}
+              Simpan Identitas
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* Tab 2: Profil, Sejarah & Visi-Misi */}
+      {activeTab === 'profil' && (
+        <form
+          onSubmit={handleSubmitProfil}
+          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Sejarah Singkat Desa
+            </label>
+            <textarea
+              rows={4}
+              value={profil.sejarah}
+              onChange={(e) => setProfil({ ...profil, sejarah: e.target.value })}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Visi Desa
+            </label>
+            <textarea
+              rows={2}
+              value={profil.visi}
+              onChange={(e) => setProfil({ ...profil, visi: e.target.value })}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+            />
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <label className="text-xs font-semibold text-slate-700">
+                Poin-poin Misi Desa
+              </label>
+              <button
+                type="button"
+                onClick={() => setProfil({ ...profil, misi: [...profil.misi, ''] })}
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-800"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Tambah Misi
+              </button>
+            </div>
+            <div className="space-y-2">
+              {profil.misi.map((item, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <input
+                    value={item}
+                    onChange={(e) => {
+                      const next = [...profil.misi];
+                      next[idx] = e.target.value;
+                      setProfil({ ...profil, misi: next });
+                    }}
+                    className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setProfil({
+                        ...profil,
+                        misi: profil.misi.filter((_, i) => i !== idx),
+                      })
+                    }
+                    className="rounded-lg p-1.5 text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Luas Wilayah
+              </label>
+              <input
+                value={profil.luas_wilayah}
+                onChange={(e) => setProfil({ ...profil, luas_wilayah: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Batas Utara
+              </label>
+              <input
+                value={profil.batas_utara}
+                onChange={(e) => setProfil({ ...profil, batas_utara: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Batas Selatan
+              </label>
+              <input
+                value={profil.batas_selatan}
+                onChange={(e) =>
+                  setProfil({ ...profil, batas_selatan: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Batas Timur
+              </label>
+              <input
+                value={profil.batas_timur}
+                onChange={(e) => setProfil({ ...profil, batas_timur: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Batas Barat
+              </label>
+              <input
+                value={profil.batas_barat}
+                onChange={(e) => setProfil({ ...profil, batas_barat: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+            >
+              {saving ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="h-4 w-4" />
+              )}
+              Simpan Profil
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* Tab 3: Demografi */}
+      {activeTab === 'demografi' && (
+        <form
+          onSubmit={handleSubmitDemografi}
+          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Tahun Data
+              </label>
+              <input
+                value={demografi.tahun}
+                onChange={(e) => setDemografi({ ...demografi, tahun: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Total Penduduk
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={demografi.total_penduduk}
+                onChange={(e) =>
+                  setDemografi({
+                    ...demografi,
+                    total_penduduk: Number(e.target.value) || 0,
+                  })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Total KK
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={demografi.total_kk}
+                onChange={(e) =>
+                  setDemografi({
+                    ...demografi,
+                    total_kk: Number(e.target.value) || 0,
+                  })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Laki-laki
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={demografi.laki_laki}
+                onChange={(e) =>
+                  setDemografi({
+                    ...demografi,
+                    laki_laki: Number(e.target.value) || 0,
+                  })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Perempuan
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={demografi.perempuan}
+                onChange={(e) =>
+                  setDemografi({
+                    ...demografi,
+                    perempuan: Number(e.target.value) || 0,
+                  })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <label className="text-xs font-semibold text-slate-700">
+                Sebaran Penduduk per Dusun
+              </label>
+              <button
+                type="button"
+                onClick={() =>
+                  setDemografi({
+                    ...demografi,
+                    dusun: [...demografi.dusun, { nama: '', jumlah: 0 }],
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-800"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Tambah Dusun
+              </button>
+            </div>
+            <div className="space-y-2">
+              {demografi.dusun.map((d, idx) => (
+                <div key={idx} className="grid grid-cols-12 gap-2">
+                  <input
+                    placeholder="Nama Dusun"
+                    value={d.nama}
+                    onChange={(e) => {
+                      const next = [...demografi.dusun];
+                      next[idx] = { ...next[idx], nama: e.target.value };
+                      setDemografi({ ...demografi, dusun: next });
+                    }}
+                    className="col-span-7 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    placeholder="Jumlah"
+                    value={d.jumlah}
+                    onChange={(e) => {
+                      const next = [...demografi.dusun];
+                      next[idx] = {
+                        ...next[idx],
+                        jumlah: Number(e.target.value) || 0,
+                      };
+                      setDemografi({ ...demografi, dusun: next });
+                    }}
+                    className="col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDemografi({
+                        ...demografi,
+                        dusun: demografi.dusun.filter((_, i) => i !== idx),
+                      })
+                    }
+                    className="col-span-1 flex items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+            >
+              {saving ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="h-4 w-4" />
+              )}
+              Simpan Demografi
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* Tab 4: APBDes */}
+      {activeTab === 'apbdes' && (
+        <form
+          onSubmit={handleSubmitApbdes}
+          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Tahun Anggaran
+              </label>
+              <input
+                value={apbdes.tahun}
+                onChange={(e) => setApbdes({ ...apbdes, tahun: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Pendapatan Desa (Rp)
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={apbdes.pendapatan}
+                onChange={(e) =>
+                  setApbdes({ ...apbdes, pendapatan: Number(e.target.value) || 0 })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Belanja Desa (Rp)
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={apbdes.belanja}
+                onChange={(e) =>
+                  setApbdes({ ...apbdes, belanja: Number(e.target.value) || 0 })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Pembiayaan / SilPA (Rp)
+              </label>
+              <input
+                type="number"
+                value={apbdes.pembiayaan}
+                onChange={(e) =>
+                  setApbdes({ ...apbdes, pembiayaan: Number(e.target.value) || 0 })
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Gambar Infografis APBDes (opsional, otomatis dikompres)
+            </label>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                {uploading ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-emerald-700" />
+                ) : (
+                  <Upload className="h-4 w-4 text-emerald-700" />
+                )}
+                Unggah Infografis
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  disabled={uploading}
+                  onChange={(e) => handleApbdesInfografisUpload(e.target.files?.[0])}
+                />
+              </label>
+              {apbdes.infografis_url && (
+                <button
+                  type="button"
+                  onClick={() => setApbdes({ ...apbdes, infografis_url: '' })}
+                  className="text-xs font-medium text-red-600 hover:underline"
+                >
+                  Hapus Infografis
+                </button>
+              )}
+            </div>
+            {apbdes.infografis_url && (
+              <img
+                src={apbdes.infografis_url}
+                alt="Preview Infografis APBDes"
+                className="mt-3 max-h-64 rounded-xl border border-slate-200 object-contain"
+              />
+            )}
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={saving || uploading}
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+            >
+              {saving ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="h-4 w-4" />
+              )}
+              Simpan APBDes
+            </button>
+          </div>
+        </form>
+      )}
     </div>
   );
 }

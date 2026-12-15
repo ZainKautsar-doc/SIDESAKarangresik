@@ -1,0 +1,242 @@
+-- ============================================================================
+-- SIDESA KARANGRESIK — Data Dummy Awal (Seed Data)
+-- Jalankan file ini di Supabase SQL Editor SETELAH menjalankan database/schema.sql
+-- ============================================================================
+
+-- 1. Update info_desa dengan data awal yang realistis
+INSERT INTO info_desa (key, konten, updated_at) VALUES
+(
+  'identitas',
+  '{
+    "nama_desa": "Desa Karangresik",
+    "kecamatan": "Kecamatan Cipedes",
+    "kabupaten": "Kota Tasikmalaya",
+    "alamat": "Jl. Raya Karangresik No. 12, Karangresik, Tasikmalaya",
+    "email": "pemdes@karangresik.desa.id",
+    "telepon": "(0265) 334512",
+    "jam_kerja": "Senin - Jumat, 08.00 - 15.00 WIB",
+    "logo_url": ""
+  }'::jsonb,
+  now()
+),
+(
+  'profil',
+  '{
+    "sejarah": "Desa Karangresik merupakan wilayah yang tumbuh di tepian aliran Sungai Citanduy dengan sejarah panjang sebagai sentra pertanian, kerajinan, dan perdagangan rakyat. Nama Karangresik berasal dari kata Karang (pekarangan/wilayah) dan Resik (bersih dan asri), yang mencerminkan semangat gotong royong masyarakat dalam menjaga lingkungan serta kerukunan warga.",
+    "visi": "Terwujudnya Desa Karangresik yang Maju, Mandiri, Transparan, dan Sejahtera Berbasis Pemberdayaan Masyarakat dan Digitalisasi Layanan.",
+    "misi": [
+      "Meningkatkan kualitas dan kecepatan pelayanan administrasi publik berbasis sistem informasi digital.",
+      "Mendorong pertumbuhan ekonomi kerakyatan melalui penguatan daya saing UMKM dan produk unggulan lokal.",
+      "Mewujudkan tata kelola pemerintahan desa yang transparan, akuntabel, dan partisipatif.",
+      "Meningkatkan kualitas infrastruktur lingkungan, pendidikan, serta kesehatan masyarakat secara merata."
+    ],
+    "luas_wilayah": "412,5 Ha",
+    "batas_utara": "Sungai Citanduy / Kab. Ciamis",
+    "batas_selatan": "Kelurahan Sukamanah",
+    "batas_timur": "Desa Cikoneng",
+    "batas_barat": "Kelurahan Nagarasari"
+  }'::jsonb,
+  now()
+),
+(
+  'demografi',
+  '{
+    "tahun": "2026",
+    "total_penduduk": 4862,
+    "total_kk": 1495,
+    "laki_laki": 2458,
+    "perempuan": 2404,
+    "dusun": [
+      {"nama": "Dusun Karangresik Krajan", "jumlah": 1340},
+      {"nama": "Dusun Sukamaju", "jumlah": 1195},
+      {"nama": "Dusun Sindangsari", "jumlah": 1212},
+      {"nama": "Dusun Mekarwangi", "jumlah": 1115}
+    ]
+  }'::jsonb,
+  now()
+),
+(
+  'apbdes',
+  '{
+    "tahun": "2026",
+    "pendapatan": 1845000000,
+    "belanja": 1792500000,
+    "pembiayaan": 52500000,
+    "infografis_url": ""
+  }'::jsonb,
+  now()
+)
+ON CONFLICT (key) DO UPDATE SET
+  konten = EXCLUDED.konten,
+  updated_at = now();
+
+-- 2. Seed Perangkat Desa
+INSERT INTO perangkat_desa (nama, jabatan, urutan, foto_url) VALUES
+  ('H. Ahmad Hidayat, S.IP', 'Kepala Desa', 1, NULL),
+  ('Dedi Kurniawan, S.E', 'Sekretaris Desa', 2, NULL),
+  ('Siti Rohmah, S.Pd', 'Kaur Keuangan', 3, NULL),
+  ('Rudi Hartono', 'Kaur Tata Usaha & Umum', 4, NULL),
+  ('Asep Saepudin', 'Kasi Pemerintahan', 5, NULL),
+  ('Nengsih Rahayu', 'Kasi Kesejahteraan & Pelayanan', 6, NULL);
+
+-- 3. Seed Layanan Surat Administrasi
+INSERT INTO layanan_surat (nama_surat, deskripsi, persyaratan, alur, estimasi_waktu) VALUES
+(
+  'Surat Keterangan Usaha (SKU)',
+  'Surat keterangan resmi untuk warga yang memiliki usaha mikro/kecil sebagai syarat pengajuan permodalan, KUR, atau izin usaha.',
+  ARRAY['Fotokopi KTP Pemohon (1 lembar)', 'Fotokopi Kartu Keluarga (1 lembar)', 'Surat Pengantar RT/RW setempat', 'Foto lokasi/tempat usaha (opsional)'],
+  'Bawa berkas ke loket pelayanan Kantor Desa -> Verifikasi data oleh Kasi Pelayanan -> Penandatanganan Kepala Desa -> Surat siap diambil.',
+  '1 Hari Kerja'
+),
+(
+  'Surat Keterangan Domisili',
+  'Menerangkan alamat tempat tinggal resmi warga atau badan usaha yang berdomisili di wilayah Desa Karangresik.',
+  ARRAY['Fotokopi KTP Pemohon', 'Fotokopi Kartu Keluarga', 'Surat Pengantar RT/RW'],
+  'Serahkan berkas di Kantor Desa -> Petugas memeriksa kesesuaian data kependudukan -> Cetak dan pengesahan surat.',
+  '30 Menit - 1 Hari Kerja'
+),
+(
+  'Surat Pengantar Pembuatan KTP / KK',
+  'Surat pengantar dari pemerintah desa untuk pengurusan perekaman e-KTP baru, pembaruan Kartu Keluarga, atau penggantian dokumen hilang.',
+  ARRAY['Fotokopi Kartu Keluarga lama (untuk perubahan data)', 'Surat Pengantar RT/RW', 'Surat Kehilangan dari Kepolisian (khusus dokumen hilang)', 'Fotokopi Buku Nikah / Akta Kelahiran (jika ada penambahan anggota)'],
+  'Datang ke Kantor Desa dengan berkas lengkap -> Pengisian formulir F-1.02 -> Pengesahan Kepala Desa -> Lanjut ke Kecamatan/Disdukcapil.',
+  '1 Hari Kerja'
+),
+(
+  'Surat Keterangan Tidak Mampu (SKTM)',
+  'Surat keterangan bagi warga kurang mampu untuk keperluan keringanan biaya pendidikan, beasiswa, atau layanan kesehatan.',
+  ARRAY['Fotokopi KTP Pemohon / Orang Tua', 'Fotokopi Kartu Keluarga', 'Surat Pengantar RT/RW diketahui Kepala Dusun'],
+  'Pengajuan di loket pelayanan -> Verifikasi DTKS / data warga -> Penandatanganan Kepala Desa.',
+  '1 Hari Kerja'
+),
+(
+  'Surat Keterangan Kelahiran / Kematian',
+  'Surat pengantar desa sebagai dasar penerbitan Akta Kelahiran atau Akta Kematian di Disdukcapil.',
+  ARRAY['Surat Keterangan Lahir dari Bidan/RS atau Surat Keterangan Kematian', 'Fotokopi KTP Orang Tua / Pelapor & 2 Saksi', 'Fotokopi Kartu Keluarga', 'Fotokopi Buku Nikah (untuk kelahiran)'],
+  'Serahkan berkas ke Kasi Pemerintahan -> Input data register desa -> Pengesahan Kepala Desa.',
+  '1 Hari Kerja'
+);
+
+-- 4. Seed Direktori UMKM
+INSERT INTO umkm (nama_usaha, pemilik, kategori, deskripsi, daftar_produk, kisaran_harga, jam_buka, no_wa, dusun, lat, lng, foto_url) VALUES
+(
+  'Warung Nasi Tutug Oncom Bu Cicih',
+  'Ibu Cicih Kurniasih',
+  'Kuliner',
+  'Menyajikan nasi tutug oncom khas Sunda dengan sambal goang dadakan, ayam goreng kampung, dan aneka pepes hangat setiap hari.',
+  'Nasi Tutug Oncom Komplit, Pepes Ikan Mas, Ayam Kampung Goreng, Teh Tawar Hangat',
+  'Rp 15.000 - Rp 30.000',
+  'Setiap Hari, 07.00 - 16.00 WIB',
+  '6281234567801',
+  'Dusun Karangresik Krajan',
+  -7.304210,
+  108.229450,
+  NULL
+),
+(
+  'Keripik Singkong & Sale Pisang Berkah',
+  'Bapak Ujang Suryana',
+  'Kuliner',
+  'Produksi rumahan oleh-oleh khas desa berbahan singkong dan pisang pilihan tanpa bahan pengawet. Menerima pesanan eceran maupun grosir.',
+  'Keripik Singkong Balado, Keripik Original, Sale Pisang Gulung, Keripik Talas',
+  'Rp 10.000 - Rp 45.000',
+  'Senin - Sabtu, 08.00 - 17.00 WIB',
+  '6281234567802',
+  'Dusun Sukamaju',
+  -7.306120,
+  108.232180,
+  NULL
+),
+(
+  'Anyaman Bambu & Mendong Karya Mandiri',
+  'Ibu Tuti Herawati',
+  'Kerajinan',
+  'Kerajinan tangan khas pengrajin lokal berupa besek bambu, tas mendong, tudung saji, dan dekorasi rumah bernuansa natural.',
+  'Besek Bambu Hampers, Tas Anyaman Mendong, Keranjang Laundry, Tudung Saji',
+  'Rp 12.000 - Rp 120.000',
+  'Senin - Sabtu, 08.00 - 16.30 WIB',
+  '6281234567803',
+  'Dusun Sindangsari',
+  -7.302890,
+  108.234120,
+  NULL
+),
+(
+  'Toko Kelontong & Sembako Barokah',
+  'Bapak Hendra Wijaya',
+  'Kelontong',
+  'Menyediakan kebutuhan pokok harian, beras lokal Karangresik, gas LPG 3kg, air galon, serta layanan antar gratis sekitar dusun.',
+  'Beras Lokal 5kg/10kg, Minyak Goreng, Telur Ayam, Gas LPG, Air Galon',
+  'Rp 5.000 - Rp 150.000',
+  'Setiap Hari, 06.00 - 21.00 WIB',
+  '6281234567804',
+  'Dusun Mekarwangi',
+  -7.307540,
+  108.227910,
+  NULL
+),
+(
+  'Bengkel Motor & Las Listrik Kang Dani',
+  'Dani Ramdani',
+  'Jasa',
+  'Melayani servis berkala sepeda motor, ganti oli, tambal ban tubeless, serta pembuatan pagar dan kanopi besi.',
+  'Servis Ringan Motor, Ganti Oli & Sparepart, Tambal Ban, Jasa Las Pagar/Teralis',
+  'Rp 15.000 - Rp 250.000',
+  'Senin - Minggu, 08.00 - 17.30 WIB',
+  '6281234567805',
+  'Dusun Karangresik Krajan',
+  -7.305320,
+  108.230890,
+  NULL
+);
+
+-- 5. Seed Fasilitas Umum (Fasum)
+INSERT INTO fasum (nama, kategori, dusun, alamat, lat, lng) VALUES
+  ('Kantor Kepala Desa Karangresik', 'Pemerintahan', 'Dusun Karangresik Krajan', 'Jl. Raya Karangresik No. 12', -7.304850, 108.230150),
+  ('Masjid Jami Al-Ikhlas Karangresik', 'Ibadah', 'Dusun Karangresik Krajan', 'Jl. Masjid Jami RT 02 RW 01', -7.304410, 108.230520),
+  ('SDN 1 Karangresik', 'Pendidikan', 'Dusun Sukamaju', 'Jl. Pendidikan No. 5', -7.305980, 108.231450),
+  ('Puskesmas Pembantu (Pustu) Karangresik', 'Kesehatan', 'Dusun Sindangsari', 'Jl. Kesehatan RT 01 RW 03', -7.303620, 108.232890),
+  ('Lapangan Olahraga Karangresik', 'Olahraga', 'Dusun Mekarwangi', 'Kompleks Pemuda Desa Karangresik', -7.306920, 108.228760);
+
+-- 6. Seed Berita & Kegiatan
+INSERT INTO berita (judul, slug, kategori, konten, gambar_url, is_published, created_at) VALUES
+(
+  'Peluncuran Portal Digital SIDESA Karangresik untuk Kemudahan Layanan Warga',
+  'peluncuran-portal-digital-sidesa-karangresik',
+  'Pengumuman',
+  'Pemerintah Desa Karangresik secara resmi meluncurkan Sistem Informasi Digital Desa (SIDESA KARANGRESIK) sebagai upaya modernisasi pelayanan publik dan transparansi informasi desa.
+
+Melalui portal ini, warga dapat memeriksa persyaratan pembuatan surat administrasi sebelum datang ke Kantor Desa, melihat peta interaktif fasilitas umum, memantau ringkasan APBDes, serta mempromosikan produk UMKM lokal yang terhubung langsung ke WhatsApp pelaku usaha.
+
+Kepala Desa Karangresik berharap kehadiran SIDESA dapat mempercepat arus informasi antara pemerintah desa dan masyarakat serta membuka peluang pasar lebih luas bagi para pelaku usaha mikro di seluruh dusun.',
+  NULL,
+  true,
+  now() - interval '2 days'
+),
+(
+  'Kerja Bakti Massal Jumat Bersih & Normalisasi Saluran Irigasi Dusun Sukamaju',
+  'kerja-bakti-massal-jumat-bersih-dusun-sukamaju',
+  'Kegiatan',
+  'Ratusan warga Dusun Sukamaju bersama perangkat desa dan karang taruna melaksanakan kegiatan Jumat Bersih dengan fokus pembersihan saluran irigasi pertanian serta pemangkasan ranting pohon di sepanjang jalan desa.
+
+Kegiatan ini bertujuan menjaga kelancaran aliran air menuju area persawahan warga sekaligus mengantisipasi genangan air saat curah hujan meningkat.
+
+Antusiasme warga terlihat sejak pukul 07.00 WIB. Setelah kegiatan selesai, warga berkumpul di balai dusun untuk ramah tamah dan membahas jadwal ronda malam bulanan.',
+  NULL,
+  true,
+  now() - interval '6 days'
+),
+(
+  'Pelatihan Pemasaran Digital dan Foto Produk bagi Pelaku UMKM Karangresik',
+  'pelatihan-pemasaran-digital-umkm-karangresik',
+  'Ekonomi',
+  'Sebanyak 35 pelaku UMKM dari empat dusun di Desa Karangresik mengikuti pelatihan pemasaran digital dan teknik pengambilan foto produk menggunakan ponsel pintar yang digelar di Aula Kantor Desa.
+
+Para peserta dibimbing cara membuat katalog produk yang menarik, menentukan harga jual yang kompetitif, serta memanfaatkan fitur katalog UMKM di website SIDESA KARANGRESIK untuk menerima pesanan langsung melalui WhatsApp.
+
+Ke depan, pemerintah desa berkomitmen melakukan pendampingan berkala termasuk pengurusan Nomor Induk Berusaha (NIB) dan sertifikasi halal bagi produk kuliner lokal.',
+  NULL,
+  true,
+  now() - interval '12 days'
+)
+ON CONFLICT (slug) DO NOTHING;

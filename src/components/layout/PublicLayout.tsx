@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { Lock, Menu, X } from 'lucide-react';
+import { fetchInfoDesa } from '../../lib/publicData';
+import type { InfoIdentitas } from '../../types/database';
 import { VillageLogo } from '../common/VillageLogo';
 
 const navItems = [
@@ -14,6 +16,17 @@ const navItems = [
 
 export function PublicLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [identitas, setIdentitas] = useState<InfoIdentitas | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchInfoDesa('identitas').then((data) => {
+      if (active) setIdentitas(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
@@ -21,7 +34,10 @@ export function PublicLayout() {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-3">
-            <VillageLogo className="h-10 w-10 shrink-0" />
+            <VillageLogo
+              logoUrl={identitas?.logo_url || undefined}
+              className="h-10 w-10 shrink-0"
+            />
             <div className="leading-tight">
               <span className="block text-base font-bold tracking-tight text-emerald-800">
                 SIDESA KARANGRESIK
@@ -103,9 +119,14 @@ export function PublicLayout() {
           <div className="grid gap-8 md:grid-cols-3">
             <div>
               <div className="flex items-center gap-3">
-                <VillageLogo className="h-9 w-9 shrink-0" />
+                <VillageLogo
+                  logoUrl={identitas?.logo_url || undefined}
+                  className="h-9 w-9 shrink-0"
+                />
                 <div>
-                  <p className="font-bold text-white">SIDESA KARANGRESIK</p>
+                  <p className="font-bold text-white">
+                    {identitas?.nama_desa || 'SIDESA KARANGRESIK'}
+                  </p>
                   <p className="text-xs text-slate-400">
                     Portal Resmi Informasi & Layanan Desa
                   </p>
@@ -141,22 +162,33 @@ export function PublicLayout() {
                 Kontak Kantor Desa
               </h3>
               <p className="mt-3 text-sm text-slate-400">
-                Jl. Raya Desa Karangresik No. 1
+                {identitas?.alamat || 'Jl. Raya Desa Karangresik No. 1'}
               </p>
+              {identitas?.email && (
+                <p className="mt-1 text-sm text-slate-400">
+                  Email: {identitas.email}
+                </p>
+              )}
+              {identitas?.telepon && identitas.telepon !== '-' && (
+                <p className="mt-1 text-sm text-slate-400">
+                  Telp: {identitas.telepon}
+                </p>
+              )}
               <p className="mt-1 text-sm text-slate-400">
-                Jam Pelayanan: Senin - Jumat, 08.00 - 15.00 WIB
+                Jam Pelayanan: {identitas?.jam_kerja || 'Senin - Jumat, 08.00 - 15.00 WIB'}
               </p>
             </div>
           </div>
 
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
             <p>
-              &copy; {new Date().getFullYear()} Pemerintah Desa Karangresik. Seluruh
-              hak cipta dilindungi.
+              &copy; {new Date().getFullYear()} Pemerintah{' '}
+              {identitas?.nama_desa || 'Desa Karangresik'}. Seluruh hak cipta
+              dilindungi.
             </p>
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 text-slate-500 transition-colors hover:text-slate-300"
+              className="inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-emerald-400"
             >
               <Lock className="h-3.5 w-3.5" />
               Portal Perangkat Desa

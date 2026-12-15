@@ -1,0 +1,373 @@
+import type {
+  Berita,
+  Fasum,
+  InfoApbdes,
+  InfoDemografi,
+  InfoIdentitas,
+  InfoProfil,
+  LayananSurat,
+  PerangkatDesa,
+  Umkm,
+} from '../types/database';
+
+export const FALLBACK_IDENTITAS: InfoIdentitas = {
+  nama_desa: 'Desa Karangresik',
+  kecamatan: 'Kecamatan Cipedes',
+  kabupaten: 'Kota Tasikmalaya',
+  alamat: 'Jl. Raya Karangresik No. 12, Karangresik, Tasikmalaya',
+  email: 'pemdes@karangresik.desa.id',
+  telepon: '(0265) 334512',
+  jam_kerja: 'Senin - Jumat, 08.00 - 15.00 WIB',
+  logo_url: '',
+};
+
+export const FALLBACK_PROFIL: InfoProfil = {
+  sejarah:
+    'Desa Karangresik merupakan wilayah yang tumbuh di tepian aliran Sungai Citanduy dengan sejarah panjang sebagai sentra pertanian, kerajinan, dan perdagangan rakyat. Nama Karangresik berasal dari kata Karang (pekarangan/wilayah) dan Resik (bersih dan asri), yang mencerminkan semangat gotong royong masyarakat dalam menjaga lingkungan serta kerukunan warga.',
+  visi: 'Terwujudnya Desa Karangresik yang Maju, Mandiri, Transparan, dan Sejahtera Berbasis Pemberdayaan Masyarakat dan Digitalisasi Layanan.',
+  misi: [
+    'Meningkatkan kualitas dan kecepatan pelayanan administrasi publik berbasis sistem informasi digital.',
+    'Mendorong pertumbuhan ekonomi kerakyatan melalui penguatan daya saing UMKM dan produk unggulan lokal.',
+    'Mewujudkan tata kelola pemerintahan desa yang transparan, akuntabel, dan partisipatif.',
+    'Meningkatkan kualitas infrastruktur lingkungan, pendidikan, serta kesehatan masyarakat secara merata.',
+  ],
+  luas_wilayah: '412,5 Ha',
+  batas_utara: 'Sungai Citanduy / Kab. Ciamis',
+  batas_selatan: 'Kelurahan Sukamanah',
+  batas_timur: 'Desa Cikoneng',
+  batas_barat: 'Kelurahan Nagarasari',
+};
+
+export const FALLBACK_DEMOGRAFI: InfoDemografi = {
+  tahun: '2026',
+  total_penduduk: 4862,
+  total_kk: 1495,
+  laki_laki: 2458,
+  perempuan: 2404,
+  dusun: [
+    { nama: 'Dusun Karangresik Krajan', jumlah: 1340 },
+    { nama: 'Dusun Sukamaju', jumlah: 1195 },
+    { nama: 'Dusun Sindangsari', jumlah: 1212 },
+    { nama: 'Dusun Mekarwangi', jumlah: 1115 },
+  ],
+};
+
+export const FALLBACK_APBDES: InfoApbdes = {
+  tahun: '2026',
+  pendapatan: 1845000000,
+  belanja: 1792500000,
+  pembiayaan: 52500000,
+  infografis_url: '',
+};
+
+export const FALLBACK_PERANGKAT: PerangkatDesa[] = [
+  {
+    id: 'fallback-perangkat-1',
+    nama: 'H. Ahmad Hidayat, S.IP',
+    jabatan: 'Kepala Desa',
+    urutan: 1,
+    foto_url: null,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-perangkat-2',
+    nama: 'Dedi Kurniawan, S.E',
+    jabatan: 'Sekretaris Desa',
+    urutan: 2,
+    foto_url: null,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-perangkat-3',
+    nama: 'Siti Rohmah, S.Pd',
+    jabatan: 'Kaur Keuangan',
+    urutan: 3,
+    foto_url: null,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-perangkat-4',
+    nama: 'Rudi Hartono',
+    jabatan: 'Kaur Tata Usaha & Umum',
+    urutan: 4,
+    foto_url: null,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-perangkat-5',
+    nama: 'Asep Saepudin',
+    jabatan: 'Kasi Pemerintahan',
+    urutan: 5,
+    foto_url: null,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-perangkat-6',
+    nama: 'Nengsih Rahayu',
+    jabatan: 'Kasi Kesejahteraan & Pelayanan',
+    urutan: 6,
+    foto_url: null,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+];
+
+export const FALLBACK_UMKM: Umkm[] = [
+  {
+    id: 'fallback-umkm-1',
+    nama_usaha: 'Warung Nasi Tutug Oncom Bu Cicih',
+    pemilik: 'Ibu Cicih Kurniasih',
+    kategori: 'Kuliner',
+    deskripsi:
+      'Menyajikan nasi tutug oncom khas Sunda dengan sambal goang dadakan, ayam goreng kampung, dan aneka pepes hangat setiap hari.',
+    daftar_produk:
+      'Nasi Tutug Oncom Komplit, Pepes Ikan Mas, Ayam Kampung Goreng, Teh Tawar Hangat',
+    kisaran_harga: 'Rp 15.000 - Rp 30.000',
+    jam_buka: 'Setiap Hari, 07.00 - 16.00 WIB',
+    no_wa: '6281234567801',
+    dusun: 'Dusun Karangresik Krajan',
+    lat: -7.30421,
+    lng: 108.22945,
+    foto_url: null,
+    created_at: '2026-01-10T00:00:00Z',
+  },
+  {
+    id: 'fallback-umkm-2',
+    nama_usaha: 'Keripik Singkong & Sale Pisang Berkah',
+    pemilik: 'Bapak Ujang Suryana',
+    kategori: 'Kuliner',
+    deskripsi:
+      'Produksi rumahan oleh-oleh khas desa berbahan singkong dan pisang pilihan tanpa bahan pengawet. Menerima pesanan eceran maupun grosir.',
+    daftar_produk:
+      'Keripik Singkong Balado, Keripik Original, Sale Pisang Gulung, Keripik Talas',
+    kisaran_harga: 'Rp 10.000 - Rp 45.000',
+    jam_buka: 'Senin - Sabtu, 08.00 - 17.00 WIB',
+    no_wa: '6281234567802',
+    dusun: 'Dusun Sukamaju',
+    lat: -7.30612,
+    lng: 108.23218,
+    foto_url: null,
+    created_at: '2026-01-11T00:00:00Z',
+  },
+  {
+    id: 'fallback-umkm-3',
+    nama_usaha: 'Anyaman Bambu & Mendong Karya Mandiri',
+    pemilik: 'Ibu Tuti Herawati',
+    kategori: 'Kerajinan',
+    deskripsi:
+      'Kerajinan tangan khas pengrajin lokal berupa besek bambu, tas mendong, tudung saji, dan dekorasi rumah bernuansa natural.',
+    daftar_produk:
+      'Besek Bambu Hampers, Tas Anyaman Mendong, Keranjang Laundry, Tudung Saji',
+    kisaran_harga: 'Rp 12.000 - Rp 120.000',
+    jam_buka: 'Senin - Sabtu, 08.00 - 16.30 WIB',
+    no_wa: '6281234567803',
+    dusun: 'Dusun Sindangsari',
+    lat: -7.30289,
+    lng: 108.23412,
+    foto_url: null,
+    created_at: '2026-01-12T00:00:00Z',
+  },
+  {
+    id: 'fallback-umkm-4',
+    nama_usaha: 'Toko Kelontong & Sembako Barokah',
+    pemilik: 'Bapak Hendra Wijaya',
+    kategori: 'Kelontong',
+    deskripsi:
+      'Menyediakan kebutuhan pokok harian, beras lokal Karangresik, gas LPG 3kg, air galon, serta layanan antar gratis sekitar dusun.',
+    daftar_produk:
+      'Beras Lokal 5kg/10kg, Minyak Goreng, Telur Ayam, Gas LPG, Air Galon',
+    kisaran_harga: 'Rp 5.000 - Rp 150.000',
+    jam_buka: 'Setiap Hari, 06.00 - 21.00 WIB',
+    no_wa: '6281234567804',
+    dusun: 'Dusun Mekarwangi',
+    lat: -7.30754,
+    lng: 108.22791,
+    foto_url: null,
+    created_at: '2026-01-13T00:00:00Z',
+  },
+  {
+    id: 'fallback-umkm-5',
+    nama_usaha: 'Bengkel Motor & Las Listrik Kang Dani',
+    pemilik: 'Dani Ramdani',
+    kategori: 'Jasa',
+    deskripsi:
+      'Melayani servis berkala sepeda motor, ganti oli, tambal ban tubeless, serta pembuatan pagar dan kanopi besi.',
+    daftar_produk:
+      'Servis Ringan Motor, Ganti Oli & Sparepart, Tambal Ban, Jasa Las Pagar/Teralis',
+    kisaran_harga: 'Rp 15.000 - Rp 250.000',
+    jam_buka: 'Senin - Minggu, 08.00 - 17.30 WIB',
+    no_wa: '6281234567805',
+    dusun: 'Dusun Karangresik Krajan',
+    lat: -7.30532,
+    lng: 108.23089,
+    foto_url: null,
+    created_at: '2026-01-14T00:00:00Z',
+  },
+];
+
+export const FALLBACK_FASUM: Fasum[] = [
+  {
+    id: 'fallback-fasum-1',
+    nama: 'Kantor Kepala Desa Karangresik',
+    kategori: 'Pemerintahan',
+    dusun: 'Dusun Karangresik Krajan',
+    alamat: 'Jl. Raya Karangresik No. 12',
+    lat: -7.30485,
+    lng: 108.23015,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-fasum-2',
+    nama: 'Masjid Jami Al-Ikhlas Karangresik',
+    kategori: 'Ibadah',
+    dusun: 'Dusun Karangresik Krajan',
+    alamat: 'Jl. Masjid Jami RT 02 RW 01',
+    lat: -7.30441,
+    lng: 108.23052,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-fasum-3',
+    nama: 'SDN 1 Karangresik',
+    kategori: 'Pendidikan',
+    dusun: 'Dusun Sukamaju',
+    alamat: 'Jl. Pendidikan No. 5',
+    lat: -7.30598,
+    lng: 108.23145,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-fasum-4',
+    nama: 'Puskesmas Pembantu (Pustu) Karangresik',
+    kategori: 'Kesehatan',
+    dusun: 'Dusun Sindangsari',
+    alamat: 'Jl. Kesehatan RT 01 RW 03',
+    lat: -7.30362,
+    lng: 108.23289,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-fasum-5',
+    nama: 'Lapangan Olahraga Karangresik',
+    kategori: 'Olahraga',
+    dusun: 'Dusun Mekarwangi',
+    alamat: 'Kompleks Pemuda Desa Karangresik',
+    lat: -7.30692,
+    lng: 108.22876,
+    created_at: '2026-01-01T00:00:00Z',
+  },
+];
+
+export const FALLBACK_LAYANAN: LayananSurat[] = [
+  {
+    id: 'fallback-layanan-1',
+    nama_surat: 'Surat Keterangan Usaha (SKU)',
+    deskripsi:
+      'Surat keterangan resmi untuk warga yang memiliki usaha mikro/kecil sebagai syarat pengajuan permodalan, KUR, atau izin usaha.',
+    persyaratan: [
+      'Fotokopi KTP Pemohon (1 lembar)',
+      'Fotokopi Kartu Keluarga (1 lembar)',
+      'Surat Pengantar RT/RW setempat',
+      'Foto lokasi/tempat usaha (opsional)',
+    ],
+    alur: 'Bawa berkas ke loket pelayanan Kantor Desa → Verifikasi data oleh Kasi Pelayanan → Penandatanganan Kepala Desa → Surat siap diambil.',
+    estimasi_waktu: '1 Hari Kerja',
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-layanan-2',
+    nama_surat: 'Surat Keterangan Domisili',
+    deskripsi:
+      'Menerangkan alamat tempat tinggal resmi warga atau badan usaha yang berdomisili di wilayah Desa Karangresik.',
+    persyaratan: [
+      'Fotokopi KTP Pemohon',
+      'Fotokopi Kartu Keluarga',
+      'Surat Pengantar RT/RW',
+    ],
+    alur: 'Serahkan berkas di Kantor Desa → Petugas memeriksa kesesuaian data kependudukan → Cetak dan pengesahan surat.',
+    estimasi_waktu: '30 Menit - 1 Hari Kerja',
+    created_at: '2026-01-02T00:00:00Z',
+  },
+  {
+    id: 'fallback-layanan-3',
+    nama_surat: 'Surat Pengantar Pembuatan KTP / KK',
+    deskripsi:
+      'Surat pengantar dari pemerintah desa untuk pengurusan perekaman e-KTP baru, pembaruan Kartu Keluarga, atau penggantian dokumen hilang.',
+    persyaratan: [
+      'Fotokopi Kartu Keluarga lama (untuk perubahan data)',
+      'Surat Pengantar RT/RW',
+      'Surat Kehilangan dari Kepolisian (khusus dokumen hilang)',
+      'Fotokopi Buku Nikah / Akta Kelahiran (jika ada penambahan anggota)',
+    ],
+    alur: 'Datang ke Kantor Desa dengan berkas lengkap → Pengisian formulir F-1.02 → Pengesahan Kepala Desa → Lanjut ke Kecamatan/Disdukcapil.',
+    estimasi_waktu: '1 Hari Kerja',
+    created_at: '2026-01-03T00:00:00Z',
+  },
+  {
+    id: 'fallback-layanan-4',
+    nama_surat: 'Surat Keterangan Tidak Mampu (SKTM)',
+    deskripsi:
+      'Surat keterangan bagi warga kurang mampu untuk keperluan keringanan biaya pendidikan, beasiswa, atau layanan kesehatan.',
+    persyaratan: [
+      'Fotokopi KTP Pemohon / Orang Tua',
+      'Fotokopi Kartu Keluarga',
+      'Surat Pengantar RT/RW diketahui Kepala Dusun',
+    ],
+    alur: 'Pengajuan di loket pelayanan → Verifikasi DTKS / data warga → Penandatanganan Kepala Desa.',
+    estimasi_waktu: '1 Hari Kerja',
+    created_at: '2026-01-04T00:00:00Z',
+  },
+  {
+    id: 'fallback-layanan-5',
+    nama_surat: 'Surat Keterangan Kelahiran / Kematian',
+    deskripsi:
+      'Surat pengantar desa sebagai dasar penerbitan Akta Kelahiran atau Akta Kematian di Disdukcapil.',
+    persyaratan: [
+      'Surat Keterangan Lahir dari Bidan/RS atau Surat Keterangan Kematian',
+      'Fotokopi KTP Orang Tua / Pelapor & 2 Saksi',
+      'Fotokopi Kartu Keluarga',
+      'Fotokopi Buku Nikah (untuk kelahiran)',
+    ],
+    alur: 'Serahkan berkas ke Kasi Pemerintahan → Input data register desa → Pengesahan Kepala Desa.',
+    estimasi_waktu: '1 Hari Kerja',
+    created_at: '2026-01-05T00:00:00Z',
+  },
+];
+
+export const FALLBACK_BERITA: Berita[] = [
+  {
+    id: 'fallback-berita-1',
+    judul:
+      'Peluncuran Portal Digital SIDESA Karangresik untuk Kemudahan Layanan Warga',
+    slug: 'peluncuran-portal-digital-sidesa-karangresik',
+    kategori: 'Pengumuman',
+    konten:
+      'Pemerintah Desa Karangresik secara resmi meluncurkan Sistem Informasi Digital Desa (SIDESA KARANGRESIK) sebagai upaya modernisasi pelayanan publik dan transparansi informasi desa.\n\nMelalui portal ini, warga dapat memeriksa persyaratan pembuatan surat administrasi sebelum datang ke Kantor Desa, melihat peta interaktif fasilitas umum, memantau ringkasan APBDes, serta mempromosikan produk UMKM lokal yang terhubung langsung ke WhatsApp pelaku usaha.\n\nKepala Desa Karangresik berharap kehadiran SIDESA dapat mempercepat arus informasi antara pemerintah desa dan masyarakat serta membuka peluang pasar lebih luas bagi para pelaku usaha mikro di seluruh dusun.',
+    gambar_url: null,
+    is_published: true,
+    created_at: '2026-12-13T08:00:00Z',
+  },
+  {
+    id: 'fallback-berita-2',
+    judul:
+      'Kerja Bakti Massal Jumat Bersih & Normalisasi Saluran Irigasi Dusun Sukamaju',
+    slug: 'kerja-bakti-massal-jumat-bersih-dusun-sukamaju',
+    kategori: 'Kegiatan',
+    konten:
+      'Ratusan warga Dusun Sukamaju bersama perangkat desa dan karang taruna melaksanakan kegiatan Jumat Bersih dengan fokus pembersihan saluran irigasi pertanian serta pemangkasan ranting pohon di sepanjang jalan desa.\n\nKegiatan ini bertujuan menjaga kelancaran aliran air menuju area persawahan warga sekaligus mengantisipasi genangan air saat curah hujan meningkat.\n\nAntusiasme warga terlihat sejak pukul 07.00 WIB. Setelah kegiatan selesai, warga berkumpul di balai dusun untuk ramah tamah dan membahas jadwal ronda malam bulanan.',
+    gambar_url: null,
+    is_published: true,
+    created_at: '2026-12-09T09:30:00Z',
+  },
+  {
+    id: 'fallback-berita-3',
+    judul:
+      'Pelatihan Pemasaran Digital dan Foto Produk bagi Pelaku UMKM Karangresik',
+    slug: 'pelatihan-pemasaran-digital-umkm-karangresik',
+    kategori: 'Ekonomi',
+    konten:
+      'Sebanyak 35 pelaku UMKM dari empat dusun di Desa Karangresik mengikuti pelatihan pemasaran digital dan teknik pengambilan foto produk menggunakan ponsel pintar yang digelar di Aula Kantor Desa.\n\nPara peserta dibimbing cara membuat katalog produk yang menarik, menentukan harga jual yang kompetitif, serta memanfaatkan fitur katalog UMKM di website SIDESA KARANGRESIK untuk menerima pesanan langsung melalui WhatsApp.\n\nKe depan, pemerintah desa berkomitmen melakukan pendampingan berkala termasuk pengurusan Nomor Induk Berusaha (NIB) dan sertifikasi halal bagi produk kuliner lokal.',
+    gambar_url: null,
+    is_published: true,
+    created_at: '2026-12-03T10:15:00Z',
+  },
+];

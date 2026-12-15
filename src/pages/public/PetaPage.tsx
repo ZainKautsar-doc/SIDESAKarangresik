@@ -1,21 +1,239 @@
-import { MapViewer } from '../../components/common/MapViewer';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Building2, ExternalLink, MapPin, Store } from 'lucide-react';
+import { MapViewer, type MapMarkerItem } from '../../components/common/MapViewer';
+import { fetchPublicFasum, fetchPublicUmkm } from '../../lib/publicData';
+import type { Fasum, Umkm } from '../../types/database';
+import { buildWhatsAppOrderUrl } from '../../utils/formatWhatsApp';
+import { buildGoogleMapsUrl } from '../../utils/parseCoordinates';
+
+type LayerFilter = 'semua' | 'fasum' | 'umkm';
 
 export function PetaPage() {
+  const [searchParams] = useSearchParams();
+  const [loading, setLoading] = useState(true);
+  const [fasumList, setFasumList] = useState<Fasum[]>([]);
+  const [umkmList, setUmkmList] = useState<Umkm[]>([]);
+  const [layer, setLayer] = useState<LayerFilter>('semua');
+  const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [focusPosition, setFocusPosition] = useState<[number, number] | null>(() => {
+    const lat = Number(searchParams.get('lat'));
+    const lng = Number(searchParams.get('lng'));
+    if (!Number.isNaN(lat) && !Number.isNaN(lng) && lat !== 0 && lng !== 0) {
+      return [lat, lng];
+    }
+    return null;
+  });
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([fetchPublicFasum(), fetchPublicUmkm()]).then(([fasum, umkm]) => {
+      if (!active) return;
+      setFasumList(fasum);
+      setUmkmList(umkm);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allMarkers = useMemo<MapMarkerItem[]>(() => {
+    const fasumMarkers: MapMarkerItem[] = fasumList.map((f) => ({
+      id: f.id,
+      title: f.nama,
+      category: f.kategori,
+      description: f.alamat,
+      dusun: f.dusun,
+      lat: f.lat,
+      lng: f.lng,
+      type: 'fasum',
+    }));
+
+    const umkmMarkers: MapMarkerItem[] = umkmList
+      .filter((u) => u.lat !== null && u.lng !== null)
+      .map((u) => ({
+        id: u.id,
+        title: u.nama_usaha,
+        category: u.kategori,
+        description: u.kisaran_harga || u.deskripsi,
+        dusun: u.dusun,
+        lat: u.lat as number,
+        lng: u.lng as number,
+        type: 'umkm',
+        waUrl: buildWhatsAppOrderUrl(u.no_wa, u.nama_usaha),
+      }));
+
+    return [...fasumMarkers, ...umkmMarkers];
+  }, [fasumList, umkmList]);
+
+  const categories = useMemo(() => {
+    const source =
+      layer === 'semua'
+        ? allMarkers
+        : allMarkers.filter((m) => m.type === layer);
+    return ['Semua', ...Array.from(new Set(source.map((m) => m.category)))];
+  }, [allMarkers, layer]);
+
+  const filteredMarkers = useMemo(() => {
+    return allMarkers.filter((m) => {
+      const matchLayer = layer === 'semua' || m.type === layer;
+      const matchCat =
+        selectedCategory === 'Semua' || m.category === selectedCategory;
+      return matchLayer && matchCat;
+    });
+  }, [allMarkers, layer, selectedCategory]);
+
+  function handleLayerChange(nextLayer: LayerFilter) {
+    setLayer(nextLayer);
+    setSelectedCategory('Semua');
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-6">
         <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          Peta Wilayah
+          Peta Wilayah Interaktif
         </span>
-        <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
-          Peta Interaktif Desa Karangresik
+        <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          Peta Desa Karangresik
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Peta gabungan Fasilitas Umum & UMKM menggunakan OpenStreetMap (filter layer
-          dinamis akan dilengkapi pada Fase 4).
+          Eksplorasi titik Fasilitas Umum (pin hijau) dan lokasi UMKM warga (pin
+          oranye) lengkap dengan navigasi langsung ke Google Maps.
         </p>
       </div>
-      <MapViewer heightClassName="h-[480px]" />
+
+      {/* Filter Layer & Kategori */}
+      <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleLayerChange('semua')}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+              layer === 'semua'
+                ? 'bg-slate-900 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            <MapPin className="h-3.5 w-3.5" />
+            Semua ({allMarkers.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLayerChange('fasum')}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+              layer === 'fasum'
+                ? 'bg-emerald-700 text-white'
+                : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+            }`}
+          >
+            <Building2 className="h-3.5 w-3.5" />
+            Fasilitas Umum ({fasumList.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLayerChange('umkm')}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+              layer === 'umkm'
+                ? 'bg-amber-600 text-white'
+                : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+            }`}
+          >
+            <Store className="h-3.5 w-3.5" />
+            UMKM ({allMarkers.filter((m) => m.type === 'umkm').length})
+          </button>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                selectedCategory === cat
+                  ? 'bg-emerald-700 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Peta + Daftar Lokasi */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <MapViewer
+            markers={filteredMarkers}
+            focusPosition={focusPosition}
+            heightClassName="h-[460px] lg:h-[560px]"
+            scrollWheelZoom
+          />
+        </div>
+
+        <div className="flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm lg:h-[560px]">
+          <div className="border-b border-slate-200 px-4 py-3.5">
+            <h2 className="text-sm font-bold text-slate-900">
+              Daftar Lokasi ({filteredMarkers.length})
+            </h2>
+            <p className="text-xs text-slate-500">
+              Klik lokasi untuk memfokuskan peta
+            </p>
+          </div>
+          <div className="flex-1 divide-y divide-slate-100 overflow-y-auto p-2">
+            {loading ? (
+              <p className="p-4 text-center text-xs text-slate-500">
+                Memuat titik lokasi...
+              </p>
+            ) : filteredMarkers.length === 0 ? (
+              <p className="p-4 text-center text-xs text-slate-500">
+                Tidak ada lokasi pada filter ini.
+              </p>
+            ) : (
+              filteredMarkers.map((item) => (
+                <div
+                  key={`${item.type}-${item.id}`}
+                  className="flex items-start justify-between gap-2 rounded-xl p-3 transition-colors hover:bg-slate-50"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setFocusPosition([item.lat, item.lng])}
+                    className="flex-1 text-left"
+                  >
+                    <span
+                      className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        item.type === 'umkm'
+                          ? 'bg-amber-100 text-amber-800'
+                          : 'bg-emerald-100 text-emerald-800'
+                      }`}
+                    >
+                      {item.type === 'umkm' ? `UMKM • ${item.category}` : item.category}
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-slate-900">
+                      {item.title}
+                    </p>
+                    {item.dusun && (
+                      <p className="text-xs text-slate-500">{item.dusun}</p>
+                    )}
+                  </button>
+                  <a
+                    href={buildGoogleMapsUrl(item.lat, item.lng)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Buka rute di Google Maps"
+                    className="mt-1 rounded-lg p-2 text-emerald-700 hover:bg-emerald-50"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
