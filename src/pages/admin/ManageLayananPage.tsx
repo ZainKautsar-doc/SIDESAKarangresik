@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
 import { useToast } from '../../components/common/ToastContext';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 import type { LayananSurat } from '../../types/database';
 
@@ -30,6 +31,7 @@ const EMPTY_FORM: LayananFormState = {
 };
 
 export function ManageLayananPage() {
+  usePageMeta('Kelola Layanan Surat');
   const { showToast } = useToast();
   const [items, setItems] = useState<LayananSurat[]>([]);
   const [loading, setLoading] = useState(true);

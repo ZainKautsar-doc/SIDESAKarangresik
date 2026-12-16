@@ -10,6 +10,7 @@ import {
   Mail,
 } from 'lucide-react';
 import { VillageLogo } from '../../components/common/VillageLogo';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
 
 interface LocationState {
@@ -19,6 +20,7 @@ interface LocationState {
 }
 
 export function LoginPage() {
+  usePageMeta('Login Admin');
   const navigate = useNavigate();
   const location = useLocation();
   const state = location.state as LocationState | null;

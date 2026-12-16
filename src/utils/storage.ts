@@ -3,6 +3,8 @@ import { compressImage } from './compressImage';
 
 export type StorageBucket = 'umkm' | 'berita' | 'desa';
 
+const ALLOWED_BUCKETS: StorageBucket[] = ['umkm', 'berita', 'desa'];
+
 /**
  * Mengompres gambar di sisi klien (target <= 400KB, max lebar 1200px)
  * lalu mengunggahnya ke Supabase Storage bucket yang ditentukan.
@@ -44,4 +46,33 @@ export async function uploadCompressedImage(
 
   const { data } = supabase.storage.from(bucket).getPublicUrl(filePath);
   return data.publicUrl;
+}
+
+/**
+ * Menghapus file lama di Supabase Storage berdasarkan public URL-nya.
+ * Aman dipanggil meski URL kosong atau berasal dari domain luar (best-effort).
+ */
+export async function deleteStorageFileByUrl(
+  publicUrl?: string | null
+): Promise<void> {
+  if (!publicUrl || !isSupabaseConfigured) return;
+
+  try {
+    const marker = '/storage/v1/object/public/';
+    const idx = publicUrl.indexOf(marker);
+    if (idx === -1) return;
+
+    const rest = publicUrl.slice(idx + marker.length).split('?')[0];
+    const slashIdx = rest.indexOf('/');
+    if (slashIdx === -1) return;
+
+    const bucket = rest.slice(0, slashIdx) as StorageBucket;
+    const filePath = decodeURIComponent(rest.slice(slashIdx + 1));
+
+    if (!ALLOWED_BUCKETS.includes(bucket) || !filePath) return;
+
+    await supabase.storage.from(bucket).remove([filePath]);
+  } catch {
+    // Abaikan error cleanup agar tidak mengganggu alur utama user
+  }
 }

@@ -16,6 +16,7 @@ import {
 import { MapViewer, type MapMarkerItem } from '../../components/common/MapViewer';
 import { CardSkeleton } from '../../components/common/Skeleton';
 import { VillageLogo } from '../../components/common/VillageLogo';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import {
   fetchAllInfoDesa,
   fetchPublicFasum,
@@ -35,6 +36,10 @@ import { formatNumber, formatTanggal } from '../../utils/formatters';
 import { buildWhatsAppOrderUrl } from '../../utils/formatWhatsApp';
 
 export function HomePage() {
+  usePageMeta(
+    'Beranda',
+    'Portal resmi Pemerintah Desa Karangresik — profil desa, layanan surat, peta interaktif, berita, dan katalog UMKM lokal.'
+  );
   const [loading, setLoading] = useState(true);
   const [identitas, setIdentitas] = useState<InfoIdentitas | null>(null);
   const [demografi, setDemografi] = useState<InfoDemografi | null>(null);

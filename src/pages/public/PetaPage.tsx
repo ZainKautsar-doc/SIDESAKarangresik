@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Building2, ExternalLink, MapPin, Store } from 'lucide-react';
 import { MapViewer, type MapMarkerItem } from '../../components/common/MapViewer';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { fetchPublicFasum, fetchPublicUmkm } from '../../lib/publicData';
 import type { Fasum, Umkm } from '../../types/database';
 import { buildWhatsAppOrderUrl } from '../../utils/formatWhatsApp';
@@ -10,6 +11,10 @@ import { buildGoogleMapsUrl } from '../../utils/parseCoordinates';
 type LayerFilter = 'semua' | 'fasum' | 'umkm';
 
 export function PetaPage() {
+  usePageMeta(
+    'Peta Interaktif Desa',
+    'Peta digital titik fasilitas umum dan lokasi UMKM Desa Karangresik dengan rute Google Maps.'
+  );
   const [searchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
   const [fasumList, setFasumList] = useState<Fasum[]>([]);

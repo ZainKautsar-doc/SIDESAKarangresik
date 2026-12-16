@@ -9,10 +9,15 @@ import {
   Workflow,
 } from 'lucide-react';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { fetchInfoDesa, fetchPublicLayanan } from '../../lib/publicData';
 import type { InfoIdentitas, LayananSurat } from '../../types/database';
 
 export function LayananPage() {
+  usePageMeta(
+    'Layanan Administrasi',
+    'Panduan syarat berkas, alur pengurusan, dan estimasi waktu penerbitan surat di Kantor Desa Karangresik.'
+  );
   const [loading, setLoading] = useState(true);
   const [layananList, setLayananList] = useState<LayananSurat[]>([]);
   const [identitas, setIdentitas] = useState<InfoIdentitas | null>(null);

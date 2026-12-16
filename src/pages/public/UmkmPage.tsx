@@ -10,6 +10,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { CardSkeleton } from '../../components/common/Skeleton';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { fetchPublicUmkm } from '../../lib/publicData';
 import type { Umkm } from '../../types/database';
 import { buildWhatsAppOrderUrl } from '../../utils/formatWhatsApp';
@@ -17,6 +18,10 @@ import { buildWhatsAppOrderUrl } from '../../utils/formatWhatsApp';
 const KATEGORI_OPTIONS = ['Semua', 'Kuliner', 'Kelontong', 'Jasa', 'Kerajinan'];
 
 export function UmkmPage() {
+  usePageMeta(
+    'Direktori UMKM',
+    'Katalog produk kuliner, kelontong, jasa, dan kerajinan warga Desa Karangresik terhubung langsung ke WhatsApp.'
+  );
   const [loading, setLoading] = useState(true);
   const [umkmList, setUmkmList] = useState<Umkm[]>([]);
   const [selectedKategori, setSelectedKategori] = useState('Semua');

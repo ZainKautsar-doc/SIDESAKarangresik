@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '../../components/common/ToastContext';
 import { VillageLogo } from '../../components/common/VillageLogo';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import {
   FALLBACK_APBDES,
   FALLBACK_DEMOGRAFI,
@@ -25,11 +26,12 @@ import type {
   InfoIdentitas,
   InfoProfil,
 } from '../../types/database';
-import { uploadCompressedImage } from '../../utils/storage';
+import { deleteStorageFileByUrl, uploadCompressedImage } from '../../utils/storage';
 
 type TabKey = InfoDesaKey;
 
 export function ManageProfilDesaPage() {
+  usePageMeta('Kelola Profil & APBDes');
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState<TabKey>('identitas');
   const [loading, setLoading] = useState(true);
@@ -37,9 +39,11 @@ export function ManageProfilDesaPage() {
   const [uploading, setUploading] = useState(false);
 
   const [identitas, setIdentitas] = useState<InfoIdentitas>(FALLBACK_IDENTITAS);
+  const [savedLogoUrl, setSavedLogoUrl] = useState('');
   const [profil, setProfil] = useState<InfoProfil>(FALLBACK_PROFIL);
   const [demografi, setDemografi] = useState<InfoDemografi>(FALLBACK_DEMOGRAFI);
   const [apbdes, setApbdes] = useState<InfoApbdes>(FALLBACK_APBDES);
+  const [savedInfografisUrl, setSavedInfografisUrl] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -49,10 +53,12 @@ export function ManageProfilDesaPage() {
       if (data) {
         const map = new Map(data.map((r) => [r.key, r.konten]));
         if (map.get('identitas')) {
-          setIdentitas({
+          const loadedIdentitas = {
             ...FALLBACK_IDENTITAS,
             ...(map.get('identitas') as Partial<InfoIdentitas>),
-          });
+          };
+          setIdentitas(loadedIdentitas);
+          setSavedLogoUrl(loadedIdentitas.logo_url || '');
         }
         if (map.get('profil')) {
           setProfil({
@@ -67,10 +73,12 @@ export function ManageProfilDesaPage() {
           });
         }
         if (map.get('apbdes')) {
-          setApbdes({
+          const loadedApbdes = {
             ...FALLBACK_APBDES,
             ...(map.get('apbdes') as Partial<InfoApbdes>),
-          });
+          };
+          setApbdes(loadedApbdes);
+          setSavedInfografisUrl(loadedApbdes.infografis_url || '');
         }
       }
       setLoading(false);
@@ -127,9 +135,14 @@ export function ManageProfilDesaPage() {
     }
   }
 
-  function handleSubmitIdentitas(e: FormEvent) {
+  async function handleSubmitIdentitas(e: FormEvent) {
     e.preventDefault();
-    saveSection('identitas', identitas, 'Identitas & Kontak Desa');
+    const prevLogo = savedLogoUrl;
+    await saveSection('identitas', identitas, 'Identitas & Kontak Desa');
+    if (prevLogo && prevLogo !== identitas.logo_url) {
+      await deleteStorageFileByUrl(prevLogo);
+    }
+    setSavedLogoUrl(identitas.logo_url || '');
   }
 
   function handleSubmitProfil(e: FormEvent) {
@@ -146,9 +159,14 @@ export function ManageProfilDesaPage() {
     saveSection('demografi', demografi, 'Data Demografi Penduduk');
   }
 
-  function handleSubmitApbdes(e: FormEvent) {
+  async function handleSubmitApbdes(e: FormEvent) {
     e.preventDefault();
-    saveSection('apbdes', apbdes, 'Transparansi APBDes');
+    const prevInfografis = savedInfografisUrl;
+    await saveSection('apbdes', apbdes, 'Transparansi APBDes');
+    if (prevInfografis && prevInfografis !== apbdes.infografis_url) {
+      await deleteStorageFileByUrl(prevInfografis);
+    }
+    setSavedInfografisUrl(apbdes.infografis_url || '');
   }
 
   const tabs: { key: TabKey; label: string; icon: typeof Building2 }[] = [

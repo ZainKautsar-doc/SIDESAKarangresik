@@ -1,10 +1,11 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   Edit2,
   Loader2,
   MapPin,
   MessageCircle,
   Plus,
+  Search,
   Store,
   Trash2,
   Upload,
@@ -12,6 +13,7 @@ import {
 } from 'lucide-react';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
 import { useToast } from '../../components/common/ToastContext';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 import type { Umkm, UmkmKategori } from '../../types/database';
 import {
@@ -19,7 +21,7 @@ import {
   normalizeWhatsAppNumber,
 } from '../../utils/formatWhatsApp';
 import { parseCoordinates } from '../../utils/parseCoordinates';
-import { uploadCompressedImage } from '../../utils/storage';
+import { deleteStorageFileByUrl, uploadCompressedImage } from '../../utils/storage';
 
 const KATEGORI_LIST: UmkmKategori[] = ['Kuliner', 'Kelontong', 'Jasa', 'Kerajinan'];
 
@@ -56,14 +58,32 @@ const EMPTY_FORM: UmkmFormState = {
 };
 
 export function ManageUmkmPage() {
+  usePageMeta('Kelola UMKM');
   const { showToast } = useToast();
   const [items, setItems] = useState<Umkm[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filterKategori, setFilterKategori] = useState('Semua');
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [originalFotoUrl, setOriginalFotoUrl] = useState<string>('');
   const [form, setForm] = useState<UmkmFormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return items.filter((item) => {
+      const matchKat =
+        filterKategori === 'Semua' || item.kategori === filterKategori;
+      const matchQ =
+        !q ||
+        item.nama_usaha.toLowerCase().includes(q) ||
+        (item.pemilik?.toLowerCase().includes(q) ?? false) ||
+        (item.dusun?.toLowerCase().includes(q) ?? false);
+      return matchKat && matchQ;
+    });
+  }, [items, searchQuery, filterKategori]);
 
   async function loadData() {
     setLoading(true);
@@ -86,12 +106,14 @@ export function ManageUmkmPage() {
 
   function openCreate() {
     setEditingId(null);
+    setOriginalFotoUrl('');
     setForm(EMPTY_FORM);
     setModalOpen(true);
   }
 
   function openEdit(item: Umkm) {
     setEditingId(item.id);
+    setOriginalFotoUrl(item.foto_url ?? '');
     setForm({
       nama_usaha: item.nama_usaha,
       pemilik: item.pemilik ?? '',
@@ -173,6 +195,10 @@ export function ManageUmkmPage() {
       return;
     }
 
+    if (editingId && originalFotoUrl && originalFotoUrl !== payload.foto_url) {
+      await deleteStorageFileByUrl(originalFotoUrl);
+    }
+
     showToast(
       editingId ? 'Data UMKM berhasil diperbarui.' : 'UMKM baru berhasil ditambahkan.',
       'success'
@@ -188,6 +214,7 @@ export function ManageUmkmPage() {
       showToast(`Gagal menghapus: ${error.message}`, 'error');
       return;
     }
+    await deleteStorageFileByUrl(item.foto_url);
     showToast('Data UMKM berhasil dihapus.', 'success');
     loadData();
   }
@@ -212,26 +239,53 @@ export function ManageUmkmPage() {
         </button>
       </div>
 
+      {/* Pencarian & Filter */}
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Cari nama usaha, pemilik, atau dusun..."
+            className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-emerald-600 focus:outline-none"
+          />
+        </div>
+        <select
+          value={filterKategori}
+          onChange={(e) => setFilterKategori(e.target.value)}
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-600 focus:outline-none"
+        >
+          <option value="Semua">Semua Kategori</option>
+          {KATEGORI_LIST.map((kat) => (
+            <option key={kat} value={kat}>
+              {kat}
+            </option>
+          ))}
+        </select>
+      </div>
+
       {loading ? (
         <TableRowSkeleton rows={4} />
-      ) : items.length === 0 ? (
+      ) : filteredItems.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
           <Store className="mx-auto h-10 w-10 text-slate-300" />
           <p className="mt-3 text-sm font-semibold text-slate-700">
-            Belum ada data UMKM.
+            {items.length === 0 ? 'Belum ada data UMKM.' : 'UMKM tidak cocok dengan filter.'}
           </p>
-          <button
-            type="button"
-            onClick={openCreate}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
-          >
-            <Plus className="h-4 w-4" />
-            Tambah UMKM Pertama
-          </button>
+          {items.length === 0 && (
+            <button
+              type="button"
+              onClick={openCreate}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
+            >
+              <Plus className="h-4 w-4" />
+              Tambah UMKM Pertama
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          {items.map((item) => (
+          {filteredItems.map((item) => (
             <div
               key={item.id}
               className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row"

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { CardSkeleton } from '../../components/common/Skeleton';
 import { VillageLogo } from '../../components/common/VillageLogo';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { fetchAllInfoDesa, fetchPublicPerangkat } from '../../lib/publicData';
 import type {
   InfoApbdes,
@@ -24,6 +25,10 @@ import type {
 import { formatNumber, formatRupiah } from '../../utils/formatters';
 
 export function ProfilPage() {
+  usePageMeta(
+    'Profil & Transparansi Desa',
+    'Sejarah, visi misi, struktur perangkat desa, demografi penduduk, dan transparansi APBDes Desa Karangresik.'
+  );
   const [loading, setLoading] = useState(true);
   const [identitas, setIdentitas] = useState<InfoIdentitas | null>(null);
   const [profil, setProfil] = useState<InfoProfil | null>(null);

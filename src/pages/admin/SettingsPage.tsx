@@ -2,9 +2,11 @@ import { FormEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { KeyRound, Loader2, LogOut, ShieldCheck } from 'lucide-react';
 import { useToast } from '../../components/common/ToastContext';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 
 export function SettingsPage() {
+  usePageMeta('Pengaturan Akun');
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [email, setEmail] = useState('');

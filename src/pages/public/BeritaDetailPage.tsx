@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, Check, Newspaper, Share2, Tag } from 'lucide-react';
 import { fetchBeritaBySlug, fetchPublishedBerita } from '../../lib/publicData';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import type { Berita } from '../../types/database';
 import { formatTanggal } from '../../utils/formatters';
 
@@ -11,6 +12,11 @@ export function BeritaDetailPage() {
   const [berita, setBerita] = useState<Berita | null>(null);
   const [related, setRelated] = useState<Berita[]>([]);
   const [copied, setCopied] = useState(false);
+
+  usePageMeta(
+    berita?.judul || 'Detail Berita',
+    berita?.konten ? berita.konten.slice(0, 150) : undefined
+  );
 
   useEffect(() => {
     let active = true;

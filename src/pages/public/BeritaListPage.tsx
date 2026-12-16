@@ -2,11 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Newspaper, Search } from 'lucide-react';
 import { CardSkeleton } from '../../components/common/Skeleton';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { fetchPublishedBerita } from '../../lib/publicData';
 import type { Berita } from '../../types/database';
 import { formatTanggal } from '../../utils/formatters';
 
 export function BeritaListPage() {
+  usePageMeta(
+    'Berita & Kegiatan',
+    'Kabar terbaru, pengumuman resmi, dan dokumentasi kegiatan Pemerintah Desa Karangresik.'
+  );
   const [loading, setLoading] = useState(true);
   const [beritaList, setBeritaList] = useState<Berita[]>([]);
   const [selectedKategori, setSelectedKategori] = useState('Semua');

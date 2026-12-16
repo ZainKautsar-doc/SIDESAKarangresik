@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   Edit2,
   Eye,
@@ -6,17 +6,19 @@ import {
   Loader2,
   Newspaper,
   Plus,
+  Search,
   Trash2,
   Upload,
   X,
 } from 'lucide-react';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
 import { useToast } from '../../components/common/ToastContext';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 import type { Berita } from '../../types/database';
 import { formatTanggal } from '../../utils/formatters';
 import { slugify } from '../../utils/slugify';
-import { uploadCompressedImage } from '../../utils/storage';
+import { deleteStorageFileByUrl, uploadCompressedImage } from '../../utils/storage';
 
 const KATEGORI_BERITA = ['Kegiatan', 'Pengumuman', 'Ekonomi', 'Pembangunan', 'Sosial'];
 
@@ -39,14 +41,33 @@ const EMPTY_FORM: BeritaFormState = {
 };
 
 export function ManageBeritaPage() {
+  usePageMeta('Kelola Berita');
   const { showToast } = useToast();
   const [items, setItems] = useState<Berita[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all');
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [originalGambarUrl, setOriginalGambarUrl] = useState<string>('');
   const [form, setForm] = useState<BeritaFormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return items.filter((item) => {
+      const matchStatus =
+        statusFilter === 'all' ||
+        (statusFilter === 'published' && item.is_published) ||
+        (statusFilter === 'draft' && !item.is_published);
+      const matchQ =
+        !q ||
+        item.judul.toLowerCase().includes(q) ||
+        item.kategori.toLowerCase().includes(q);
+      return matchStatus && matchQ;
+    });
+  }, [items, searchQuery, statusFilter]);
 
   async function loadData() {
     setLoading(true);
@@ -69,12 +90,14 @@ export function ManageBeritaPage() {
 
   function openCreate() {
     setEditingId(null);
+    setOriginalGambarUrl('');
     setForm(EMPTY_FORM);
     setModalOpen(true);
   }
 
   function openEdit(item: Berita) {
     setEditingId(item.id);
+    setOriginalGambarUrl(item.gambar_url ?? '');
     setForm({
       judul: item.judul,
       slug: item.slug,
@@ -143,6 +166,10 @@ export function ManageBeritaPage() {
       return;
     }
 
+    if (editingId && originalGambarUrl && originalGambarUrl !== payload.gambar_url) {
+      await deleteStorageFileByUrl(originalGambarUrl);
+    }
+
     showToast(
       editingId ? 'Berita berhasil diperbarui.' : 'Berita baru berhasil disimpan.',
       'success'
@@ -176,6 +203,7 @@ export function ManageBeritaPage() {
       showToast(`Gagal menghapus: ${error.message}`, 'error');
       return;
     }
+    await deleteStorageFileByUrl(item.gambar_url);
     showToast('Berita berhasil dihapus.', 'success');
     loadData();
   }
@@ -202,18 +230,44 @@ export function ManageBeritaPage() {
         </button>
       </div>
 
+      {/* Pencarian & Filter */}
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Cari judul atau kategori berita..."
+            className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-emerald-600 focus:outline-none"
+          />
+        </div>
+        <select
+          value={statusFilter}
+          onChange={(e) =>
+            setStatusFilter(e.target.value as 'all' | 'published' | 'draft')
+          }
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-600 focus:outline-none"
+        >
+          <option value="all">Semua Status</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+        </select>
+      </div>
+
       {loading ? (
         <TableRowSkeleton rows={4} />
-      ) : items.length === 0 ? (
+      ) : filteredItems.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
           <Newspaper className="mx-auto h-10 w-10 text-slate-300" />
           <p className="mt-3 text-sm font-semibold text-slate-700">
-            Belum ada berita atau kegiatan.
+            {items.length === 0
+              ? 'Belum ada berita atau kegiatan.'
+              : 'Berita tidak cocok dengan filter.'}
           </p>
         </div>
       ) : (
         <div className="space-y-3">
-          {items.map((item) => (
+          {filteredItems.map((item) => (
             <div
               key={item.id}
               className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"

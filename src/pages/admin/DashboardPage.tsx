@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 interface DashboardCounts {
   umkm: number;
@@ -21,6 +22,7 @@ interface DashboardCounts {
 }
 
 export function DashboardPage() {
+  usePageMeta('Dashboard Admin');
   const [loading, setLoading] = useState(true);
   const [counts, setCounts] = useState<DashboardCounts>({
     umkm: 0,

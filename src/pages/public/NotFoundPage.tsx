@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass, Home } from 'lucide-react';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 export function NotFoundPage() {
+  usePageMeta('Halaman Tidak Ditemukan');
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 py-16 text-center">
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">

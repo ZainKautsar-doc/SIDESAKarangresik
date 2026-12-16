@@ -11,9 +11,10 @@ import {
 } from 'lucide-react';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
 import { useToast } from '../../components/common/ToastContext';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 import type { PerangkatDesa } from '../../types/database';
-import { uploadCompressedImage } from '../../utils/storage';
+import { deleteStorageFileByUrl, uploadCompressedImage } from '../../utils/storage';
 
 interface PerangkatFormState {
   nama: string;
@@ -30,11 +31,13 @@ const EMPTY_FORM: PerangkatFormState = {
 };
 
 export function ManagePerangkatPage() {
+  usePageMeta('Kelola Perangkat Desa');
   const { showToast } = useToast();
   const [items, setItems] = useState<PerangkatDesa[]>([]);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [originalFotoUrl, setOriginalFotoUrl] = useState<string>('');
   const [form, setForm] = useState<PerangkatFormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -59,12 +62,14 @@ export function ManagePerangkatPage() {
 
   function openCreate() {
     setEditingId(null);
+    setOriginalFotoUrl('');
     setForm({ ...EMPTY_FORM, urutan: String(items.length + 1) });
     setModalOpen(true);
   }
 
   function openEdit(item: PerangkatDesa) {
     setEditingId(item.id);
+    setOriginalFotoUrl(item.foto_url ?? '');
     setForm({
       nama: item.nama,
       jabatan: item.jabatan,
@@ -109,6 +114,10 @@ export function ManagePerangkatPage() {
       return;
     }
 
+    if (editingId && originalFotoUrl && originalFotoUrl !== payload.foto_url) {
+      await deleteStorageFileByUrl(originalFotoUrl);
+    }
+
     showToast(
       editingId
         ? 'Data perangkat desa berhasil diperbarui.'
@@ -129,6 +138,7 @@ export function ManagePerangkatPage() {
       showToast(`Gagal menghapus: ${error.message}`, 'error');
       return;
     }
+    await deleteStorageFileByUrl(item.foto_url);
     showToast('Data perangkat desa berhasil dihapus.', 'success');
     loadData();
   }
