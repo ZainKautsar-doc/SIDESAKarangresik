@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import {
   Clock,
+  Download,
   Edit2,
   FileText,
   Loader2,
@@ -13,6 +14,7 @@ import { useToast } from '../../components/common/ToastContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 import type { LayananSurat } from '../../types/database';
+import { exportToCsv } from '../../utils/exportCsv';
 
 interface LayananFormState {
   nama_surat: string;
@@ -154,6 +156,25 @@ export function ManageLayananPage() {
     loadData();
   }
 
+  function handleExportCsv() {
+    if (items.length === 0) {
+      showToast('Tidak ada data layanan untuk diekspor.', 'info');
+      return;
+    }
+    exportToCsv(
+      'rekap-layanan-surat-karangresik.csv',
+      [
+        { key: 'nama_surat', label: 'Nama Surat' },
+        { key: 'deskripsi', label: 'Deskripsi' },
+        { key: 'persyaratan', label: 'Persyaratan' },
+        { key: 'alur', label: 'Alur Pengurusan' },
+        { key: 'estimasi_waktu', label: 'Estimasi Waktu' },
+      ],
+      items as unknown as Record<string, unknown>[]
+    );
+    showToast(`Berhasil mengekspor ${items.length} data layanan ke CSV.`, 'success');
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -166,14 +187,24 @@ export function ManageLayananPage() {
             dan estimasi waktu selesai.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah Layanan
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+          >
+            <Download className="h-4 w-4 text-emerald-700" />
+            Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+          >
+            <Plus className="h-4 w-4" />
+            Tambah Layanan
+          </button>
+        </div>
       </div>
 
       {loading ? (

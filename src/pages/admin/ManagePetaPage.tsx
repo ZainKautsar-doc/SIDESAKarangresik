@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
+  Download,
   Edit2,
   ExternalLink,
   Loader2,
@@ -14,6 +15,7 @@ import { useToast } from '../../components/common/ToastContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 import type { Fasum, FasumKategori } from '../../types/database';
+import { exportToCsv } from '../../utils/exportCsv';
 import { buildGoogleMapsUrl, parseCoordinates } from '../../utils/parseCoordinates';
 
 const FASUM_KATEGORI: FasumKategori[] = [
@@ -171,6 +173,26 @@ export function ManagePetaPage() {
     loadData();
   }
 
+  function handleExportCsv() {
+    if (filteredItems.length === 0) {
+      showToast('Tidak ada data fasilitas umum untuk diekspor.', 'info');
+      return;
+    }
+    exportToCsv(
+      'rekap-fasum-desa-karangresik.csv',
+      [
+        { key: 'nama', label: 'Nama Fasilitas' },
+        { key: 'kategori', label: 'Kategori' },
+        { key: 'dusun', label: 'Dusun' },
+        { key: 'alamat', label: 'Alamat' },
+        { key: 'lat', label: 'Latitude' },
+        { key: 'lng', label: 'Longitude' },
+      ],
+      filteredItems as unknown as Record<string, unknown>[]
+    );
+    showToast(`Berhasil mengekspor ${filteredItems.length} data Fasum ke CSV.`, 'success');
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -182,14 +204,24 @@ export function ManagePetaPage() {
             Tambahkan titik kantor desa, sekolah, masjid, pustu, atau sarana olahraga.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah Lokasi Fasum
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+          >
+            <Download className="h-4 w-4 text-emerald-700" />
+            Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+          >
+            <Plus className="h-4 w-4" />
+            Tambah Lokasi Fasum
+          </button>
+        </div>
       </div>
 
       {/* Pencarian & Filter */}

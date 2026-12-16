@@ -1,0 +1,19 @@
+{
+  "name": "SIDESA KARANGRESIK — Sistem Informasi Digital Desa",
+  "short_name": "SIDESA Karangresik",
+  "description": "Portal Resmi Informasi, Layanan Administrasi, Peta Interaktif, Berita, dan Direktori UMKM Desa Karangresik.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#047857",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

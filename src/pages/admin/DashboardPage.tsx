@@ -9,6 +9,7 @@ import {
   Store,
   Users,
 } from 'lucide-react';
+import { QrCodePosterCard } from '../../components/admin/QrCodePosterCard';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
@@ -188,6 +189,8 @@ export function DashboardPage() {
           })}
         </div>
       </div>
+      {/* QR Code Generator */}
+      <QrCodePosterCard />
     </div>
   );
 }

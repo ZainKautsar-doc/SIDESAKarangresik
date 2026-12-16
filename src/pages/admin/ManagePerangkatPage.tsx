@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import {
+  Download,
   Edit2,
   Loader2,
   Plus,
@@ -14,6 +15,7 @@ import { useToast } from '../../components/common/ToastContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 import type { PerangkatDesa } from '../../types/database';
+import { exportToCsv } from '../../utils/exportCsv';
 import { deleteStorageFileByUrl, uploadCompressedImage } from '../../utils/storage';
 
 interface PerangkatFormState {
@@ -143,6 +145,23 @@ export function ManagePerangkatPage() {
     loadData();
   }
 
+  function handleExportCsv() {
+    if (items.length === 0) {
+      showToast('Tidak ada data perangkat desa untuk diekspor.', 'info');
+      return;
+    }
+    exportToCsv(
+      'rekap-perangkat-desa-karangresik.csv',
+      [
+        { key: 'urutan', label: 'Urutan' },
+        { key: 'nama', label: 'Nama Lengkap' },
+        { key: 'jabatan', label: 'Jabatan' },
+      ],
+      items as unknown as Record<string, unknown>[]
+    );
+    showToast(`Berhasil mengekspor ${items.length} data perangkat desa ke CSV.`, 'success');
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -155,14 +174,24 @@ export function ManagePerangkatPage() {
             Karangresik.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah Perangkat
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+          >
+            <Download className="h-4 w-4 text-emerald-700" />
+            Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+          >
+            <Plus className="h-4 w-4" />
+            Tambah Perangkat
+          </button>
+        </div>
       </div>
 
       {loading ? (
