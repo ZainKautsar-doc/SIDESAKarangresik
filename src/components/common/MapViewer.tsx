@@ -19,8 +19,8 @@ function createPinIcon(fill: string, stroke: string) {
   });
 }
 
-const fasumIcon = createPinIcon('#047857', '#064E3B');
-const umkmIcon = createPinIcon('#D97706', '#78350F');
+const fasumIcon = createPinIcon('#14452F', '#0A2519');
+const umkmIcon = createPinIcon('#B47B2B', '#78350F');
 
 export interface MapMarkerItem {
   id: string;
@@ -71,7 +71,7 @@ export function MapViewer({
 }: MapViewerProps) {
   return (
     <div
-      className={`w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ${heightClassName}`}
+      className={`w-full overflow-hidden rounded-2xl border border-paper-line bg-white ${heightClassName}`}
     >
       <MapContainer
         center={focusPosition ?? center}
@@ -115,7 +115,7 @@ export function MapViewer({
                     href={buildGoogleMapsUrl(marker.lat, marker.lng)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1.5 text-xs font-semibold !text-white transition-colors hover:bg-emerald-800"
+                    className="inline-flex items-center gap-1 rounded-lg bg-forest-700 px-2.5 py-1.5 text-xs font-semibold !text-white transition-colors hover:bg-forest-800"
                   >
                     Rute Google Maps
                     <ExternalLink className="h-3 w-3" />

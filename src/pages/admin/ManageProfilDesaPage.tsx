@@ -178,8 +178,8 @@ export function ManageProfilDesaPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 text-sm text-slate-500">
-        <Loader2 className="h-4 w-4 animate-spin text-emerald-700" />
+      <div className="flex items-center gap-2 text-sm text-ink-subtle">
+        <Loader2 className="h-4 w-4 animate-spin text-forest-700" />
         Memuat data profil desa...
       </div>
     );
@@ -188,10 +188,10 @@ export function ManageProfilDesaPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="font-serif text-3xl font-semibold text-ink">
           Kelola Profil, Demografi & APBDes
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-ink-muted">
           Perbarui informasi resmi Desa Karangresik (mode Update-Only agar data
           utama desa tetap aman).
         </p>
@@ -208,8 +208,8 @@ export function ManageProfilDesaPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
                 activeTab === tab.key
-                  ? 'bg-emerald-700 text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+                  ? 'bg-forest-700 text-white shadow-sm'
+                  : 'border border-paper-line bg-white text-ink hover:bg-forest-50 hover:text-forest-800'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -223,7 +223,7 @@ export function ManageProfilDesaPage() {
       {activeTab === 'identitas' && (
         <form
           onSubmit={handleSubmitIdentitas}
-          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="space-y-5 rounded-2xl border border-paper-line bg-white p-6 shadow-sm"
         >
           <div className="flex flex-wrap items-center gap-4 border-b border-slate-100 pb-5">
             <VillageLogo
@@ -232,17 +232,17 @@ export function ManageProfilDesaPage() {
               className="h-16 w-16"
             />
             <div>
-              <p className="text-sm font-bold text-slate-900">Logo Resmi Desa</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm font-bold text-ink">Logo Resmi Desa</p>
+              <p className="text-xs text-ink-subtle">
                 Unggah logo desa (PNG/JPG/WebP) atau biarkan kosong untuk logo SVG
                 bawaan.
               </p>
               <div className="mt-2 flex items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-paper-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper/60">
                   {uploading ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-700" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-forest-700" />
                   ) : (
-                    <Upload className="h-3.5 w-3.5 text-emerald-700" />
+                    <Upload className="h-3.5 w-3.5 text-forest-700" />
                   )}
                   Unggah Logo
                   <input
@@ -268,7 +268,7 @@ export function ManageProfilDesaPage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Nama Desa
               </label>
               <input
@@ -277,11 +277,11 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setIdentitas({ ...identitas, nama_desa: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Kecamatan
               </label>
               <input
@@ -289,11 +289,11 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setIdentitas({ ...identitas, kecamatan: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Kabupaten / Kota
               </label>
               <input
@@ -301,22 +301,22 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setIdentitas({ ...identitas, kabupaten: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Email Resmi
               </label>
               <input
                 type="email"
                 value={identitas.email}
                 onChange={(e) => setIdentitas({ ...identitas, email: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Telepon Kantor
               </label>
               <input
@@ -324,11 +324,11 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setIdentitas({ ...identitas, telepon: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Jam Pelayanan
               </label>
               <input
@@ -336,17 +336,17 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setIdentitas({ ...identitas, jam_kerja: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Alamat Kantor Desa
               </label>
               <input
                 value={identitas.alamat}
                 onChange={(e) => setIdentitas({ ...identitas, alamat: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
           </div>
@@ -355,7 +355,7 @@ export function ManageProfilDesaPage() {
             <button
               type="submit"
               disabled={saving || uploading}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -372,41 +372,41 @@ export function ManageProfilDesaPage() {
       {activeTab === 'profil' && (
         <form
           onSubmit={handleSubmitProfil}
-          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="space-y-5 rounded-2xl border border-paper-line bg-white p-6 shadow-sm"
         >
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
+            <label className="mb-1 block text-xs font-semibold text-ink">
               Sejarah Singkat Desa
             </label>
             <textarea
               rows={4}
               value={profil.sejarah}
               onChange={(e) => setProfil({ ...profil, sejarah: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
+            <label className="mb-1 block text-xs font-semibold text-ink">
               Visi Desa
             </label>
             <textarea
               rows={2}
               value={profil.visi}
               onChange={(e) => setProfil({ ...profil, visi: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+              className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
             />
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="rounded-xl border border-paper-line bg-paper/60 p-4">
             <div className="mb-2 flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-700">
+              <label className="text-xs font-semibold text-ink">
                 Poin-poin Misi Desa
               </label>
               <button
                 type="button"
                 onClick={() => setProfil({ ...profil, misi: [...profil.misi, ''] })}
-                className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-800"
+                className="inline-flex items-center gap-1 rounded-lg bg-forest-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-forest-800"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Tambah Misi
@@ -422,7 +422,7 @@ export function ManageProfilDesaPage() {
                       next[idx] = e.target.value;
                       setProfil({ ...profil, misi: next });
                     }}
-                    className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none"
+                    className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm focus:border-forest-700 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -443,27 +443,27 @@ export function ManageProfilDesaPage() {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Luas Wilayah
               </label>
               <input
                 value={profil.luas_wilayah}
                 onChange={(e) => setProfil({ ...profil, luas_wilayah: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Batas Utara
               </label>
               <input
                 value={profil.batas_utara}
                 onChange={(e) => setProfil({ ...profil, batas_utara: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Batas Selatan
               </label>
               <input
@@ -471,27 +471,27 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setProfil({ ...profil, batas_selatan: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Batas Timur
               </label>
               <input
                 value={profil.batas_timur}
                 onChange={(e) => setProfil({ ...profil, batas_timur: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Batas Barat
               </label>
               <input
                 value={profil.batas_barat}
                 onChange={(e) => setProfil({ ...profil, batas_barat: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
           </div>
@@ -500,7 +500,7 @@ export function ManageProfilDesaPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -517,21 +517,21 @@ export function ManageProfilDesaPage() {
       {activeTab === 'demografi' && (
         <form
           onSubmit={handleSubmitDemografi}
-          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="space-y-5 rounded-2xl border border-paper-line bg-white p-6 shadow-sm"
         >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Tahun Data
               </label>
               <input
                 value={demografi.tahun}
                 onChange={(e) => setDemografi({ ...demografi, tahun: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Total Penduduk
               </label>
               <input
@@ -544,11 +544,11 @@ export function ManageProfilDesaPage() {
                     total_penduduk: Number(e.target.value) || 0,
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Total KK
               </label>
               <input
@@ -561,11 +561,11 @@ export function ManageProfilDesaPage() {
                     total_kk: Number(e.target.value) || 0,
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Laki-laki
               </label>
               <input
@@ -578,11 +578,11 @@ export function ManageProfilDesaPage() {
                     laki_laki: Number(e.target.value) || 0,
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Perempuan
               </label>
               <input
@@ -595,14 +595,14 @@ export function ManageProfilDesaPage() {
                     perempuan: Number(e.target.value) || 0,
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="rounded-xl border border-paper-line bg-paper/60 p-4">
             <div className="mb-3 flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-700">
+              <label className="text-xs font-semibold text-ink">
                 Sebaran Penduduk per Dusun
               </label>
               <button
@@ -613,7 +613,7 @@ export function ManageProfilDesaPage() {
                     dusun: [...demografi.dusun, { nama: '', jumlah: 0 }],
                   })
                 }
-                className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-800"
+                className="inline-flex items-center gap-1 rounded-lg bg-forest-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-forest-800"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Tambah Dusun
@@ -630,7 +630,7 @@ export function ManageProfilDesaPage() {
                       next[idx] = { ...next[idx], nama: e.target.value };
                       setDemografi({ ...demografi, dusun: next });
                     }}
-                    className="col-span-7 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                    className="col-span-7 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm"
                   />
                   <input
                     type="number"
@@ -645,7 +645,7 @@ export function ManageProfilDesaPage() {
                       };
                       setDemografi({ ...demografi, dusun: next });
                     }}
-                    className="col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                    className="col-span-4 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm"
                   />
                   <button
                     type="button"
@@ -668,7 +668,7 @@ export function ManageProfilDesaPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -685,21 +685,21 @@ export function ManageProfilDesaPage() {
       {activeTab === 'apbdes' && (
         <form
           onSubmit={handleSubmitApbdes}
-          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="space-y-5 rounded-2xl border border-paper-line bg-white p-6 shadow-sm"
         >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Tahun Anggaran
               </label>
               <input
                 value={apbdes.tahun}
                 onChange={(e) => setApbdes({ ...apbdes, tahun: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Pendapatan Desa (Rp)
               </label>
               <input
@@ -709,11 +709,11 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setApbdes({ ...apbdes, pendapatan: Number(e.target.value) || 0 })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Belanja Desa (Rp)
               </label>
               <input
@@ -723,11 +723,11 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setApbdes({ ...apbdes, belanja: Number(e.target.value) || 0 })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Pembiayaan / SilPA (Rp)
               </label>
               <input
@@ -736,21 +736,21 @@ export function ManageProfilDesaPage() {
                 onChange={(e) =>
                   setApbdes({ ...apbdes, pembiayaan: Number(e.target.value) || 0 })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
+            <label className="mb-1 block text-xs font-semibold text-ink">
               Gambar Infografis APBDes (opsional, otomatis dikompres)
             </label>
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-paper-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper/60">
                 {uploading ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-emerald-700" />
+                  <Loader2 className="h-4 w-4 animate-spin text-forest-700" />
                 ) : (
-                  <Upload className="h-4 w-4 text-emerald-700" />
+                  <Upload className="h-4 w-4 text-forest-700" />
                 )}
                 Unggah Infografis
                 <input
@@ -775,7 +775,7 @@ export function ManageProfilDesaPage() {
               <img
                 src={apbdes.infografis_url}
                 alt="Preview Infografis APBDes"
-                className="mt-3 max-h-64 rounded-xl border border-slate-200 object-contain"
+                className="mt-3 max-h-64 rounded-xl border border-paper-line object-contain"
               />
             )}
           </div>
@@ -784,7 +784,7 @@ export function ManageProfilDesaPage() {
             <button
               type="submit"
               disabled={saving || uploading}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

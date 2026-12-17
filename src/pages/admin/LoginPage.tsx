@@ -8,6 +8,7 @@ import {
   Loader2,
   Lock,
   Mail,
+  ShieldCheck,
 } from 'lucide-react';
 import { VillageLogo } from '../../components/common/VillageLogo';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -153,144 +154,187 @@ export function LoginPage() {
 
   if (checkingSession) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-700" />
-        <p className="mt-3 text-sm text-slate-600">Memeriksa sesi masuk...</p>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-4">
+        <Loader2 className="h-7 w-7 animate-spin text-forest-700" />
+        <p className="mt-3 text-sm text-ink-muted">Memeriksa sesi masuk...</p>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex justify-center">
-            <VillageLogo className="h-16 w-16" />
+    <div className="grid min-h-screen bg-paper lg:grid-cols-12">
+      {/* Editorial Left Panel */}
+      <div className="hidden flex-col justify-between bg-forest-900 p-12 text-forest-100 lg:col-span-5 lg:flex">
+        <Link to="/" className="flex items-center gap-3">
+          <VillageLogo className="h-11 w-11" />
+          <div className="leading-tight">
+            <span className="block font-serif text-lg font-bold text-white">
+              SIDESA Karangresik
+            </span>
+            <span className="block text-[11px] uppercase tracking-[0.14em] text-forest-200/70">
+              Portal Pemerintah Desa
+            </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Login Admin SIDESA
+        </Link>
+
+        <div className="max-w-md">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ochre-100">
+            Sistem Manajemen Konten Desa
+          </p>
+          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight text-white">
+            Kelola informasi, layanan warga, dan data desa dalam satu tempat.
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Panel Pengelolaan Sistem Informasi Digital Desa Karangresik
+          <p className="mt-4 text-sm leading-relaxed text-forest-100/75">
+            Akses ini diperuntukkan khusus bagi perangkat dan operator resmi
+            Pemerintah Desa Karangresik untuk memperbarui publikasi berita,
+            direktori UMKM, peta fasilitas umum, dan transparansi APBDes.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          {!isSupabaseConfigured && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-800">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-              <p>
-                Variabel lingkungan Supabase belum aktif. Buat file{' '}
-                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">
-                  .env.local
-                </code>{' '}
-                dari{' '}
-                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">
-                  .env.example
-                </code>{' '}
-                untuk mengaktifkan login.
-              </p>
-            </div>
-          )}
+        <div className="flex items-center gap-2 text-xs text-forest-200/65">
+          <ShieldCheck className="h-4 w-4 text-ochre-100" />
+          <span>Dilindungi autentikasi terenkripsi & auto-logout idle 30 menit</span>
+        </div>
+      </div>
 
-          {errorMessage && (
-            <div
-              role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-700"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              <p>{errorMessage}</p>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
-              >
-                Email Perangkat Desa
-              </label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@karangresik.desa.id"
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                />
+      {/* Form Right Panel */}
+      <div className="flex flex-col items-center justify-center px-4 py-12 sm:px-8 lg:col-span-7">
+        <div className="w-full max-w-md">
+          <div className="mb-8 lg:hidden">
+            <div className="flex items-center gap-3">
+              <VillageLogo className="h-12 w-12" />
+              <div>
+                <p className="font-serif text-xl font-bold text-forest-900">
+                  SIDESA Karangresik
+                </p>
+                <p className="text-xs text-ink-muted">Portal Perangkat Desa</p>
               </div>
             </div>
+          </div>
 
-            <div>
-              <label
-                htmlFor="password"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-forest-700">
+            Akses Terbatas
+          </p>
+          <h2 className="mt-1.5 font-serif text-3xl font-semibold text-ink">
+            Masuk ke Dashboard Admin
+          </h2>
+          <p className="mt-1.5 text-sm text-ink-muted">
+            Gunakan email dan kata sandi operator desa yang telah terdaftar.
+          </p>
+
+          <div className="mt-7 rounded-2xl border border-paper-line bg-white p-6 sm:p-8">
+            {!isSupabaseConfigured && (
+              <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-ochre-100 bg-ochre-50 p-3.5 text-xs text-ochre-700">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-ochre-600" />
+                <p>
+                  Variabel lingkungan Supabase belum aktif. Buat file{' '}
+                  <code className="rounded bg-ochre-100 px-1 py-0.5 font-mono">
+                    .env.local
+                  </code>{' '}
+                  dari{' '}
+                  <code className="rounded bg-ochre-100 px-1 py-0.5 font-mono">
+                    .env.example
+                  </code>
+                  .
+                </p>
+              </div>
+            )}
+
+            {errorMessage && (
+              <div
+                role="alert"
+                className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-700"
               >
-                Kata Sandi
-              </label>
-              <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-slate-600"
-                  aria-label={showPassword ? 'Sembunyikan sandi' : 'Lihat sandi'}
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <p>{errorMessage}</p>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-muted"
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
-                </button>
+                  Email Operator
+                </label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
+                  <input
+                    id="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="admin@karangresik.desa.id"
+                    className="w-full rounded-xl border border-paper-line bg-paper/40 py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-subtle focus:border-forest-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-700/15"
+                  />
+                </div>
               </div>
-            </div>
 
-            <button
-              type="submit"
-              disabled={submitting || cooldownLeft > 0}
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              <div>
+                <label
+                  htmlFor="password"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                >
+                  Kata Sandi
+                </label>
+                <div className="relative">
+                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
+                  <input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full rounded-xl border border-paper-line bg-paper/40 py-2.5 pl-10 pr-11 text-sm text-ink placeholder:text-ink-subtle focus:border-forest-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-700/15"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-subtle hover:text-ink"
+                    aria-label={showPassword ? 'Sembunyikan sandi' : 'Lihat sandi'}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting || cooldownLeft > 0}
+                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Memproses...
+                  </>
+                ) : cooldownLeft > 0 ? (
+                  `Tunggu ${cooldownLeft} detik...`
+                ) : (
+                  'Masuk ke Dashboard'
+                )}
+              </button>
+            </form>
+          </div>
+
+          <div className="mt-6">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-forest-700"
             >
-              {submitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Memproses...
-                </>
-              ) : cooldownLeft > 0 ? (
-                `Tunggu ${cooldownLeft} detik...`
-              ) : (
-                'Masuk ke Dashboard'
-              )}
-            </button>
-          </form>
-
-          <p className="mt-5 text-center text-xs text-slate-500">
-            Akses terbatas khusus operator & perangkat Desa Karangresik.
-          </p>
-        </div>
-
-        <div className="mt-6 text-center">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Kembali ke Beranda Publik
-          </Link>
+              <ArrowLeft className="h-4 w-4" />
+              Kembali ke Beranda Publik
+            </Link>
+          </div>
         </div>
       </div>
     </div>

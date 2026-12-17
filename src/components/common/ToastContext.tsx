@@ -49,10 +49,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => {
           const styles =
             toast.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              ? 'border-forest-200 bg-forest-50 text-forest-900'
               : toast.type === 'error'
                 ? 'border-red-200 bg-red-50 text-red-900'
-                : 'border-sky-200 bg-sky-50 text-sky-900';
+                : 'border-ochre-100 bg-ochre-50 text-ochre-700';
 
           const Icon =
             toast.type === 'success'
@@ -63,10 +63,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
           const iconColor =
             toast.type === 'success'
-              ? 'text-emerald-600'
+              ? 'text-forest-700'
               : toast.type === 'error'
                 ? 'text-red-600'
-                : 'text-sky-600';
+                : 'text-ochre-600';
 
           return (
             <div

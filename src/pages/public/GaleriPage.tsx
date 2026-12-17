@@ -59,16 +59,16 @@ export function GaleriPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8">
-        <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          Dokumentasi Visual
-        </span>
-        <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+      <div className="mb-8 border-b border-paper-line pb-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ochre-700">
+          Arsip Visual
+        </p>
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-4xl">
           Galeri Desa Karangresik
         </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
-          Arsip foto kegiatan pemerintahan, gotong royong warga, pembangunan desa,
-          serta potensi lokal.
+        <p className="mt-2 text-sm text-ink-muted">
+          Dokumentasi foto kegiatan pemerintahan, gotong royong warga, pembangunan
+          desa, serta potensi lokal.
         </p>
       </div>
 
@@ -82,10 +82,10 @@ export function GaleriPage() {
               setSelectedKategori(kat);
               setLightboxIdx(null);
             }}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+            className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
               selectedKategori === kat
-                ? 'bg-emerald-700 text-white shadow-sm'
-                : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-emerald-50 hover:text-emerald-800'
+                ? 'bg-forest-700 text-white'
+                : 'border border-paper-line bg-white text-ink-muted hover:bg-paper-warm hover:text-ink'
             }`}
           >
             {kat}
@@ -96,12 +96,12 @@ export function GaleriPage() {
       {loading ? (
         <CardSkeleton count={6} />
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-14 text-center">
-          <ImageIcon className="mx-auto h-12 w-12 text-slate-300" />
-          <h2 className="mt-3 text-base font-bold text-slate-800">
+        <div className="rounded-2xl border border-paper-line bg-white p-14 text-center">
+          <ImageIcon className="mx-auto h-12 w-12 text-ink-subtle/45" />
+          <h2 className="mt-3 font-serif text-lg font-semibold text-ink">
             Belum ada foto di galeri
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-ink-muted">
             Admin desa dapat mengunggah foto dokumentasi melalui Dashboard Admin →
             Galeri Desa.
           </p>
@@ -113,30 +113,30 @@ export function GaleriPage() {
               key={item.id}
               type="button"
               onClick={() => setLightboxIdx(idx)}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+              className="group overflow-hidden rounded-2xl border border-paper-line bg-white text-left transition-colors hover:border-forest-200"
             >
-              <div className="relative h-56 w-full overflow-hidden bg-slate-100">
+              <div className="relative h-56 w-full overflow-hidden bg-paper-warm">
                 <img
                   src={item.foto_url}
                   alt={item.judul}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-slate-900/75 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+                <span className="absolute left-3 top-3 rounded-md bg-forest-900/85 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
                   {item.kategori}
                 </span>
               </div>
               <div className="p-4">
-                <h2 className="line-clamp-1 font-bold text-slate-900">
+                <h2 className="line-clamp-1 font-serif text-lg font-semibold text-ink">
                   {item.judul}
                 </h2>
                 {item.keterangan && (
-                  <p className="mt-1 line-clamp-2 text-xs text-slate-600">
+                  <p className="mt-1 line-clamp-2 text-xs text-ink-muted">
                     {item.keterangan}
                   </p>
                 )}
                 {item.tanggal && (
-                  <p className="mt-2 flex items-center gap-1 text-[11px] text-slate-400">
+                  <p className="mt-2 flex items-center gap-1 font-mono text-[11px] text-ink-subtle">
                     <Calendar className="h-3 w-3" />
                     {formatTanggal(item.tanggal)}
                   </p>
@@ -150,7 +150,7 @@ export function GaleriPage() {
       {/* Lightbox Modal */}
       {activePhoto && lightboxIdx !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-900/95 p-4"
           onClick={() => setLightboxIdx(null)}
         >
           <button
@@ -192,28 +192,30 @@ export function GaleriPage() {
           )}
 
           <div
-            className="max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl bg-slate-900 text-white shadow-2xl"
+            className="max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl bg-ink text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={activePhoto.foto_url}
               alt={activePhoto.judul}
-              className="max-h-[72vh] w-full object-contain bg-black"
+              className="max-h-[72vh] w-full bg-black object-contain"
             />
             <div className="p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-emerald-600/30 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+                <span className="rounded-md bg-forest-700 px-2.5 py-0.5 text-xs font-semibold text-forest-50">
                   {activePhoto.kategori}
                 </span>
                 {activePhoto.tanggal && (
-                  <span className="text-xs text-slate-400">
+                  <span className="font-mono text-xs text-forest-200/70">
                     {formatTanggal(activePhoto.tanggal)}
                   </span>
                 )}
               </div>
-              <h3 className="mt-2 text-base font-bold">{activePhoto.judul}</h3>
+              <h3 className="mt-2 font-serif text-lg font-semibold">
+                {activePhoto.judul}
+              </h3>
               {activePhoto.keterangan && (
-                <p className="mt-1 text-sm text-slate-300">
+                <p className="mt-1 text-sm text-forest-100/80">
                   {activePhoto.keterangan}
                 </p>
               )}

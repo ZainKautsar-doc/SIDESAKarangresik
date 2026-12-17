@@ -179,10 +179,10 @@ export function ManageLayananPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="font-serif text-3xl font-semibold text-ink">
             Kelola Panduan Layanan Surat
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-ink-muted">
             Atur daftar jenis surat, persyaratan berkas dinamis, alur pengurusan,
             dan estimasi waktu selesai.
           </p>
@@ -191,15 +191,15 @@ export function ManageLayananPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-paper-line bg-white px-4 py-2.5 text-sm font-semibold text-ink shadow-sm hover:bg-paper/60"
           >
-            <Download className="h-4 w-4 text-emerald-700" />
+            <Download className="h-4 w-4 text-forest-700" />
             Export CSV
           </button>
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+            className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-forest-800"
           >
             <Plus className="h-4 w-4" />
             Tambah Layanan
@@ -210,9 +210,9 @@ export function ManageLayananPage() {
       {loading ? (
         <TableRowSkeleton rows={4} />
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-paper-line bg-white p-12 text-center">
           <FileText className="mx-auto h-10 w-10 text-slate-300" />
-          <p className="mt-3 text-sm font-semibold text-slate-700">
+          <p className="mt-3 text-sm font-semibold text-ink">
             Belum ada panduan layanan surat.
           </p>
         </div>
@@ -221,16 +221,16 @@ export function ManageLayananPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-start"
+              className="flex flex-col justify-between gap-4 rounded-2xl border border-paper-line bg-white p-5 shadow-sm sm:flex-row sm:items-start"
             >
               <div className="flex-1">
-                <h2 className="font-bold text-slate-900">{item.nama_surat}</h2>
+                <h2 className="font-bold text-ink">{item.nama_surat}</h2>
                 {item.deskripsi && (
-                  <p className="mt-1 text-xs text-slate-600">{item.deskripsi}</p>
+                  <p className="mt-1 text-xs text-ink-muted">{item.deskripsi}</p>
                 )}
-                <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-ink-subtle">
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-emerald-700" />
+                    <Clock className="h-3.5 w-3.5 text-forest-700" />
                     {item.estimasi_waktu}
                   </span>
                   <span>• {item.persyaratan.length} persyaratan berkas</span>
@@ -240,7 +240,7 @@ export function ManageLayananPage() {
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-paper-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper/60"
                 >
                   <Edit2 className="h-3.5 w-3.5" />
                   Edit
@@ -262,14 +262,14 @@ export function ManageLayananPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
-              <h2 className="text-lg font-bold text-slate-900">
+            <div className="mb-4 flex items-center justify-between border-b border-paper-line pb-3">
+              <h2 className="font-serif text-xl font-semibold text-ink">
                 {editingId ? 'Edit Panduan Layanan' : 'Tambah Panduan Layanan'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
+                className="rounded-lg p-1 text-ink-subtle hover:bg-slate-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -278,7 +278,7 @@ export function ManageLayananPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-ink">
                     Nama Surat *
                   </label>
                   <input
@@ -286,11 +286,11 @@ export function ManageLayananPage() {
                     value={form.nama_surat}
                     onChange={(e) => setForm({ ...form, nama_surat: e.target.value })}
                     placeholder="Surat Keterangan Usaha (SKU)"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-ink">
                     Estimasi Waktu
                   </label>
                   <input
@@ -299,26 +299,26 @@ export function ManageLayananPage() {
                       setForm({ ...form, estimasi_waktu: e.target.value })
                     }
                     placeholder="1 Hari Kerja"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-ink">
                   Deskripsi Singkat
                 </label>
                 <textarea
                   rows={2}
                   value={form.deskripsi}
                   onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                 />
               </div>
 
               {/* Daftar Syarat Dinamis */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <label className="mb-2 block text-xs font-semibold text-slate-700">
+              <div className="rounded-xl border border-paper-line bg-paper/60 p-4">
+                <label className="mb-2 block text-xs font-semibold text-ink">
                   Daftar Persyaratan Berkas
                 </label>
                 <div className="space-y-2">
@@ -327,7 +327,7 @@ export function ManageLayananPage() {
                       <input
                         value={syarat}
                         onChange={(e) => updateSyarat(idx, e.target.value)}
-                        className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none"
+                        className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm focus:border-forest-700 focus:outline-none"
                       />
                       <button
                         type="button"
@@ -351,12 +351,12 @@ export function ManageLayananPage() {
                       }
                     }}
                     placeholder="Tambah persyaratan baru..."
-                    className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none"
+                    className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm focus:border-forest-700 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={addSyarat}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+                    className="inline-flex items-center gap-1 rounded-lg bg-forest-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-forest-800"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Tambah
@@ -365,7 +365,7 @@ export function ManageLayananPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-ink">
                   Alur Pengurusan
                 </label>
                 <textarea
@@ -373,22 +373,22 @@ export function ManageLayananPage() {
                   value={form.alur}
                   onChange={(e) => setForm({ ...form, alur: e.target.value })}
                   placeholder="Langkah 1 -> Langkah 2 -> Surat selesai"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
+              <div className="flex justify-end gap-2 border-t border-paper-line pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="rounded-xl border border-paper-line px-4 py-2 text-sm font-semibold text-ink hover:bg-paper/60"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   {editingId ? 'Simpan Perubahan' : 'Simpan Layanan'}

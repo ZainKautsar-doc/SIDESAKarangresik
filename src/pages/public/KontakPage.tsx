@@ -19,31 +19,31 @@ function getCategoryStyle(kategori: string) {
   switch (kategori) {
     case 'Darurat':
       return {
-        badge: 'bg-red-100 text-red-700',
+        badge: 'bg-red-50 text-red-700',
         border: 'border-red-200',
         icon: AlertTriangle,
-        iconBg: 'bg-red-50 text-red-600',
+        iconBg: 'bg-red-50 text-red-700',
       };
     case 'Kesehatan':
       return {
-        badge: 'bg-emerald-100 text-emerald-800',
-        border: 'border-slate-200',
+        badge: 'bg-forest-50 text-forest-800',
+        border: 'border-paper-line',
         icon: HeartPulse,
-        iconBg: 'bg-emerald-50 text-emerald-700',
+        iconBg: 'bg-forest-50 text-forest-700',
       };
     case 'Keamanan':
       return {
-        badge: 'bg-sky-100 text-sky-800',
-        border: 'border-slate-200',
+        badge: 'bg-sky-50 text-sky-800',
+        border: 'border-paper-line',
         icon: Shield,
         iconBg: 'bg-sky-50 text-sky-700',
       };
     default:
       return {
-        badge: 'bg-amber-100 text-amber-800',
-        border: 'border-slate-200',
+        badge: 'bg-ochre-50 text-ochre-700',
+        border: 'border-paper-line',
         icon: Building2,
-        iconBg: 'bg-amber-50 text-amber-700',
+        iconBg: 'bg-ochre-50 text-ochre-700',
       };
   }
 }
@@ -81,14 +81,14 @@ export function KontakPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8">
-        <span className="inline-block rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
-          Layanan Cepat & Tanggap Darurat
-        </span>
-        <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          Kontak Penting & Darurat Desa
+      <div className="mb-8 border-b border-paper-line pb-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red-700">
+          Layanan Cepat &amp; Tanggap Darurat
+        </p>
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+          Kontak Penting &amp; Darurat Desa
         </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-ink-muted">
           Hubungi petugas pelayanan desa, kesehatan, keamanan, atau layanan darurat
           cukup dengan sekali klik.
         </p>
@@ -101,10 +101,10 @@ export function KontakPage() {
             key={kat}
             type="button"
             onClick={() => setSelectedKategori(kat)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+            className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
               selectedKategori === kat
-                ? 'bg-emerald-700 text-white shadow-sm'
-                : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-emerald-50 hover:text-emerald-800'
+                ? 'bg-forest-700 text-white'
+                : 'border border-paper-line bg-white text-ink-muted hover:bg-paper-warm hover:text-ink'
             }`}
           >
             {kat}
@@ -124,7 +124,7 @@ export function KontakPage() {
             return (
               <div
                 key={item.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm ${style.border}`}
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 ${style.border}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -132,33 +132,33 @@ export function KontakPage() {
                       <Icon className="h-5 w-5" />
                     </div>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.badge}`}
+                      className={`rounded-md px-2.5 py-0.5 text-xs font-semibold ${style.badge}`}
                     >
                       {item.kategori}
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-base font-bold text-slate-900">
+                  <h2 className="mt-4 font-serif text-xl font-semibold text-ink">
                     {item.nama}
                   </h2>
-                  <p className="text-xs font-medium text-slate-500">
+                  <p className="text-xs font-medium text-ink-subtle">
                     {item.jabatan_instansi}
                   </p>
                   {item.keterangan && (
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                       {item.keterangan}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-paper-line pt-4">
                   {item.no_telp && (
                     <a
                       href={`tel:${item.no_telp.replace(/[^\d+]/g, '')}`}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-forest-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-forest-800"
                     >
                       <Phone className="h-3.5 w-3.5" />
-                      Telepon ({item.no_telp})
+                      {item.no_telp}
                     </a>
                   )}
                   {waNumber && (
@@ -168,7 +168,7 @@ export function KontakPage() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-green-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-green-700"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-green-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-green-800"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       WhatsApp
@@ -183,12 +183,12 @@ export function KontakPage() {
 
       {/* Info Kantor Desa */}
       {identitas && (
-        <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900">
-            Alamat & Jam Operasional {identitas.nama_desa}
+        <div className="mt-10 rounded-2xl border border-paper-line bg-white p-6">
+          <h2 className="font-serif text-lg font-semibold text-ink">
+            Alamat &amp; Jam Operasional {identitas.nama_desa}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">{identitas.alamat}</p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-sm text-ink-muted">{identitas.alamat}</p>
+          <p className="mt-1 text-xs text-ink-subtle">
             Jam Pelayanan: {identitas.jam_kerja} • Email: {identitas.email}
           </p>
         </div>

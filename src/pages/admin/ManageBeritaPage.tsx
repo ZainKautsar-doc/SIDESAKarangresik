@@ -212,10 +212,10 @@ export function ManageBeritaPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="font-serif text-3xl font-semibold text-ink">
             Kelola Berita & Kegiatan
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-ink-muted">
             Tulis artikel kegiatan desa, atur status Publish/Draft, dan unggah foto
             dokumentasi.
           </p>
@@ -223,7 +223,7 @@ export function ManageBeritaPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+          className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-forest-800"
         >
           <Plus className="h-4 w-4" />
           Tulis Berita
@@ -233,12 +233,12 @@ export function ManageBeritaPage() {
       {/* Pencarian & Filter */}
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
           <input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul atau kategori berita..."
-            className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-emerald-600 focus:outline-none"
+            className="w-full rounded-xl border border-paper-line bg-white py-2 pl-9 pr-3 text-sm focus:border-forest-700 focus:outline-none"
           />
         </div>
         <select
@@ -246,7 +246,7 @@ export function ManageBeritaPage() {
           onChange={(e) =>
             setStatusFilter(e.target.value as 'all' | 'published' | 'draft')
           }
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-600 focus:outline-none"
+          className="rounded-xl border border-paper-line bg-white px-3 py-2 text-sm text-ink focus:border-forest-700 focus:outline-none"
         >
           <option value="all">Semua Status</option>
           <option value="published">Published</option>
@@ -257,9 +257,9 @@ export function ManageBeritaPage() {
       {loading ? (
         <TableRowSkeleton rows={4} />
       ) : filteredItems.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-paper-line bg-white p-12 text-center">
           <Newspaper className="mx-auto h-10 w-10 text-slate-300" />
-          <p className="mt-3 text-sm font-semibold text-slate-700">
+          <p className="mt-3 text-sm font-semibold text-ink">
             {items.length === 0
               ? 'Belum ada berita atau kegiatan.'
               : 'Berita tidak cocok dengan filter.'}
@@ -270,7 +270,7 @@ export function ManageBeritaPage() {
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-2xl border border-paper-line bg-white p-5 shadow-sm sm:flex-row sm:items-center"
             >
               <div className="flex items-start gap-4">
                 <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-100">
@@ -281,7 +281,7 @@ export function ManageBeritaPage() {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-slate-400">
+                    <div className="flex h-full w-full items-center justify-center text-ink-subtle">
                       <Newspaper className="h-6 w-6" />
                     </div>
                   )}
@@ -291,21 +291,21 @@ export function ManageBeritaPage() {
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         item.is_published
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-slate-100 text-slate-600'
+                          ? 'bg-forest-50 text-forest-700'
+                          : 'bg-slate-100 text-ink-muted'
                       }`}
                     >
                       {item.is_published ? 'Published' : 'Draft'}
                     </span>
-                    <span className="text-xs font-medium text-amber-700">
+                    <span className="text-xs font-medium text-ochre-700">
                       {item.kategori}
                     </span>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-ink-subtle">
                       • {formatTanggal(item.created_at)}
                     </span>
                   </div>
-                  <h2 className="mt-1 font-bold text-slate-900">{item.judul}</h2>
-                  <p className="mt-0.5 text-xs text-slate-500">/{item.slug}</p>
+                  <h2 className="mt-1 font-bold text-ink">{item.judul}</h2>
+                  <p className="mt-0.5 text-xs text-ink-subtle">/{item.slug}</p>
                 </div>
               </div>
 
@@ -313,7 +313,7 @@ export function ManageBeritaPage() {
                 <button
                   type="button"
                   onClick={() => togglePublish(item)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-paper-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper/60"
                 >
                   {item.is_published ? (
                     <>
@@ -322,7 +322,7 @@ export function ManageBeritaPage() {
                     </>
                   ) : (
                     <>
-                      <Eye className="h-3.5 w-3.5 text-emerald-700" />
+                      <Eye className="h-3.5 w-3.5 text-forest-700" />
                       Publish
                     </>
                   )}
@@ -330,7 +330,7 @@ export function ManageBeritaPage() {
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-paper-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper/60"
                 >
                   <Edit2 className="h-3.5 w-3.5" />
                   Edit
@@ -352,14 +352,14 @@ export function ManageBeritaPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
-              <h2 className="text-lg font-bold text-slate-900">
+            <div className="mb-4 flex items-center justify-between border-b border-paper-line pb-3">
+              <h2 className="font-serif text-xl font-semibold text-ink">
                 {editingId ? 'Edit Berita' : 'Tulis Berita Baru'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
+                className="rounded-lg p-1 text-ink-subtle hover:bg-slate-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -367,37 +367,37 @@ export function ManageBeritaPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-ink">
                   Judul Berita *
                 </label>
                 <input
                   required
                   value={form.judul}
                   onChange={(e) => handleJudulChange(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-ink">
                     Slug URL *
                   </label>
                   <input
                     required
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-ink">
                     Kategori
                   </label>
                   <select
                     value={form.kategori}
                     onChange={(e) => setForm({ ...form, kategori: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                   >
                     {KATEGORI_BERITA.map((kat) => (
                       <option key={kat} value={kat}>
@@ -409,7 +409,7 @@ export function ManageBeritaPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-ink">
                   Isi Artikel *
                 </label>
                 <textarea
@@ -418,20 +418,20 @@ export function ManageBeritaPage() {
                   value={form.konten}
                   onChange={(e) => setForm({ ...form, konten: e.target.value })}
                   placeholder="Tulis isi berita lengkap di sini..."
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-ink">
                   Foto Sampul (otomatis dikompres &lt;400KB)
                 </label>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-paper-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper/60">
                     {uploading ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-emerald-700" />
+                      <Loader2 className="h-4 w-4 animate-spin text-forest-700" />
                     ) : (
-                      <Upload className="h-4 w-4 text-emerald-700" />
+                      <Upload className="h-4 w-4 text-forest-700" />
                     )}
                     {uploading ? 'Mengunggah...' : 'Unggah Cover'}
                     <input
@@ -446,36 +446,36 @@ export function ManageBeritaPage() {
                     <img
                       src={form.gambar_url}
                       alt="Cover"
-                      className="h-12 w-20 rounded-lg border border-slate-200 object-cover"
+                      className="h-12 w-20 rounded-lg border border-paper-line object-cover"
                     />
                   )}
                 </div>
               </div>
 
-              <label className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
+              <label className="flex items-center gap-2.5 text-sm font-medium text-ink">
                 <input
                   type="checkbox"
                   checked={form.is_published}
                   onChange={(e) =>
                     setForm({ ...form, is_published: e.target.checked })
                   }
-                  className="h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+                  className="h-4 w-4 rounded border-paper-line text-forest-700 focus:ring-forest-700"
                 />
                 Langsung tampilkan ke publik (Publish)
               </label>
 
-              <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
+              <div className="flex justify-end gap-2 border-t border-paper-line pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="rounded-xl border border-paper-line px-4 py-2 text-sm font-semibold text-ink hover:bg-paper/60"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving || uploading}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   {editingId ? 'Simpan Perubahan' : 'Simpan Berita'}

@@ -15,6 +15,7 @@ export function PetaPage() {
     'Peta Interaktif Desa',
     'Peta digital titik fasilitas umum dan lokasi UMKM Desa Karangresik dengan rute Google Maps.'
   );
+
   const [searchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
   const [fasumList, setFasumList] = useState<Fasum[]>([]);
@@ -96,29 +97,29 @@ export function PetaPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          Peta Wilayah Interaktif
-        </span>
-        <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          Peta Desa Karangresik
+      <div className="mb-8 border-b border-paper-line pb-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-forest-700">
+          Spasial Wilayah
+        </p>
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+          Peta Interaktif Desa Karangresik
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-ink-muted">
           Eksplorasi titik Fasilitas Umum (pin hijau) dan lokasi UMKM warga (pin
-          oranye) lengkap dengan navigasi langsung ke Google Maps.
+          kuning) lengkap dengan rute langsung ke Google Maps.
         </p>
       </div>
 
       {/* Filter Layer & Kategori */}
-      <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-paper-line bg-white p-4">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => handleLayerChange('semua')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               layer === 'semua'
-                ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                ? 'bg-ink text-white'
+                : 'bg-paper text-ink-muted hover:bg-paper-warm hover:text-ink'
             }`}
           >
             <MapPin className="h-3.5 w-3.5" />
@@ -127,10 +128,10 @@ export function PetaPage() {
           <button
             type="button"
             onClick={() => handleLayerChange('fasum')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               layer === 'fasum'
-                ? 'bg-emerald-700 text-white'
-                : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                ? 'bg-forest-700 text-white'
+                : 'bg-forest-50 text-forest-800 hover:bg-forest-100'
             }`}
           >
             <Building2 className="h-3.5 w-3.5" />
@@ -139,10 +140,10 @@ export function PetaPage() {
           <button
             type="button"
             onClick={() => handleLayerChange('umkm')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               layer === 'umkm'
-                ? 'bg-amber-600 text-white'
-                : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+                ? 'bg-ochre-600 text-white'
+                : 'bg-ochre-50 text-ochre-700 hover:bg-ochre-100'
             }`}
           >
             <Store className="h-3.5 w-3.5" />
@@ -156,10 +157,10 @@ export function PetaPage() {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-emerald-700 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-forest-700 text-white'
+                  : 'bg-paper text-ink-muted hover:bg-paper-warm hover:text-ink'
               }`}
             >
               {cat}
@@ -179,29 +180,29 @@ export function PetaPage() {
           />
         </div>
 
-        <div className="flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm lg:h-[560px]">
-          <div className="border-b border-slate-200 px-4 py-3.5">
-            <h2 className="text-sm font-bold text-slate-900">
+        <div className="flex flex-col rounded-2xl border border-paper-line bg-white lg:h-[560px]">
+          <div className="border-b border-paper-line px-4 py-3.5">
+            <h2 className="font-serif text-base font-semibold text-ink">
               Daftar Lokasi ({filteredMarkers.length})
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-subtle">
               Klik lokasi untuk memfokuskan peta
             </p>
           </div>
-          <div className="flex-1 divide-y divide-slate-100 overflow-y-auto p-2">
+          <div className="flex-1 divide-y divide-paper-line overflow-y-auto p-2">
             {loading ? (
-              <p className="p-4 text-center text-xs text-slate-500">
+              <p className="p-4 text-center text-xs text-ink-subtle">
                 Memuat titik lokasi...
               </p>
             ) : filteredMarkers.length === 0 ? (
-              <p className="p-4 text-center text-xs text-slate-500">
+              <p className="p-4 text-center text-xs text-ink-subtle">
                 Tidak ada lokasi pada filter ini.
               </p>
             ) : (
               filteredMarkers.map((item) => (
                 <div
                   key={`${item.type}-${item.id}`}
-                  className="flex items-start justify-between gap-2 rounded-xl p-3 transition-colors hover:bg-slate-50"
+                  className="flex items-start justify-between gap-2 rounded-xl p-3 transition-colors hover:bg-paper/60"
                 >
                   <button
                     type="button"
@@ -209,19 +210,19 @@ export function PetaPage() {
                     className="flex-1 text-left"
                   >
                     <span
-                      className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-semibold ${
                         item.type === 'umkm'
-                          ? 'bg-amber-100 text-amber-800'
-                          : 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-ochre-50 text-ochre-700'
+                          : 'bg-forest-50 text-forest-800'
                       }`}
                     >
                       {item.type === 'umkm' ? `UMKM • ${item.category}` : item.category}
                     </span>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">
+                    <p className="mt-1 text-sm font-semibold text-ink">
                       {item.title}
                     </p>
                     {item.dusun && (
-                      <p className="text-xs text-slate-500">{item.dusun}</p>
+                      <p className="text-xs text-ink-subtle">{item.dusun}</p>
                     )}
                   </button>
                   <a
@@ -229,7 +230,7 @@ export function PetaPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Buka rute di Google Maps"
-                    className="mt-1 rounded-lg p-2 text-emerald-700 hover:bg-emerald-50"
+                    className="mt-1 rounded-lg p-2 text-forest-700 hover:bg-forest-50"
                   >
                     <ExternalLink className="h-4 w-4" />
                   </a>

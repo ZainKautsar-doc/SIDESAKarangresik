@@ -2,17 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Building2,
+  ArrowUpRight,
   Calendar,
   Clock,
   FileText,
-  Home,
+  ImageIcon,
   MapPin,
   MessageCircle,
   Newspaper,
   Phone,
   Store,
-  Users,
 } from 'lucide-react';
 import { MapViewer, type MapMarkerItem } from '../../components/common/MapViewer';
 import { CardSkeleton } from '../../components/common/Skeleton';
@@ -20,12 +19,14 @@ import { VillageLogo } from '../../components/common/VillageLogo';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import {
   fetchAllInfoDesa,
+  fetchPublicAgenda,
   fetchPublicFasum,
   fetchPublicLayanan,
   fetchPublicUmkm,
   fetchPublishedBerita,
 } from '../../lib/publicData';
 import type {
+  Agenda,
   Berita,
   Fasum,
   InfoDemografi,
@@ -41,6 +42,7 @@ export function HomePage() {
     'Beranda',
     'Portal resmi Pemerintah Desa Karangresik — profil desa, layanan surat, peta interaktif, berita, dan katalog UMKM lokal.'
   );
+
   const [loading, setLoading] = useState(true);
   const [identitas, setIdentitas] = useState<InfoIdentitas | null>(null);
   const [demografi, setDemografi] = useState<InfoDemografi | null>(null);
@@ -48,16 +50,18 @@ export function HomePage() {
   const [beritaList, setBeritaList] = useState<Berita[]>([]);
   const [fasumList, setFasumList] = useState<Fasum[]>([]);
   const [layananList, setLayananList] = useState<LayananSurat[]>([]);
+  const [agendaList, setAgendaList] = useState<Agenda[]>([]);
 
   useEffect(() => {
     let active = true;
     async function load() {
-      const [info, umkm, berita, fasum, layanan] = await Promise.all([
+      const [info, umkm, berita, fasum, layanan, agenda] = await Promise.all([
         fetchAllInfoDesa(),
         fetchPublicUmkm(),
         fetchPublishedBerita(),
         fetchPublicFasum(),
         fetchPublicLayanan(),
+        fetchPublicAgenda(),
       ]);
       if (!active) return;
       setIdentitas(info.identitas);
@@ -66,6 +70,7 @@ export function HomePage() {
       setBeritaList(berita);
       setFasumList(fasum);
       setLayananList(layanan);
+      setAgendaList(agenda);
       setLoading(false);
     }
     load();
@@ -100,323 +105,421 @@ export function HomePage() {
       })),
   ];
 
-  const stats = [
-    {
-      label: 'Total Penduduk',
-      value: demografi ? `${formatNumber(demografi.total_penduduk)} Jiwa` : '—',
-      icon: Users,
-      accent: 'bg-emerald-50 text-emerald-700',
-    },
-    {
-      label: 'Kepala Keluarga',
-      value: demografi ? `${formatNumber(demografi.total_kk)} KK` : '—',
-      icon: Home,
-      accent: 'bg-sky-50 text-sky-700',
-    },
-    {
-      label: 'UMKM Terdaftar',
-      value: `${umkmList.length} Usaha`,
-      icon: Store,
-      accent: 'bg-amber-50 text-amber-700',
-    },
-    {
-      label: 'Fasilitas Umum',
-      value: `${fasumList.length} Titik`,
-      icon: Building2,
-      accent: 'bg-violet-50 text-violet-700',
-    },
-  ];
+  const featuredNews = beritaList[0];
+  const secondaryNews = beritaList.slice(1, 3);
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-700 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center rounded-full bg-amber-400/20 px-3.5 py-1 text-xs font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/30">
-                Portal Resmi {identitas?.nama_desa || 'Desa Karangresik'}
-              </span>
-              <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                Sistem Informasi Digital{' '}
-                <span className="text-amber-300">Desa Karangresik</span>
+      {/* Split Editorial Hero */}
+      <section className="relative border-b border-paper-line bg-paper bg-contour">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Editorial Copy */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest-700">
+                <span className="h-px w-8 bg-ochre-600" />
+                <span>
+                  Pemerintah {identitas?.nama_desa || 'Desa Karangresik'}
+                </span>
+              </div>
+
+              <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.12] text-ink sm:text-5xl lg:text-[3.4rem]">
+                Pusat Informasi &amp; Layanan Digital{' '}
+                <span className="italic text-forest-700">Desa Karangresik</span>
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-emerald-100 sm:text-lg">
-                Akses informasi profil desa, transparansi APBDes, panduan layanan
-                surat administrasi, peta interaktif wilayah, dan katalog UMKM lokal
-                dalam satu portal terpadu.
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                Akses panduan administrasi surat, transparansi APBDes, peta
+                interaktif fasilitas umum, agenda warga, serta katalog UMKM lokal
+                secara cepat dan terbuka.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   to="/layanan"
-                  className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-sm transition-colors hover:bg-amber-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-800"
                 >
                   <FileText className="h-4 w-4" />
                   Panduan Layanan Surat
                 </Link>
                 <Link
                   to="/umkm"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-5 py-3 text-sm font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/25"
+                  className="inline-flex items-center gap-2 rounded-xl border border-paper-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-forest-200 hover:bg-forest-50 hover:text-forest-800"
                 >
-                  <Store className="h-4 w-4" />
-                  Jelajahi UMKM Lokal
+                  <Store className="h-4 w-4 text-ochre-600" />
+                  Direktori UMKM
+                </Link>
+                <Link
+                  to="/profil"
+                  className="inline-flex items-center gap-1 px-2 py-2 text-sm font-semibold text-forest-700 transition-colors hover:text-forest-900"
+                >
+                  Profil &amp; APBDes
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
-            <div className="hidden shrink-0 md:flex md:flex-col md:items-center">
-              <div className="rounded-3xl bg-white/10 p-6 backdrop-blur-sm ring-1 ring-white/20">
-                <VillageLogo
-                  logoUrl={identitas?.logo_url || undefined}
-                  className="h-32 w-32 drop-shadow-lg"
-                />
+
+            {/* Right Editorial Civic Card */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-paper-line bg-white shadow-sm">
+                <div className="flex items-center gap-4 border-b border-paper-line bg-forest-900 px-6 py-5 text-white">
+                  <VillageLogo
+                    logoUrl={identitas?.logo_url || undefined}
+                    className="h-14 w-14 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ochre-100">
+                      Data Ringkas Wilayah
+                    </p>
+                    <p className="truncate font-serif text-xl font-semibold text-white">
+                      {identitas?.nama_desa || 'Desa Karangresik'}
+                    </p>
+                    <p className="truncate text-xs text-forest-200/80">
+                      {identitas?.kecamatan || 'Kecamatan'},{' '}
+                      {identitas?.kabupaten || 'Kabupaten'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 2x2 Tabular KPI Grid */}
+                <div className="grid grid-cols-2 divide-x divide-y divide-paper-line">
+                  <div className="p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+                      Penduduk
+                    </p>
+                    <p className="mt-1.5 font-mono text-2xl font-semibold text-ink">
+                      {loading || !demografi
+                        ? '—'
+                        : formatNumber(demografi.total_penduduk)}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-muted">Jiwa terdaftar</p>
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+                      Kepala Keluarga
+                    </p>
+                    <p className="mt-1.5 font-mono text-2xl font-semibold text-ink">
+                      {loading || !demografi
+                        ? '—'
+                        : formatNumber(demografi.total_kk)}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-muted">
+                      Tahun {demografi?.tahun || '2026'}
+                    </p>
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+                      UMKM Lokal
+                    </p>
+                    <p className="mt-1.5 font-mono text-2xl font-semibold text-forest-700">
+                      {loading ? '—' : umkmList.length}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-muted">Usaha warga</p>
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+                      Fasilitas Umum
+                    </p>
+                    <p className="mt-1.5 font-mono text-2xl font-semibold text-ochre-700">
+                      {loading ? '—' : fasumList.length}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-muted">Titik di peta</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 border-t border-paper-line bg-paper/60 px-6 py-3.5 text-xs text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5 truncate">
+                    <Clock className="h-3.5 w-3.5 shrink-0 text-forest-700" />
+                    {identitas?.jam_kerja || 'Senin - Jumat, 08.00 - 15.00 WIB'}
+                  </span>
+                  <Link
+                    to="/kontak"
+                    className="shrink-0 font-semibold text-forest-700 hover:underline"
+                  >
+                    Kontak &rarr;
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Ringkasan Statistik Desa */}
-      <section className="mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {stats.map((stat) => {
-            const Icon = stat.icon;
-            return (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
-              >
-                <div className={`inline-flex rounded-xl p-2.5 ${stat.accent}`}>
-                  <Icon className="h-5 w-5" />
-                </div>
-                <p className="mt-3 text-lg font-extrabold text-slate-900 sm:text-2xl">
-                  {loading ? '...' : stat.value}
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-slate-500">
-                  {stat.label}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Pintasan Layanan Administrasi */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      {/* Panduan Layanan Administrasi — Numbered Editorial Index */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col justify-between gap-3 border-b border-paper-line pb-5 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ochre-700">
               Pelayanan Publik
-            </span>
-            <h2 className="mt-1 text-2xl font-bold text-slate-900">
-              Pintasan Layanan Administrasi
+            </p>
+            <h2 className="mt-1.5 font-serif text-3xl font-semibold text-ink">
+              Panduan Layanan Administrasi
             </h2>
           </div>
           <Link
             to="/layanan"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-900"
           >
-            Lihat semua layanan
+            Semua jenis surat
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {layananList.slice(0, 4).map((item) => (
+          {layananList.slice(0, 4).map((item, idx) => (
             <Link
               key={item.id}
               to="/layanan"
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+              className="group flex flex-col justify-between rounded-2xl border border-paper-line bg-white p-5 transition-colors hover:border-forest-200 hover:bg-forest-50/40"
             >
               <div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white transition-colors">
-                  <FileText className="h-5 w-5" />
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-semibold text-ochre-700">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-[11px] font-medium text-ink-subtle">
+                    {item.estimasi_waktu}
+                  </span>
                 </div>
-                <h3 className="mt-3.5 text-base font-bold text-slate-900">
+                <h3 className="mt-3 font-serif text-lg font-semibold leading-snug text-ink group-hover:text-forest-800">
                   {item.nama_surat}
                 </h3>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                  {item.deskripsi || 'Lihat syarat dokumen dan alur pengurusan di Kantor Desa.'}
+                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                  {item.deskripsi ||
+                    'Lihat daftar berkas persyaratan dan alur pengurusan di Kantor Desa.'}
                 </p>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                <span className="inline-flex items-center gap-1 text-slate-500">
-                  <Clock className="h-3.5 w-3.5" />
-                  {item.estimasi_waktu}
-                </span>
-                <span className="font-semibold text-emerald-700">
-                  {item.persyaratan.length} syarat &rarr;
-                </span>
+              <div className="mt-5 flex items-center justify-between border-t border-paper-line pt-3 text-xs font-semibold text-forest-700">
+                <span>{item.persyaratan.length} syarat berkas</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Sorotan UMKM Unggulan */}
-      <section className="border-y border-slate-200 bg-white py-12">
+      {/* Berita & Kegiatan — Editorial Featured + Stacked */}
+      <section className="border-y border-paper-line bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-3 border-b border-paper-line pb-5 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600">
-                Ekonomi Lokal
-              </span>
-              <h2 className="mt-1 text-2xl font-bold text-slate-900">
-                UMKM Unggulan Desa Karangresik
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-forest-700">
+                Warta Desa
+              </p>
+              <h2 className="mt-1.5 font-serif text-3xl font-semibold text-ink">
+                Berita &amp; Kegiatan Terbaru
               </h2>
             </div>
             <Link
-              to="/umkm"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+              to="/berita"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-900"
             >
-              Jelajahi semua UMKM
+              Arsip berita lengkap
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           {loading ? (
             <CardSkeleton count={3} />
-          ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {umkmList.slice(0, 4).map((umkm) => (
-                <div
-                  key={umkm.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/50 shadow-sm transition-shadow hover:shadow-md"
-                >
-                  <div className="relative h-40 w-full bg-gradient-to-br from-emerald-100 to-amber-50">
-                    {umkm.foto_url ? (
-                      <img
-                        src={umkm.foto_url}
-                        alt={umkm.nama_usaha}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center text-emerald-700/60">
-                        <Store className="h-10 w-10" />
-                        <span className="mt-1 text-xs font-medium">{umkm.kategori}</span>
-                      </div>
-                    )}
-                    <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-amber-700 shadow-sm">
-                      {umkm.kategori}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-4">
-                    <h3 className="font-bold text-slate-900 line-clamp-1">
-                      {umkm.nama_usaha}
-                    </h3>
-                    {umkm.kisaran_harga && (
-                      <p className="mt-1 text-xs font-semibold text-emerald-700">
-                        {umkm.kisaran_harga}
-                      </p>
-                    )}
-                    {umkm.dusun && (
-                      <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
-                        <MapPin className="h-3.5 w-3.5 shrink-0" />
-                        {umkm.dusun}
-                      </p>
-                    )}
-                    <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600">
-                      {umkm.deskripsi}
-                    </p>
-                    <a
-                      href={buildWhatsAppOrderUrl(umkm.no_wa, umkm.nama_usaha)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-green-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-green-700"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      Pesan via WhatsApp
-                    </a>
-                  </div>
+          ) : featuredNews ? (
+            <div className="grid gap-6 lg:grid-cols-12">
+              {/* Featured Article */}
+              <Link
+                to={`/berita/${featuredNews.slug}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-paper-line bg-paper/40 transition-colors hover:border-forest-200 lg:col-span-7"
+              >
+                <div className="relative h-60 w-full bg-forest-50 sm:h-72">
+                  {featuredNews.gambar_url ? (
+                    <img
+                      src={featuredNews.gambar_url}
+                      alt={featuredNews.judul}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-contour p-6 text-center">
+                      <Newspaper className="h-10 w-10 text-forest-700/40" />
+                      <span className="mt-2 font-serif text-sm italic text-forest-800/70">
+                        Publikasi Resmi Desa Karangresik
+                      </span>
+                    </div>
+                  )}
+                  <span className="absolute left-4 top-4 rounded-md bg-forest-900 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                    {featuredNews.kategori}
+                  </span>
                 </div>
-              ))}
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="font-mono text-xs text-ink-subtle">
+                    {formatTanggal(featuredNews.created_at)}
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-semibold leading-snug text-ink group-hover:text-forest-800">
+                    {featuredNews.judul}
+                  </h3>
+                  <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                    {featuredNews.konten}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700">
+                    Baca artikel lengkap
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </Link>
+
+              {/* Secondary Articles + Upcoming Agenda */}
+              <div className="flex flex-col gap-5 lg:col-span-5">
+                {secondaryNews.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`/berita/${item.slug}`}
+                    className="group rounded-2xl border border-paper-line bg-white p-5 transition-colors hover:border-forest-200 hover:bg-paper/40"
+                  >
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className="font-semibold text-ochre-700">
+                        {item.kategori}
+                      </span>
+                      <span className="text-paper-line">•</span>
+                      <span className="font-mono text-ink-subtle">
+                        {formatTanggal(item.created_at)}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-serif text-lg font-semibold leading-snug text-ink group-hover:text-forest-800">
+                      {item.judul}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                      {item.konten}
+                    </p>
+                  </Link>
+                ))}
+
+                {/* Mini Agenda Box */}
+                {agendaList.length > 0 && (
+                  <div className="mt-auto rounded-2xl border border-forest-200 bg-forest-50/70 p-5">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-forest-800">
+                        <Calendar className="h-3.5 w-3.5" />
+                        Agenda Terdekat
+                      </span>
+                      <Link
+                        to="/agenda"
+                        className="text-xs font-semibold text-forest-700 hover:underline"
+                      >
+                        Semua jadwal &rarr;
+                      </Link>
+                    </div>
+                    <p className="mt-2.5 font-serif text-base font-semibold text-ink">
+                      {agendaList[0].judul}
+                    </p>
+                    <p className="mt-1 font-mono text-xs text-ink-muted">
+                      {formatTanggal(agendaList[0].tanggal)}
+                      {agendaList[0].waktu ? ` • ${agendaList[0].waktu}` : ''}
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
-          )}
+          ) : null}
         </div>
       </section>
 
-      {/* Berita & Kegiatan Terbaru */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      {/* Sorotan UMKM Unggulan */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col justify-between gap-3 border-b border-paper-line pb-5 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-              Kabar Desa
-            </span>
-            <h2 className="mt-1 text-2xl font-bold text-slate-900">
-              Berita & Kegiatan Terbaru
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ochre-700">
+              Ekonomi Kerakyatan
+            </p>
+            <h2 className="mt-1.5 font-serif text-3xl font-semibold text-ink">
+              UMKM Unggulan Warga
             </h2>
           </div>
           <Link
-            to="/berita"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            to="/umkm"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-900"
           >
-            Semua berita
+            Jelajahi direktori UMKM
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
         {loading ? (
-          <CardSkeleton count={3} />
+          <CardSkeleton count={4} />
         ) : (
-          <div className="grid gap-5 md:grid-cols-3">
-            {beritaList.slice(0, 3).map((item) => (
-              <Link
-                key={item.id}
-                to={`/berita/${item.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {umkmList.slice(0, 4).map((umkm) => (
+              <div
+                key={umkm.id}
+                className="flex flex-col overflow-hidden rounded-2xl border border-paper-line bg-white transition-colors hover:border-forest-200"
               >
-                <div className="relative h-44 w-full bg-gradient-to-br from-emerald-50 to-slate-100">
-                  {item.gambar_url ? (
+                <div className="relative h-40 w-full bg-paper-warm">
+                  {umkm.foto_url ? (
                     <img
-                      src={item.gambar_url}
-                      alt={item.judul}
+                      src={umkm.foto_url}
+                      alt={umkm.nama_usaha}
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-emerald-700/40">
-                      <Newspaper className="h-12 w-12" />
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-contour p-4 text-center">
+                      <Store className="h-7 w-7 text-forest-700/45" />
+                      <span className="mt-1.5 font-serif text-xs italic text-ink-muted">
+                        {umkm.kategori} Lokal
+                      </span>
                     </div>
                   )}
-                  <span className="absolute left-3 top-3 rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-semibold text-white">
-                    {item.kategori}
+                  <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-ochre-700 ring-1 ring-paper-line">
+                    {umkm.kategori}
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="flex items-center gap-1.5 text-xs text-slate-500">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {formatTanggal(item.created_at)}
-                  </p>
-                  <h3 className="mt-2 line-clamp-2 text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                    {item.judul}
+                <div className="flex flex-1 flex-col p-4">
+                  <h3 className="line-clamp-1 font-serif text-lg font-semibold text-ink">
+                    {umkm.nama_usaha}
                   </h3>
-                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
-                    {item.konten}
+                  {umkm.kisaran_harga && (
+                    <p className="mt-1 font-mono text-xs font-semibold text-forest-700">
+                      {umkm.kisaran_harga}
+                    </p>
+                  )}
+                  {umkm.dusun && (
+                    <p className="mt-1 flex items-center gap-1 text-xs text-ink-subtle">
+                      <MapPin className="h-3 w-3 shrink-0" />
+                      {umkm.dusun}
+                    </p>
+                  )}
+                  <p className="mt-2.5 line-clamp-2 flex-1 text-xs leading-relaxed text-ink-muted">
+                    {umkm.deskripsi}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
-                    Baca selengkapnya
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
+                  <a
+                    href={buildWhatsAppOrderUrl(umkm.no_wa, umkm.nama_usaha)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-green-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-green-800"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    Pesan via WhatsApp
+                  </a>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         )}
       </section>
 
-      {/* Cuplikan Peta Desa */}
-      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+      {/* Cuplikan Peta + Strip Akses Cepat */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-paper-line bg-white p-5 sm:p-7">
+          <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-xl font-bold text-slate-900">
-                Peta Wilayah & Lokasi Penting
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-forest-700">
+                Spasial &amp; Lokasi
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-ink">
+                Peta Wilayah Desa Karangresik
               </h2>
-              <p className="mt-0.5 text-sm text-slate-600">
-                Titik fasilitas umum (hijau) dan UMKM lokal (oranye) di Desa Karangresik.
+              <p className="mt-1 text-xs text-ink-muted">
+                Pin hijau menandai Fasilitas Umum, pin kuning menandai lokasi UMKM warga.
               </p>
             </div>
             <Link
               to="/peta"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-forest-700 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-forest-800"
             >
               <MapPin className="h-4 w-4" />
               Buka Peta Penuh
@@ -424,56 +527,55 @@ export function HomePage() {
           </div>
           <MapViewer markers={mapMarkers} heightClassName="h-[360px]" />
         </div>
-      </section>
 
-      {/* Banner Kontak Darurat & Agenda */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-2xl border border-red-200 bg-red-50/70 p-6 sm:flex-row sm:items-center">
+        {/* Bottom Civic Shortcuts */}
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-red-200/80 bg-white p-6 sm:flex-row sm:items-center">
             <div>
-              <span className="inline-block rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-bold text-red-700">
-                Layanan Cepat
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-red-700">
+                Tanggap Cepat
               </span>
-              <h2 className="mt-2 text-lg font-bold text-slate-900">
-                Kontak Penting & Darurat Desa
-              </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Nomor telepon & WA Kantor Desa, Bidan, Ambulans, Babinsa, dan Darurat 112.
+              <h3 className="mt-1 font-serif text-xl font-semibold text-ink">
+                Kontak Penting &amp; Darurat
+              </h3>
+              <p className="mt-1 text-xs text-ink-muted">
+                Kantor Desa, Bidan, Ambulans Siaga, Babinsa, Bhabinkamtibmas, dan 112.
               </p>
             </div>
             <Link
               to="/kontak"
-              className="mt-4 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-red-700 sm:mt-0"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-red-700 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-red-800"
             >
-              <Phone className="h-4 w-4" />
-              Lihat Kontak
+              <Phone className="h-3.5 w-3.5" />
+              Buka Kontak
             </Link>
           </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-paper-line bg-white p-6 sm:flex-row sm:items-center">
             <div>
-              <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-                Jadwal Desa
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-forest-700">
+                Dokumentasi &amp; Jadwal
               </span>
-              <h2 className="mt-2 text-lg font-bold text-slate-900">
-                Agenda & Galeri Kegiatan
-              </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Pantau jadwal Posyandu, Musdes, kerja bakti, serta dokumentasi foto desa.
+              <h3 className="mt-1 font-serif text-xl font-semibold text-ink">
+                Agenda &amp; Galeri Desa
+              </h3>
+              <p className="mt-1 text-xs text-ink-muted">
+                Lihat jadwal kegiatan warga mendatang serta arsip foto dokumentasi desa.
               </p>
             </div>
-            <div className="mt-4 flex shrink-0 gap-2 sm:mt-0">
+            <div className="flex shrink-0 gap-2">
               <Link
                 to="/agenda"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-800"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-forest-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-forest-800"
               >
-                <Calendar className="h-4 w-4" />
+                <Calendar className="h-3.5 w-3.5" />
                 Agenda
               </Link>
               <Link
                 to="/galeri"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-paper-line bg-paper px-4 py-2.5 text-xs font-semibold text-ink hover:bg-paper-warm"
               >
+                <ImageIcon className="h-3.5 w-3.5 text-forest-700" />
                 Galeri
               </Link>
             </div>

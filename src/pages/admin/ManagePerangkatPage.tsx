@@ -166,10 +166,10 @@ export function ManagePerangkatPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="font-serif text-3xl font-semibold text-ink">
             Kelola Perangkat & Struktur Desa
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-ink-muted">
             Kelola nama, jabatan, urutan tampil, dan foto perangkat Pemerintah Desa
             Karangresik.
           </p>
@@ -178,15 +178,15 @@ export function ManagePerangkatPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-paper-line bg-white px-4 py-2.5 text-sm font-semibold text-ink shadow-sm hover:bg-paper/60"
           >
-            <Download className="h-4 w-4 text-emerald-700" />
+            <Download className="h-4 w-4 text-forest-700" />
             Export CSV
           </button>
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+            className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-forest-800"
           >
             <Plus className="h-4 w-4" />
             Tambah Perangkat
@@ -197,9 +197,9 @@ export function ManagePerangkatPage() {
       {loading ? (
         <TableRowSkeleton rows={4} />
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-paper-line bg-white p-12 text-center">
           <Users className="mx-auto h-10 w-10 text-slate-300" />
-          <p className="mt-3 text-sm font-semibold text-slate-700">
+          <p className="mt-3 text-sm font-semibold text-ink">
             Belum ada data perangkat desa.
           </p>
         </div>
@@ -208,26 +208,26 @@ export function ManagePerangkatPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="flex flex-col justify-between rounded-2xl border border-paper-line bg-white p-5 shadow-sm"
             >
               <div className="flex items-center gap-4">
                 {item.foto_url ? (
                   <img
                     src={item.foto_url}
                     alt={item.nama}
-                    className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-emerald-100"
+                    className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-forest-100"
                   />
                 ) : (
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-700">
                     <UserCircle2 className="h-10 w-10" />
                   </div>
                 )}
                 <div className="min-w-0">
-                  <span className="text-[11px] font-semibold text-slate-400">
+                  <span className="text-[11px] font-semibold text-ink-subtle">
                     Urutan #{item.urutan}
                   </span>
-                  <h2 className="truncate font-bold text-slate-900">{item.nama}</h2>
-                  <p className="text-xs font-medium text-amber-700">{item.jabatan}</p>
+                  <h2 className="truncate font-bold text-ink">{item.nama}</h2>
+                  <p className="text-xs font-medium text-ochre-700">{item.jabatan}</p>
                 </div>
               </div>
 
@@ -235,7 +235,7 @@ export function ManagePerangkatPage() {
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-paper-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper/60"
                 >
                   <Edit2 className="h-3.5 w-3.5" />
                   Edit
@@ -257,14 +257,14 @@ export function ManagePerangkatPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
-              <h2 className="text-lg font-bold text-slate-900">
+            <div className="mb-4 flex items-center justify-between border-b border-paper-line pb-3">
+              <h2 className="font-serif text-xl font-semibold text-ink">
                 {editingId ? 'Edit Perangkat Desa' : 'Tambah Perangkat Desa'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
+                className="rounded-lg p-1 text-ink-subtle hover:bg-slate-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -272,20 +272,20 @@ export function ManagePerangkatPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-ink">
                   Nama Lengkap & Gelar *
                 </label>
                 <input
                   required
                   value={form.nama}
                   onChange={(e) => setForm({ ...form, nama: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="col-span-2">
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-ink">
                     Jabatan *
                   </label>
                   <input
@@ -293,11 +293,11 @@ export function ManagePerangkatPage() {
                     value={form.jabatan}
                     onChange={(e) => setForm({ ...form, jabatan: e.target.value })}
                     placeholder="Kepala Desa"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-ink">
                     Urutan
                   </label>
                   <input
@@ -305,21 +305,21 @@ export function ManagePerangkatPage() {
                     min={1}
                     value={form.urutan}
                     onChange={(e) => setForm({ ...form, urutan: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-ink">
                   Foto Profil (otomatis dikompres)
                 </label>
                 <div className="flex items-center gap-3">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-paper-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper/60">
                     {uploading ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-emerald-700" />
+                      <Loader2 className="h-4 w-4 animate-spin text-forest-700" />
                     ) : (
-                      <Upload className="h-4 w-4 text-emerald-700" />
+                      <Upload className="h-4 w-4 text-forest-700" />
                     )}
                     {uploading ? 'Mengunggah...' : 'Pilih Foto'}
                     <input
@@ -334,24 +334,24 @@ export function ManagePerangkatPage() {
                     <img
                       src={form.foto_url}
                       alt="Preview"
-                      className="h-12 w-12 rounded-full border border-slate-200 object-cover"
+                      className="h-12 w-12 rounded-full border border-paper-line object-cover"
                     />
                   )}
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
+              <div className="flex justify-end gap-2 border-t border-paper-line pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="rounded-xl border border-paper-line px-4 py-2 text-sm font-semibold text-ink hover:bg-paper/60"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving || uploading}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   {editingId ? 'Simpan Perubahan' : 'Simpan'}
