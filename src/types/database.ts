@@ -123,3 +123,47 @@ export interface InfoDesaRow<K extends InfoDesaKey = InfoDesaKey> {
   konten: InfoDesaMap[K];
   updated_at: string;
 }
+
+export type AgendaKategori =
+  | 'Pemerintahan'
+  | 'Kesehatan'
+  | 'Kegiatan'
+  | 'Sosial'
+  | 'Bantuan';
+
+export interface Agenda {
+  id: string;
+  judul: string;
+  kategori: AgendaKategori | string;
+  tanggal: string;
+  waktu: string | null;
+  lokasi: string | null;
+  deskripsi: string | null;
+  created_at: string;
+}
+
+export type GaleriKategori = 'Kegiatan' | 'Potensi Desa' | 'Pembangunan' | 'UMKM';
+
+export interface GaleriItem {
+  id: string;
+  judul: string;
+  kategori: GaleriKategori | string;
+  keterangan: string | null;
+  foto_url: string;
+  tanggal: string | null;
+  created_at: string;
+}
+
+export type KontakKategori = 'Darurat' | 'Kesehatan' | 'Keamanan' | 'Pelayanan';
+
+export interface KontakPenting {
+  id: string;
+  nama: string;
+  jabatan_instansi: string;
+  kategori: KontakKategori | string;
+  no_telp: string | null;
+  no_wa: string | null;
+  keterangan: string | null;
+  urutan: number;
+  created_at: string;
+}

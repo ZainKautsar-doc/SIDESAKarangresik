@@ -28,6 +28,15 @@ const BeritaDetailPage = lazy(() =>
     default: m.BeritaDetailPage,
   }))
 );
+const AgendaPage = lazy(() =>
+  import('./pages/public/AgendaPage').then((m) => ({ default: m.AgendaPage }))
+);
+const GaleriPage = lazy(() =>
+  import('./pages/public/GaleriPage').then((m) => ({ default: m.GaleriPage }))
+);
+const KontakPage = lazy(() =>
+  import('./pages/public/KontakPage').then((m) => ({ default: m.KontakPage }))
+);
 const NotFoundPage = lazy(() =>
   import('./pages/public/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
@@ -75,6 +84,21 @@ const ManageProfilDesaPage = lazy(() =>
     default: m.ManageProfilDesaPage,
   }))
 );
+const ManageAgendaPage = lazy(() =>
+  import('./pages/admin/ManageAgendaPage').then((m) => ({
+    default: m.ManageAgendaPage,
+  }))
+);
+const ManageGaleriPage = lazy(() =>
+  import('./pages/admin/ManageGaleriPage').then((m) => ({
+    default: m.ManageGaleriPage,
+  }))
+);
+const ManageKontakPage = lazy(() =>
+  import('./pages/admin/ManageKontakPage').then((m) => ({
+    default: m.ManageKontakPage,
+  }))
+);
 const SettingsPage = lazy(() =>
   import('./pages/admin/SettingsPage').then((m) => ({ default: m.SettingsPage }))
 );
@@ -102,6 +126,9 @@ export default function App() {
               <Route path="/layanan" element={<LayananPage />} />
               <Route path="/berita" element={<BeritaListPage />} />
               <Route path="/berita/:slug" element={<BeritaDetailPage />} />
+              <Route path="/agenda" element={<AgendaPage />} />
+              <Route path="/galeri" element={<GaleriPage />} />
+              <Route path="/kontak" element={<KontakPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
 
@@ -119,6 +146,9 @@ export default function App() {
                 <Route path="layanan" element={<ManageLayananPage />} />
                 <Route path="perangkat" element={<ManagePerangkatPage />} />
                 <Route path="profil-desa" element={<ManageProfilDesaPage />} />
+                <Route path="agenda" element={<ManageAgendaPage />} />
+                <Route path="galeri" element={<ManageGaleriPage />} />
+                <Route path="kontak" element={<ManageKontakPage />} />
                 <Route path="pengaturan" element={<SettingsPage />} />
               </Route>
             </Route>

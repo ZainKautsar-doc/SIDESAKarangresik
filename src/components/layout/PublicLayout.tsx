@@ -12,6 +12,9 @@ const navItems = [
   { label: 'Peta', to: '/peta' },
   { label: 'Layanan', to: '/layanan' },
   { label: 'Berita', to: '/berita' },
+  { label: 'Agenda', to: '/agenda' },
+  { label: 'Galeri', to: '/galeri' },
+  { label: 'Kontak', to: '/kontak' },
 ];
 
 export function PublicLayout() {

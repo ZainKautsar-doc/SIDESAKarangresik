@@ -1,23 +1,29 @@
 import {
+  FALLBACK_AGENDA,
   FALLBACK_APBDES,
   FALLBACK_BERITA,
   FALLBACK_DEMOGRAFI,
   FALLBACK_FASUM,
+  FALLBACK_GALERI,
   FALLBACK_IDENTITAS,
+  FALLBACK_KONTAK,
   FALLBACK_LAYANAN,
   FALLBACK_PERANGKAT,
   FALLBACK_PROFIL,
   FALLBACK_UMKM,
 } from '../data/fallbackData';
 import type {
+  Agenda,
   Berita,
   Fasum,
+  GaleriItem,
   InfoApbdes,
   InfoDemografi,
   InfoDesaKey,
   InfoDesaMap,
   InfoIdentitas,
   InfoProfil,
+  KontakPenting,
   LayananSurat,
   PerangkatDesa,
   Umkm,
@@ -194,5 +200,47 @@ export async function fetchBeritaBySlug(slug: string): Promise<Berita | null> {
     return data as Berita;
   } catch {
     return FALLBACK_BERITA.find((b) => b.slug === slug) ?? null;
+  }
+}
+
+export async function fetchPublicAgenda(): Promise<Agenda[]> {
+  if (!isSupabaseConfigured) return FALLBACK_AGENDA;
+  try {
+    const { data, error } = await supabase
+      .from('agenda')
+      .select('*')
+      .order('tanggal', { ascending: true });
+    if (error || !data || data.length === 0) return FALLBACK_AGENDA;
+    return data as Agenda[];
+  } catch {
+    return FALLBACK_AGENDA;
+  }
+}
+
+export async function fetchPublicGaleri(): Promise<GaleriItem[]> {
+  if (!isSupabaseConfigured) return FALLBACK_GALERI;
+  try {
+    const { data, error } = await supabase
+      .from('galeri')
+      .select('*')
+      .order('tanggal', { ascending: false });
+    if (error || !data) return FALLBACK_GALERI;
+    return data as GaleriItem[];
+  } catch {
+    return FALLBACK_GALERI;
+  }
+}
+
+export async function fetchPublicKontak(): Promise<KontakPenting[]> {
+  if (!isSupabaseConfigured) return FALLBACK_KONTAK;
+  try {
+    const { data, error } = await supabase
+      .from('kontak_penting')
+      .select('*')
+      .order('urutan', { ascending: true });
+    if (error || !data || data.length === 0) return FALLBACK_KONTAK;
+    return data as KontakPenting[];
+  } catch {
+    return FALLBACK_KONTAK;
   }
 }

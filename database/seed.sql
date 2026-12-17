@@ -240,3 +240,20 @@ Ke depan, pemerintah desa berkomitmen melakukan pendampingan berkala termasuk pe
   now() - interval '12 days'
 )
 ON CONFLICT (slug) DO NOTHING;
+
+
+-- 7. Seed Agenda & Jadwal Kegiatan Desa
+INSERT INTO agenda (judul, kategori, tanggal, waktu, lokasi, deskripsi) VALUES
+  ('Posyandu Balita & Lansia Dusun Krajan', 'Kesehatan', CURRENT_DATE + 3, '08.30 - 11.30 WIB', 'Balai Dusun Karangresik Krajan', 'Pemeriksaan rutin balita, imunisasi, pemberian PMT, dan cek tekanan darah lansia.'),
+  ('Musyawarah Desa (Musdes) Rencana Kerja Pembangunan', 'Pemerintahan', CURRENT_DATE + 7, '09.00 - 12.00 WIB', 'Aula Kantor Desa Karangresik', 'Pembahasan prioritas pembangunan infrastruktur dan pemberdayaan UMKM tahun berjalan.'),
+  ('Kerja Bakti Jumat Bersih Serentak 4 Dusun', 'Kegiatan', CURRENT_DATE + 10, '07.00 - 10.00 WIB', 'Lingkungan RT/RW Masing-masing', 'Pembersihan saluran drainase, bahu jalan desa, dan area fasilitas umum.'),
+  ('Penyaluran Bantuan Langsung Tunai (BLT) Desa', 'Bantuan', CURRENT_DATE + 14, '08.30 - 13.00 WIB', 'Kantor Kepala Desa Karangresik', 'Warga penerima manfaat harap membawa KTP asli dan fotokopi Kartu Keluarga.');
+
+-- 8. Seed Kontak Penting & Darurat Desa
+INSERT INTO kontak_penting (nama, jabatan_instansi, kategori, no_telp, no_wa, keterangan, urutan) VALUES
+  ('Pelayanan Kantor Desa', 'Kantor Desa Karangresik', 'Pelayanan', '0265334512', '6281234567900', 'Informasi surat menyurat & layanan administrasi warga', 1),
+  ('Bidan Desa / Pustu Karangresik', 'Layanan Kesehatan Desa', 'Kesehatan', '081234567901', '6281234567901', 'Konsultasi kesehatan ibu & anak, jadwal Posyandu', 2),
+  ('Ambulans Siaga Desa', 'Layanan Darurat Medis 24 Jam', 'Darurat', '081234567902', '6281234567902', 'Siaga antar pasien rujukan rumah sakit untuk warga desa', 3),
+  ('Babinsa Desa Karangresik', 'Koramil / Keamanan Wilayah', 'Keamanan', '081234567903', '6281234567903', 'Koordinasi keamanan lingkungan dan tanggap bencana', 4),
+  ('Bhabinkamtibmas Karangresik', 'Polsek / Ketertiban Umum', 'Keamanan', '081234567904', '6281234567904', 'Laporan gangguan kamtibmas dan pengamanan kegiatan warga', 5),
+  ('Pemadam Kebakaran & BPBD', 'Panggilan Darurat Daerah', 'Darurat', '112', NULL, 'Nomor darurat kebakaran, pohon tumbang, dan bencana alam', 6);

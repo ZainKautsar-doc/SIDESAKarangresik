@@ -214,3 +214,63 @@ CREATE POLICY "Admin Delete Storage SIDESA"
     bucket_id IN ('umkm', 'berita', 'desa')
     AND auth.role() = 'authenticated'
   );
+
+
+-- ============================================================================
+-- Ekstensi Modul Lanjutan: Agenda Desa, Galeri Dokumentasi & Kontak Penting
+-- ============================================================================
+
+-- 7. Tabel Agenda & Jadwal Kegiatan Desa
+CREATE TABLE IF NOT EXISTS agenda (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  judul TEXT NOT NULL,
+  kategori TEXT NOT NULL DEFAULT 'Kegiatan', -- 'Pemerintahan', 'Kesehatan', 'Kegiatan', 'Sosial', 'Bantuan'
+  tanggal DATE NOT NULL,
+  waktu TEXT,
+  lokasi TEXT,
+  deskripsi TEXT,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- 8. Tabel Galeri Dokumentasi Desa
+CREATE TABLE IF NOT EXISTS galeri (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  judul TEXT NOT NULL,
+  kategori TEXT NOT NULL DEFAULT 'Kegiatan', -- 'Kegiatan', 'Potensi Desa', 'Pembangunan', 'UMKM'
+  keterangan TEXT,
+  foto_url TEXT NOT NULL,
+  tanggal DATE DEFAULT CURRENT_DATE,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- 9. Tabel Kontak Penting & Darurat Desa
+CREATE TABLE IF NOT EXISTS kontak_penting (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  nama TEXT NOT NULL,
+  jabatan_instansi TEXT NOT NULL,
+  kategori TEXT NOT NULL DEFAULT 'Pelayanan', -- 'Darurat', 'Kesehatan', 'Keamanan', 'Pelayanan'
+  no_telp TEXT,
+  no_wa TEXT, -- format '628xxxxxxxxxx'
+  keterangan TEXT,
+  urutan INT DEFAULT 99,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+ALTER TABLE agenda ENABLE ROW LEVEL SECURITY;
+ALTER TABLE galeri ENABLE ROW LEVEL SECURITY;
+ALTER TABLE kontak_penting ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public Read Agenda" ON agenda;
+DROP POLICY IF EXISTS "Admin All Agenda" ON agenda;
+CREATE POLICY "Public Read Agenda" ON agenda FOR SELECT USING (true);
+CREATE POLICY "Admin All Agenda" ON agenda FOR ALL USING (auth.role() = 'authenticated') WITH CHECK (auth.role() = 'authenticated');
+
+DROP POLICY IF EXISTS "Public Read Galeri" ON galeri;
+DROP POLICY IF EXISTS "Admin All Galeri" ON galeri;
+CREATE POLICY "Public Read Galeri" ON galeri FOR SELECT USING (true);
+CREATE POLICY "Admin All Galeri" ON galeri FOR ALL USING (auth.role() = 'authenticated') WITH CHECK (auth.role() = 'authenticated');
+
+DROP POLICY IF EXISTS "Public Read Kontak" ON kontak_penting;
+DROP POLICY IF EXISTS "Admin All Kontak" ON kontak_penting;
+CREATE POLICY "Public Read Kontak" ON kontak_penting FOR SELECT USING (true);
+CREATE POLICY "Admin All Kontak" ON kontak_penting FOR ALL USING (auth.role() = 'authenticated') WITH CHECK (auth.role() = 'authenticated');

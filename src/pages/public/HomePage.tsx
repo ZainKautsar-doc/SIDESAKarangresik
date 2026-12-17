@@ -10,6 +10,7 @@ import {
   MapPin,
   MessageCircle,
   Newspaper,
+  Phone,
   Store,
   Users,
 } from 'lucide-react';
@@ -402,7 +403,7 @@ export function HomePage() {
       </section>
 
       {/* Cuplikan Peta Desa */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <div>
@@ -422,6 +423,61 @@ export function HomePage() {
             </Link>
           </div>
           <MapViewer markers={mapMarkers} heightClassName="h-[360px]" />
+        </div>
+      </section>
+
+      {/* Banner Kontak Darurat & Agenda */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col justify-between rounded-2xl border border-red-200 bg-red-50/70 p-6 sm:flex-row sm:items-center">
+            <div>
+              <span className="inline-block rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-bold text-red-700">
+                Layanan Cepat
+              </span>
+              <h2 className="mt-2 text-lg font-bold text-slate-900">
+                Kontak Penting & Darurat Desa
+              </h2>
+              <p className="mt-1 text-xs text-slate-600">
+                Nomor telepon & WA Kantor Desa, Bidan, Ambulans, Babinsa, dan Darurat 112.
+              </p>
+            </div>
+            <Link
+              to="/kontak"
+              className="mt-4 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-red-700 sm:mt-0"
+            >
+              <Phone className="h-4 w-4" />
+              Lihat Kontak
+            </Link>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 sm:flex-row sm:items-center">
+            <div>
+              <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                Jadwal Desa
+              </span>
+              <h2 className="mt-2 text-lg font-bold text-slate-900">
+                Agenda & Galeri Kegiatan
+              </h2>
+              <p className="mt-1 text-xs text-slate-600">
+                Pantau jadwal Posyandu, Musdes, kerja bakti, serta dokumentasi foto desa.
+              </p>
+            </div>
+            <div className="mt-4 flex shrink-0 gap-2 sm:mt-0">
+              <Link
+                to="/agenda"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-800"
+              >
+                <Calendar className="h-4 w-4" />
+                Agenda
+              </Link>
+              <Link
+                to="/galeri"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
+              >
+                Galeri
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>
