@@ -19,6 +19,10 @@ interface LocationState {
   };
 }
 
+const MAX_FAILED_ATTEMPTS = 5;
+const COOLDOWN_SECONDS = 30;
+const LOCKOUT_KEY = 'sidesa_login_lockout_until';
+
 export function LoginPage() {
   usePageMeta('Login Admin');
   const navigate = useNavigate();
@@ -32,6 +36,28 @@ export function LoginPage() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [cooldownLeft, setCooldownLeft] = useState(() => {
+    const until = Number(sessionStorage.getItem(LOCKOUT_KEY) || 0);
+    const diff = Math.ceil((until - Date.now()) / 1000);
+    return diff > 0 ? diff : 0;
+  });
+
+  useEffect(() => {
+    if (cooldownLeft <= 0) return;
+    const timer = window.setInterval(() => {
+      const until = Number(sessionStorage.getItem(LOCKOUT_KEY) || 0);
+      const diff = Math.ceil((until - Date.now()) / 1000);
+      if (diff <= 0) {
+        sessionStorage.removeItem(LOCKOUT_KEY);
+        setCooldownLeft(0);
+        setFailedAttempts(0);
+      } else {
+        setCooldownLeft(diff);
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldownLeft]);
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -63,6 +89,13 @@ export function LoginPage() {
     e.preventDefault();
     setErrorMessage(null);
 
+    if (cooldownLeft > 0) {
+      setErrorMessage(
+        `Terlalu banyak percobaan gagal. Silakan coba lagi dalam ${cooldownLeft} detik.`
+      );
+      return;
+    }
+
     if (!isSupabaseConfigured) {
       setErrorMessage(
         'Konfigurasi Supabase belum diisi. Salin .env.example menjadi .env.local lalu masukkan URL dan Anon Key proyek Supabase Anda.'
@@ -83,14 +116,31 @@ export function LoginPage() {
       });
 
       if (error) {
+        const nextAttempts = failedAttempts + 1;
+        setFailedAttempts(nextAttempts);
+
+        if (nextAttempts >= MAX_FAILED_ATTEMPTS) {
+          const until = Date.now() + COOLDOWN_SECONDS * 1000;
+          sessionStorage.setItem(LOCKOUT_KEY, String(until));
+          setCooldownLeft(COOLDOWN_SECONDS);
+          setErrorMessage(
+            `Terlalu banyak percobaan gagal (${MAX_FAILED_ATTEMPTS}x). Login dikunci sementara selama ${COOLDOWN_SECONDS} detik.`
+          );
+          return;
+        }
+
         if (error.message.toLowerCase().includes('invalid login credentials')) {
-          setErrorMessage('Email atau kata sandi salah. Silakan periksa kembali.');
+          setErrorMessage(
+            `Email atau kata sandi salah (${nextAttempts}/${MAX_FAILED_ATTEMPTS}). Silakan periksa kembali.`
+          );
         } else {
           setErrorMessage(error.message);
         }
         return;
       }
 
+      sessionStorage.removeItem(LOCKOUT_KEY);
+      setFailedAttempts(0);
       navigate(redirectTarget, { replace: true });
     } catch {
       setErrorMessage(
@@ -212,7 +262,7 @@ export function LoginPage() {
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || cooldownLeft > 0}
               className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
@@ -220,6 +270,8 @@ export function LoginPage() {
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Memproses...
                 </>
+              ) : cooldownLeft > 0 ? (
+                `Tunggu ${cooldownLeft} detik...`
               ) : (
                 'Masuk ke Dashboard'
               )}

@@ -4,6 +4,9 @@ import { compressImage } from './compressImage';
 export type StorageBucket = 'umkm' | 'berita' | 'desa';
 
 const ALLOWED_BUCKETS: StorageBucket[] = ['umkm', 'berita', 'desa'];
+const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_RAW_BYTES = 10 * 1024 * 1024; // 10MB sebelum kompresi
+const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2MB sesuai batas bucket Supabase
 
 /**
  * Mengompres gambar di sisi klien (target <= 400KB, max lebar 1200px)
@@ -21,12 +24,26 @@ export async function uploadCompressedImage(
     );
   }
 
+  if (!ALLOWED_MIME_TYPES.includes(file.type)) {
+    throw new Error(
+      'Format file tidak didukung. Gunakan gambar JPG, PNG, atau WebP.'
+    );
+  }
+
+  if (file.size > MAX_RAW_BYTES) {
+    throw new Error('Ukuran file terlalu besar (maksimal 10MB sebelum kompresi).');
+  }
+
   const compressed = await compressImage(file, {
     maxWidth: 1200,
     maxSizeKB: 400,
     initialQuality: 0.85,
     mimeType: 'image/jpeg',
   });
+
+  if (compressed.size > MAX_UPLOAD_BYTES) {
+    throw new Error('Hasil kompresi gambar masih melebihi 2MB. Gunakan foto yang lebih kecil.');
+  }
 
   const ext = compressed.name.split('.').pop()?.toLowerCase() || 'jpg';
   const uniqueName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;

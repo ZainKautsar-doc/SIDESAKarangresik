@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Building2,
@@ -16,7 +16,9 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { useIdleLogout } from '../../hooks/useIdleLogout';
 import { supabase } from '../../lib/supabase';
+import { useToast } from '../common/ToastContext';
 import { VillageLogo } from '../common/VillageLogo';
 
 const adminNavItems = [
@@ -35,9 +37,21 @@ const adminNavItems = [
 
 export function AdminLayout() {
   const navigate = useNavigate();
+  const { showToast } = useToast();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [userEmail, setUserEmail] = useState<string>('');
   const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleIdleLogout = useCallback(async () => {
+    await supabase.auth.signOut();
+    showToast(
+      'Sesi admin berakhir otomatis karena tidak ada aktivitas selama 30 menit.',
+      'info'
+    );
+    navigate('/login', { replace: true });
+  }, [navigate, showToast]);
+
+  useIdleLogout(handleIdleLogout, 30 * 60 * 1000);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {

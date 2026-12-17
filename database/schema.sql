@@ -143,10 +143,10 @@ ALTER TABLE layanan_surat ENABLE ROW LEVEL SECURITY;
 ALTER TABLE perangkat_desa ENABLE ROW LEVEL SECURITY;
 ALTER TABLE info_desa ENABLE ROW LEVEL SECURITY;
 
--- Kebijakan Akses: Publik hanya READ, Admin (authenticated) FULL ACCESS
+-- Kebijakan Akses: Publik hanya READ (Draft berita tidak dapat diakses publik), Admin FULL ACCESS
 DROP POLICY IF EXISTS "Public Read Berita" ON berita;
 DROP POLICY IF EXISTS "Admin All Berita" ON berita;
-CREATE POLICY "Public Read Berita" ON berita FOR SELECT USING (true);
+CREATE POLICY "Public Read Berita" ON berita FOR SELECT USING (is_published = true OR auth.role() = 'authenticated');
 CREATE POLICY "Admin All Berita" ON berita FOR ALL USING (auth.role() = 'authenticated') WITH CHECK (auth.role() = 'authenticated');
 
 DROP POLICY IF EXISTS "Public Read UMKM" ON umkm;
@@ -177,12 +177,14 @@ CREATE POLICY "Admin All Info Desa" ON info_desa FOR ALL USING (auth.role() = 'a
 -- ============================================================================
 -- Supabase Storage Buckets & Policies (umkm, berita, desa)
 -- ============================================================================
-INSERT INTO storage.buckets (id, name, public)
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES
-  ('umkm', 'umkm', true),
-  ('berita', 'berita', true),
-  ('desa', 'desa', true)
-ON CONFLICT (id) DO NOTHING;
+  ('umkm', 'umkm', true, 2097152, ARRAY['image/jpeg', 'image/png', 'image/webp']),
+  ('berita', 'berita', true, 2097152, ARRAY['image/jpeg', 'image/png', 'image/webp']),
+  ('desa', 'desa', true, 2097152, ARRAY['image/jpeg', 'image/png', 'image/webp'])
+ON CONFLICT (id) DO UPDATE SET
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 -- Policy baca publik untuk ketiga bucket
 DROP POLICY IF EXISTS "Public Read Storage SIDESA" ON storage.objects;
