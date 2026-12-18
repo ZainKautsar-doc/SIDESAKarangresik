@@ -358,22 +358,22 @@ export function HomePage() {
       {/* ================================================================
           SEKSI 1: FULL-BLEED ATMOSPHERIC HERO + SPOTLIGHT KEPALA DESA
       ================================================================ */}
-      <section className="relative overflow-hidden bg-forest-900 pb-20 pt-28 text-white sm:pb-24 sm:pt-32 lg:pb-28 lg:pt-36">
+      <section className="relative flex min-h-[85svh] items-center overflow-hidden bg-forest-900 pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:min-h-[100svh] lg:py-28">
         {/* Background Landscape Photo (Dummy - mudah diganti foto asli desa) */}
         <img
-          src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=80"
+          src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Atmospheric Radial & Contour Layers */}
+        {/* Scrim terarah agar foto lanskap tetap jelas & teks kiri tetap kontras tinggi */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-forest-900/95 via-forest-900/85 to-forest-800/80"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-900/80 via-forest-900/45 to-forest-900/20"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(180,123,43,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(29,92,64,0.45),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-900/75 via-transparent to-forest-900/40"
         />
         <div
           aria-hidden="true"
@@ -385,7 +385,7 @@ export function HomePage() {
           }}
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
@@ -415,7 +415,7 @@ export function HomePage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
-                  href="#layanan-utama"
+                  href="#jelajahi"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
                 >
                   Jelajahi
@@ -503,9 +503,12 @@ export function HomePage() {
       </section>
 
       {/* ================================================================
-          SEKSI 2: FLOATING GLOBAL SEARCH BAR + 6 PINTASAN IKON
+          SEKSI 2: GLOBAL SEARCH BAR + 6 PINTASAN IKON
       ================================================================ */}
-      <section className="relative z-20 mx-auto -mt-8 max-w-5xl px-4 sm:px-6 lg:px-8">
+      <section
+        id="jelajahi"
+        className="relative z-20 mx-auto max-w-5xl scroll-mt-20 px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8"
+      >
         <div className="relative">
           <form
             onSubmit={(e) => {
