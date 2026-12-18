@@ -43,7 +43,8 @@ interface MapViewerProps {
   scrollWheelZoom?: boolean;
 }
 
-const DEFAULT_CENTER: [number, number] = [-7.305, 108.2305];
+// Koordinat pusat Desa Karangresik, Kec. Jamanis, Kab. Tasikmalaya (7°10'35"LS, 108°09'50"BT)
+const DEFAULT_CENTER: [number, number] = [-7.176389, 108.163889];
 
 function MapController({
   focusPosition,

@@ -11,7 +11,7 @@ INSERT INTO info_desa (key, konten, updated_at) VALUES
     "nama_desa": "Desa Karangresik",
     "kecamatan": "Kec. Jamanis",
     "kabupaten": "Kab. Tasikmalaya",
-    "alamat": "Jl. Raya Karangresik No. 12, Kec. Jamanis, Kab. Tasikmalaya",
+    "alamat": "Jl. Raya Jamanis, Desa Karangresik, Kec. Jamanis, Kab. Tasikmalaya, Jawa Barat 46175",
     "email": "pemdes@karangresik.desa.id",
     "telepon": "(0265) 334512",
     "jam_kerja": "Senin - Jumat, 08.00 - 15.00 WIB",
@@ -22,7 +22,7 @@ INSERT INTO info_desa (key, konten, updated_at) VALUES
 (
   'profil',
   '{
-    "sejarah": "Desa Karangresik merupakan wilayah yang tumbuh di tepian aliran Sungai Citanduy dengan sejarah panjang sebagai sentra pertanian, kerajinan, dan perdagangan rakyat. Nama Karangresik berasal dari kata Karang (pekarangan/wilayah) dan Resik (bersih dan asri), yang mencerminkan semangat gotong royong masyarakat dalam menjaga lingkungan serta kerukunan warga.",
+    "sejarah": "Desa Karangresik merupakan salah satu desa yang terletak di Kecamatan Jamanis, Kabupaten Tasikmalaya, Provinsi Jawa Barat, dengan kode pos 46175 dan kode wilayah Kemendagri 32.06.35.2008. Secara geografis, wilayah ini berada di koordinat 7°10′35″LS 108°09′50″BT serta berdekatan dengan desa-desa lain di Kecamatan Jamanis seperti Bojonggaok, Condong, Geresik, Karangmulya, Karangsembung, Sindangraja, dan Tanjungmekar. Desa ini juga menjadi lokasi sejumlah fasilitas pelayanan publik kecamatan, salah satunya Polsek Jamanis yang beralamat di Jalan Raya Jamanis.",
     "visi": "Terwujudnya Desa Karangresik yang Maju, Mandiri, Transparan, dan Sejahtera Berbasis Pemberdayaan Masyarakat dan Digitalisasi Layanan.",
     "misi": [
       "Meningkatkan kualitas dan kecepatan pelayanan administrasi publik berbasis sistem informasi digital.",
@@ -30,11 +30,11 @@ INSERT INTO info_desa (key, konten, updated_at) VALUES
       "Mewujudkan tata kelola pemerintahan desa yang transparan, akuntabel, dan partisipatif.",
       "Meningkatkan kualitas infrastruktur lingkungan, pendidikan, serta kesehatan masyarakat secara merata."
     ],
-    "luas_wilayah": "412,5 Ha",
-    "batas_utara": "Sungai Citanduy / Kab. Ciamis",
-    "batas_selatan": "Kelurahan Sukamanah",
-    "batas_timur": "Desa Cikoneng",
-    "batas_barat": "Kelurahan Nagarasari"
+    "luas_wilayah": "Kode Kemendagri 32.06.35.2008 • Kode Pos 46175",
+    "batas_utara": "Desa Karangmulya / Condong",
+    "batas_selatan": "Desa Karangsembung / Tanjungmekar",
+    "batas_timur": "Desa Geresik / Bojonggaok",
+    "batas_barat": "Desa Sindangraja"
   }'::jsonb,
   now()
 ),
@@ -192,11 +192,12 @@ INSERT INTO umkm (nama_usaha, pemilik, kategori, deskripsi, daftar_produk, kisar
 
 -- 5. Seed Fasilitas Umum (Fasum)
 INSERT INTO fasum (nama, kategori, dusun, alamat, lat, lng) VALUES
-  ('Kantor Kepala Desa Karangresik', 'Pemerintahan', 'Dusun Karangresik Krajan', 'Jl. Raya Karangresik No. 12', -7.304850, 108.230150),
-  ('Masjid Jami Al-Ikhlas Karangresik', 'Ibadah', 'Dusun Karangresik Krajan', 'Jl. Masjid Jami RT 02 RW 01', -7.304410, 108.230520),
-  ('SDN 1 Karangresik', 'Pendidikan', 'Dusun Sukamaju', 'Jl. Pendidikan No. 5', -7.305980, 108.231450),
-  ('Puskesmas Pembantu (Pustu) Karangresik', 'Kesehatan', 'Dusun Sindangsari', 'Jl. Kesehatan RT 01 RW 03', -7.303620, 108.232890),
-  ('Lapangan Olahraga Karangresik', 'Olahraga', 'Dusun Mekarwangi', 'Kompleks Pemuda Desa Karangresik', -7.306920, 108.228760);
+  ('Kantor Kepala Desa Karangresik', 'Pemerintahan', 'Dusun Karangresik Krajan', 'Jl. Raya Jamanis, Desa Karangresik, Kec. Jamanis 46175', -7.176389, 108.163889),
+  ('Polsek Jamanis', 'Pemerintahan', 'Dusun Karangresik Krajan', 'Jl. Raya Jamanis, Desa Karangresik, Kec. Jamanis', -7.175950, 108.164520),
+  ('Masjid Jami Al-Ikhlas Karangresik', 'Ibadah', 'Dusun Karangresik Krajan', 'Jl. Raya Jamanis RT 02 RW 01, Karangresik', -7.175480, 108.163450),
+  ('SDN 1 Karangresik', 'Pendidikan', 'Dusun Sukamaju', 'Jl. Pendidikan, Desa Karangresik, Kec. Jamanis', -7.177250, 108.164920),
+  ('Puskesmas Pembantu (Pustu) Karangresik', 'Kesehatan', 'Dusun Sindangsari', 'Jl. Kesehatan RT 01 RW 03, Karangresik', -7.175120, 108.165650),
+  ('Lapangan Olahraga Karangresik', 'Olahraga', 'Dusun Mekarwangi', 'Kompleks Pemuda Desa Karangresik, Kec. Jamanis', -7.177850, 108.162420);
 
 -- 6. Seed Berita & Kegiatan
 INSERT INTO berita (judul, slug, kategori, konten, gambar_url, is_published, created_at) VALUES
