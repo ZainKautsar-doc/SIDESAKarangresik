@@ -89,7 +89,7 @@ export function PublicLayout() {
           isHome ? 'fixed left-0 right-0 top-0' : 'sticky top-0'
         } ${
           isTransparent
-            ? 'border-b border-white/10 bg-transparent text-white'
+            ? 'border-b border-transparent bg-transparent text-white'
             : 'border-b border-paper-line bg-white/95 text-ink shadow-xs backdrop-blur-md'
         }`}
       >

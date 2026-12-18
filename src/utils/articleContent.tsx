@@ -1,4 +1,30 @@
 import type { ReactNode } from 'react';
+import { slugify } from './slugify';
+
+export interface ArticleHeading {
+  id: string;
+  text: string;
+}
+
+/**
+ * Mengekstrak daftar subjudul (## / ###) dari konten artikel untuk Daftar Isi otomatis.
+ */
+export function extractArticleHeadings(content: string): ArticleHeading[] {
+  const blocks = content
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  const headings: ArticleHeading[] = [];
+  blocks.forEach((block, index) => {
+    if (/^#{2,3}\s+/.test(block)) {
+      const text = block.replace(/^#{2,3}\s+/, '').trim();
+      const id = `bagian-${index}-${slugify(text) || index}`;
+      headings.push({ id, text });
+    }
+  });
+  return headings;
+}
 
 /**
  * Menghitung estimasi waktu baca artikel dalam menit (rata-rata 200 kata/menit).
@@ -68,10 +94,12 @@ export function ArticleBody({ content }: { content: string }) {
         // Subjudul (## atau ###)
         if (/^#{2,3}\s+/.test(block)) {
           const headingText = block.replace(/^#{2,3}\s+/, '').trim();
+          const headingId = `bagian-${index}-${slugify(headingText) || index}`;
           return (
             <h2
               key={index}
-              className="pt-4 font-serif text-2xl font-semibold leading-snug text-ink"
+              id={headingId}
+              className="scroll-mt-24 pt-4 font-serif text-2xl font-semibold leading-snug text-ink"
             >
               {headingText}
             </h2>

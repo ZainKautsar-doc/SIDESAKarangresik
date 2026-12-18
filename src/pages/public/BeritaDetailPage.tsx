@@ -1,21 +1,31 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowRight,
   Calendar,
   Check,
   Clock,
+  FileText,
+  ListTree,
   MessageCircle,
   Newspaper,
+  Phone,
   Share2,
+  Store,
   User,
 } from 'lucide-react';
 import { usePageMeta } from '../../hooks/usePageMeta';
-import { fetchBeritaBySlug, fetchPublishedBerita } from '../../lib/publicData';
-import type { Berita } from '../../types/database';
+import {
+  fetchBeritaBySlug,
+  fetchPublicAgenda,
+  fetchPublishedBerita,
+} from '../../lib/publicData';
+import type { Agenda, Berita } from '../../types/database';
 import {
   ArticleBody,
   estimateReadingMinutes,
+  extractArticleHeadings,
   stripArticleMarkup,
 } from '../../utils/articleContent';
 import { formatTanggal } from '../../utils/formatters';
@@ -24,7 +34,8 @@ export function BeritaDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const [loading, setLoading] = useState(true);
   const [berita, setBerita] = useState<Berita | null>(null);
-  const [related, setRelated] = useState<Berita[]>([]);
+  const [latestNews, setLatestNews] = useState<Berita[]>([]);
+  const [agendaList, setAgendaList] = useState<Agenda[]>([]);
   const [copied, setCopied] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
 
@@ -39,10 +50,12 @@ export function BeritaDetailPage() {
     Promise.all([
       slug ? fetchBeritaBySlug(slug) : Promise.resolve(null),
       fetchPublishedBerita(),
-    ]).then(([detail, all]) => {
+      fetchPublicAgenda(),
+    ]).then(([detail, allNews, allAgenda]) => {
       if (!active) return;
       setBerita(detail);
-      setRelated(all.filter((b) => b.slug !== slug).slice(0, 3));
+      setLatestNews(allNews.filter((b) => b.slug !== slug).slice(0, 4));
+      setAgendaList(allAgenda.slice(0, 3));
       setLoading(false);
     });
     return () => {
@@ -65,6 +78,11 @@ export function BeritaDetailPage() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const headings = useMemo(
+    () => (berita ? extractArticleHeadings(berita.konten) : []),
+    [berita]
+  );
+
   async function handleCopyLink() {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -77,14 +95,19 @@ export function BeritaDetailPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="animate-pulse space-y-5">
-          <div className="h-4 w-40 rounded bg-paper-warm" />
-          <div className="h-10 w-full rounded bg-paper-warm" />
-          <div className="h-8 w-2/3 rounded bg-paper-warm" />
-          <div className="h-72 w-full rounded-2xl bg-paper-warm" />
-          <div className="h-4 w-full rounded bg-paper-warm" />
-          <div className="h-4 w-5/6 rounded bg-paper-warm" />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="animate-pulse space-y-5 lg:col-span-8">
+            <div className="h-4 w-40 rounded bg-paper-warm" />
+            <div className="h-10 w-full rounded bg-paper-warm" />
+            <div className="h-72 w-full rounded-2xl bg-paper-warm" />
+            <div className="h-4 w-full rounded bg-paper-warm" />
+            <div className="h-4 w-5/6 rounded bg-paper-warm" />
+          </div>
+          <div className="hidden animate-pulse space-y-4 lg:col-span-4 lg:block">
+            <div className="h-48 rounded-2xl bg-paper-warm" />
+            <div className="h-40 rounded-2xl bg-paper-warm" />
+          </div>
         </div>
       </div>
     );
@@ -125,187 +148,307 @@ export function BeritaDetailPage() {
         style={{ width: `${readProgress}%` }}
       />
 
-      <div className="bg-white">
-        {/* Editorial Article Container */}
-        <article className="mx-auto max-w-3xl px-4 pb-14 pt-8 sm:px-6 sm:pt-12">
-          {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle"
-          >
-            <Link to="/" className="hover:text-forest-700">
-              Beranda
-            </Link>
-            <span>/</span>
-            <Link to="/berita" className="hover:text-forest-700">
-              Berita
-            </Link>
-            <span>/</span>
-            <span className="font-semibold text-forest-700">
-              {berita.kategori}
-            </span>
-          </nav>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* ==========================================================
+              KOLOM KIRI (8 KOLOM): ARTIKEL UTAMA
+          ========================================================== */}
+          <article className="rounded-2xl border border-paper-line bg-white p-6 sm:p-9 lg:col-span-8">
+            {/* Breadcrumb */}
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle"
+            >
+              <Link to="/" className="hover:text-forest-700">
+                Beranda
+              </Link>
+              <span>/</span>
+              <Link to="/berita" className="hover:text-forest-700">
+                Berita
+              </Link>
+              <span>/</span>
+              <span className="font-semibold text-forest-700">
+                {berita.kategori}
+              </span>
+            </nav>
 
-          {/* Headline */}
-          <header className="mt-5">
-            <span className="inline-block rounded-md bg-ochre-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ochre-700">
-              {berita.kategori}
-            </span>
+            {/* Headline */}
+            <header className="mt-5">
+              <span className="inline-block rounded-md bg-ochre-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ochre-700">
+                {berita.kategori}
+              </span>
 
-            <h1 className="mt-3 font-serif text-3xl font-semibold leading-[1.18] text-ink sm:text-4xl lg:text-[2.55rem]">
-              {berita.judul}
-            </h1>
+              <h1 className="mt-3 font-serif text-3xl font-semibold leading-[1.18] text-ink sm:text-4xl">
+                {berita.judul}
+              </h1>
 
-            {/* Byline & Metadata Bar */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-paper-line py-3.5">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
-                  <User className="h-3.5 w-3.5 text-forest-700" />
-                  Redaksi Desa Karangresik
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-mono">
-                  <Calendar className="h-3.5 w-3.5 text-forest-700" />
-                  {formatTanggal(berita.created_at)}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-forest-700" />
-                  {readMinutes} menit baca
-                </span>
+              {/* Byline & Metadata Bar */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-paper-line py-3.5">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                    <User className="h-3.5 w-3.5 text-forest-700" />
+                    Redaksi Desa Karangresik
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono">
+                    <Calendar className="h-3.5 w-3.5 text-forest-700" />
+                    {formatTanggal(berita.created_at)}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5 text-forest-700" />
+                    {readMinutes} menit baca
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <a
+                    href={waShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-green-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyLink}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-paper-line bg-paper/60 px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-paper-warm"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-forest-700" />
+                        Disalin
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="h-3.5 w-3.5" />
+                        Salin Link
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
+            </header>
 
-              <div className="flex items-center gap-2">
+            {/* Featured Figure */}
+            {berita.gambar_url && (
+              <figure className="my-7">
+                <div className="overflow-hidden rounded-2xl border border-paper-line bg-paper-warm">
+                  <img
+                    src={berita.gambar_url}
+                    alt={berita.judul}
+                    className="max-h-[440px] w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2.5 text-xs italic text-ink-subtle">
+                  Dokumentasi: {berita.judul} — Pemerintah Desa Karangresik, Kec.
+                  Jamanis.
+                </figcaption>
+              </figure>
+            )}
+
+            {/* Editorial Body */}
+            <div className="mt-7">
+              <ArticleBody content={berita.konten} />
+            </div>
+
+            {/* Article Footer */}
+            <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-paper-line pt-6">
+              <Link
+                to="/berita"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-900"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Kembali ke Indeks Berita
+              </Link>
+              <div className="flex items-center gap-2 text-xs text-ink-subtle">
+                <span>Bagikan kabar ini:</span>
                 <a
                   href={waShareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-green-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
+                  className="font-semibold text-green-700 hover:underline"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
                   WhatsApp
                 </a>
+                <span>•</span>
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-paper-line bg-paper/60 px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-paper-warm"
+                  className="font-semibold text-forest-700 hover:underline"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-forest-700" />
-                      Disalin
-                    </>
-                  ) : (
-                    <>
-                      <Share2 className="h-3.5 w-3.5" />
-                      Salin Link
-                    </>
-                  )}
+                  {copied ? 'Tautan Disalin' : 'Salin Tautan'}
                 </button>
               </div>
-            </div>
-          </header>
+            </footer>
+          </article>
 
-          {/* Featured Figure */}
-          {berita.gambar_url && (
-            <figure className="my-7">
-              <div className="overflow-hidden rounded-2xl border border-paper-line bg-paper-warm">
-                <img
-                  src={berita.gambar_url}
-                  alt={berita.judul}
-                  className="max-h-[460px] w-full object-cover"
-                />
+          {/* ==========================================================
+              KOLOM KANAN (4 KOLOM): SIDEBAR EDITORIAL STICKY
+          ========================================================== */}
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
+            {/* Widget 1: Daftar Isi Artikel (otomatis jika ada ## Subjudul) */}
+            {headings.length > 0 && (
+              <div className="rounded-2xl border border-paper-line bg-white p-5">
+                <div className="flex items-center gap-2 border-b border-paper-line pb-3">
+                  <ListTree className="h-4 w-4 text-forest-700" />
+                  <h2 className="font-serif text-base font-semibold text-ink">
+                    Daftar Isi Artikel
+                  </h2>
+                </div>
+                <ul className="mt-3 space-y-2 text-xs">
+                  {headings.map((h, idx) => (
+                    <li key={h.id}>
+                      <a
+                        href={`#${h.id}`}
+                        className="flex items-start gap-2 rounded-lg px-2 py-1.5 text-ink-muted transition-colors hover:bg-forest-50 hover:text-forest-800"
+                      >
+                        <span className="font-mono font-semibold text-ochre-700">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="leading-snug">{h.text}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <figcaption className="mt-2.5 text-xs italic text-ink-subtle">
-                Dokumentasi: {berita.judul} — Pemerintah Desa Karangresik, Kec.
-                Jamanis.
-              </figcaption>
-            </figure>
-          )}
+            )}
 
-          {/* Editorial Body */}
-          <div className="mt-7">
-            <ArticleBody content={berita.konten} />
-          </div>
-
-          {/* Article Footer */}
-          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-paper-line pt-6">
-            <Link
-              to="/berita"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-900"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Kembali ke Indeks Berita
-            </Link>
-            <div className="flex items-center gap-2 text-xs text-ink-subtle">
-              <span>Bagikan kabar ini:</span>
-              <a
-                href={waShareUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-green-700 hover:underline"
-              >
-                WhatsApp
-              </a>
-              <span>•</span>
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="font-semibold text-forest-700 hover:underline"
-              >
-                {copied ? 'Tautan Disalin' : 'Salin Tautan'}
-              </button>
-            </div>
-          </footer>
-        </article>
-      </div>
-
-      {/* Baca Juga (Related Articles) */}
-      {related.length > 0 && (
-        <section className="border-t border-paper-line bg-paper py-12">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ochre-700">
-              Baca Juga
-            </p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold text-ink">
-              Berita Lainnya dari Desa Karangresik
-            </h2>
-            <div className="mt-5 grid gap-5 sm:grid-cols-3">
-              {related.map((item) => (
-                <Link
-                  key={item.id}
-                  to={`/berita/${item.slug}`}
-                  className="group overflow-hidden rounded-2xl border border-paper-line bg-white transition-colors hover:border-forest-200"
-                >
-                  <div className="aspect-[16/10] w-full bg-paper-warm">
-                    {item.gambar_url ? (
-                      <img
-                        src={item.gambar_url}
-                        alt={item.judul}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-contour text-forest-700/40">
-                        <Newspaper className="h-8 w-8" />
+            {/* Widget 2: Berita Terbaru (Mini List) */}
+            {latestNews.length > 0 && (
+              <div className="rounded-2xl border border-paper-line bg-white p-5">
+                <div className="flex items-center justify-between border-b border-paper-line pb-3">
+                  <h2 className="font-serif text-base font-semibold text-ink">
+                    Berita Terbaru
+                  </h2>
+                  <Link
+                    to="/berita"
+                    className="text-xs font-semibold text-forest-700 hover:underline"
+                  >
+                    Semua &rarr;
+                  </Link>
+                </div>
+                <div className="mt-4 space-y-4">
+                  {latestNews.map((item) => (
+                    <Link
+                      key={item.id}
+                      to={`/berita/${item.slug}`}
+                      className="group flex gap-3"
+                    >
+                      <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-paper-warm">
+                        {item.gambar_url ? (
+                          <img
+                            src={item.gambar_url}
+                            alt={item.judul}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center bg-contour text-forest-700/40">
+                            <Newspaper className="h-5 w-5" />
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                  <div className="p-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-ochre-700">
-                      {item.kategori}
-                    </span>
-                    <h3 className="mt-1 line-clamp-2 font-serif text-base font-semibold leading-snug text-ink group-hover:text-forest-800">
-                      {item.judul}
-                    </h3>
-                    <p className="mt-2 font-mono text-xs text-ink-subtle">
-                      {formatTanggal(item.created_at)}
-                    </p>
-                  </div>
+                      <div className="min-w-0 flex-1">
+                        <span className="text-xs font-semibold text-ochre-700">
+                          {item.kategori}
+                        </span>
+                        <h3 className="mt-0.5 line-clamp-2 font-serif text-sm font-semibold leading-snug text-ink group-hover:text-forest-800">
+                          {item.judul}
+                        </h3>
+                        <p className="mt-1 font-mono text-xs text-ink-subtle">
+                          {formatTanggal(item.created_at)}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Widget 3: Agenda Desa Terdekat */}
+            {agendaList.length > 0 && (
+              <div className="rounded-2xl border border-paper-line bg-white p-5">
+                <div className="flex items-center justify-between border-b border-paper-line pb-3">
+                  <span className="inline-flex items-center gap-1.5 font-serif text-base font-semibold text-ink">
+                    <Calendar className="h-4 w-4 text-forest-700" />
+                    Agenda Terdekat
+                  </span>
+                  <Link
+                    to="/agenda"
+                    className="text-xs font-semibold text-forest-700 hover:underline"
+                  >
+                    Jadwal &rarr;
+                  </Link>
+                </div>
+                <div className="mt-3.5 space-y-3">
+                  {agendaList.map((ag) => (
+                    <Link
+                      key={ag.id}
+                      to="/agenda"
+                      className="block rounded-xl border border-paper-line bg-paper/40 p-3 transition-colors hover:border-forest-200 hover:bg-forest-50/40"
+                    >
+                      <span className="font-mono text-xs font-semibold text-ochre-700">
+                        {formatTanggal(ag.tanggal)}
+                      </span>
+                      <p className="mt-0.5 line-clamp-2 text-xs font-semibold text-ink">
+                        {ag.judul}
+                      </p>
+                      {ag.lokasi && (
+                        <p className="mt-0.5 truncate text-xs text-ink-subtle">
+                          {ag.lokasi}
+                        </p>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Widget 4: Pintasan Layanan & Kontak Darurat */}
+            <div className="rounded-2xl bg-forest-900 p-5 text-white">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ochre-100">
+                Layanan Warga
+              </p>
+              <h2 className="mt-1 font-serif text-lg font-semibold text-white">
+                Akses Cepat Desa Karangresik
+              </h2>
+              <div className="mt-4 space-y-2">
+                <Link
+                  to="/layanan"
+                  className="flex items-center justify-between rounded-xl bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <FileText className="h-4 w-4 text-ochre-100" />
+                    Panduan Layanan Surat
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              ))}
+                <Link
+                  to="/umkm"
+                  className="flex items-center justify-between rounded-xl bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Store className="h-4 w-4 text-ochre-100" />
+                    Direktori UMKM Warga
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  to="/kontak"
+                  className="flex items-center justify-between rounded-xl bg-ochre-600 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-ochre-700"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Phone className="h-4 w-4" />
+                    Kontak Darurat 24 Jam
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </aside>
+        </div>
+      </div>
     </>
   );
 }
