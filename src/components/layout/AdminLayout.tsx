@@ -130,7 +130,7 @@ export function AdminLayout() {
         </div>
 
         <nav
-          className="flex-1 space-y-5 overflow-y-auto px-3 py-5"
+          className="scrollbar-sidebar flex-1 space-y-5 overflow-y-auto px-3 py-5"
           aria-label="Menu Admin"
         >
           {navGroups.map((group) => (
