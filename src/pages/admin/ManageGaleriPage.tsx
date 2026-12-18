@@ -218,14 +218,14 @@ export function ManageGaleriPage() {
                   alt={item.judul}
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-slate-900/75 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                <span className="absolute left-3 top-3 rounded-full bg-slate-900/75 px-2.5 py-0.5 text-xs font-semibold text-white">
                   {item.kategori}
                 </span>
               </div>
               <div className="p-4">
                 <h2 className="line-clamp-1 font-bold text-ink">{item.judul}</h2>
                 {item.tanggal && (
-                  <p className="mt-0.5 text-[11px] text-ink-subtle">
+                  <p className="mt-0.5 text-xs text-ink-subtle">
                     {formatTanggal(item.tanggal)}
                   </p>
                 )}

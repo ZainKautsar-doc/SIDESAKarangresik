@@ -95,7 +95,7 @@ export function MapViewer({
               <div className="min-w-[200px] space-y-1.5 text-sm">
                 <div className="flex items-center gap-1.5">
                   <span
-                    className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                    className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
                       marker.type === 'umkm'
                         ? 'bg-amber-100 text-amber-800'
                         : 'bg-emerald-100 text-emerald-800'

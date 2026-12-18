@@ -171,7 +171,7 @@ export function LoginPage() {
             <span className="block font-serif text-lg font-bold text-white">
               SIDESA Karangresik
             </span>
-            <span className="block text-[11px] uppercase tracking-[0.14em] text-forest-200/70">
+            <span className="block text-xs uppercase tracking-[0.14em] text-forest-200/70">
               Portal Pemerintah Desa
             </span>
           </div>

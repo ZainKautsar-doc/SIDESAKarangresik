@@ -91,7 +91,7 @@ function CircularRing({
           strokeDashoffset={offset}
         />
       </svg>
-      <span className="absolute font-mono text-[11px] font-bold text-ink">
+      <span className="absolute font-mono text-xs font-bold text-ink">
         {clamped}%
       </span>
     </div>
@@ -480,7 +480,7 @@ export function HomePage() {
                         logoUrl={identitas?.logo_url || undefined}
                         className="h-24 w-24 drop-shadow-lg"
                       />
-                      <span className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ochre-100">
+                      <span className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-ochre-100">
                         Pemerintah Desa
                       </span>
                     </div>
@@ -492,7 +492,7 @@ export function HomePage() {
                   <p className="font-serif text-sm font-bold text-forest-900 sm:text-base">
                     {kepalaDesa?.nama || 'Pemerintah Desa Karangresik'}
                   </p>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-ochre-700">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-ochre-700">
                     {kepalaDesa?.jabatan || 'Kepala Desa Karangresik'}
                   </p>
                 </div>
@@ -550,7 +550,7 @@ export function HomePage() {
                         className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-paper/60"
                       >
                         <div className="min-w-0">
-                          <span className="inline-block rounded bg-forest-50 px-2 py-0.5 text-[10px] font-bold uppercase text-forest-800">
+                          <span className="inline-block rounded bg-forest-50 px-2 py-0.5 text-xs font-bold uppercase text-forest-800">
                             {res.type}
                           </span>
                           <p className="mt-0.5 truncate text-sm font-semibold text-ink">
@@ -581,7 +581,7 @@ export function HomePage() {
                 setSearchQuery(chip.query);
                 setSearchFocused(true);
               }}
-              className="rounded-full border border-paper-line bg-white px-3 py-1 text-[11px] font-medium text-ink-muted transition-colors hover:border-forest-200 hover:bg-forest-50 hover:text-forest-800"
+              className="rounded-full border border-paper-line bg-white px-3 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-forest-200 hover:bg-forest-50 hover:text-forest-800"
             >
               {chip.label}
             </button>
@@ -604,7 +604,7 @@ export function HomePage() {
                 <span className="mt-2 text-xs font-bold text-ink">
                   {item.label}
                 </span>
-                <span className="mt-0.5 hidden text-[10px] text-ink-subtle sm:block">
+                <span className="mt-0.5 hidden text-xs text-ink-subtle sm:block">
                   {item.sub}
                 </span>
               </Link>
@@ -655,7 +655,7 @@ export function HomePage() {
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest-50 text-forest-700 transition-colors group-hover:bg-forest-700 group-hover:text-white">
                     <FileText className="h-4 w-4" />
                   </div>
-                  <span className="text-[11px] font-medium text-ink-subtle">
+                  <span className="text-xs font-medium text-ink-subtle">
                     {item.estimasi_waktu}
                   </span>
                 </div>
@@ -884,7 +884,7 @@ export function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
 
                 <div className="relative p-6 text-white sm:p-7">
-                  <span className="inline-block rounded-md bg-ochre-600 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">
+                  <span className="inline-block rounded-md bg-ochre-600 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">
                     {featuredNews.kategori}
                   </span>
                   <h3 className="mt-2.5 font-serif text-2xl font-semibold leading-snug text-white group-hover:text-ochre-100 sm:text-3xl">
@@ -918,7 +918,7 @@ export function HomePage() {
                     </div>
                     <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-ochre-700">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-ochre-700">
                           {item.kategori}
                         </span>
                         <h3 className="mt-1 line-clamp-2 font-serif text-base font-semibold leading-snug text-ink group-hover:text-forest-800">
@@ -928,7 +928,7 @@ export function HomePage() {
                           {item.konten}
                         </p>
                       </div>
-                      <p className="mt-2 font-mono text-[11px] text-ink-subtle">
+                      <p className="mt-2 font-mono text-xs text-ink-subtle">
                         {formatTanggal(item.created_at)}
                       </p>
                     </div>
@@ -960,13 +960,13 @@ export function HomePage() {
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-ochre-700">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-ochre-700">
                         {item.kategori}
                       </span>
                       <h3 className="mt-1.5 line-clamp-2 font-serif text-lg font-semibold text-ink group-hover:text-forest-800">
                         {item.judul}
                       </h3>
-                      <p className="mt-auto pt-3 font-mono text-[11px] text-ink-subtle">
+                      <p className="mt-auto pt-3 font-mono text-xs text-ink-subtle">
                         {formatTanggal(item.created_at)}
                       </p>
                     </div>
@@ -1022,7 +1022,7 @@ export function HomePage() {
                       </span>
                     </div>
                   )}
-                  <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-ochre-700 ring-1 ring-paper-line">
+                  <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-ochre-700 ring-1 ring-paper-line">
                     {umkm.kategori}
                   </span>
                 </div>
@@ -1098,7 +1098,7 @@ export function HomePage() {
                       to="/agenda"
                       className="block rounded-xl border border-paper-line bg-white p-3.5 transition-colors hover:border-forest-200"
                     >
-                      <span className="font-mono text-[11px] font-semibold text-ochre-700">
+                      <span className="font-mono text-xs font-semibold text-ochre-700">
                         {formatTanggal(ag.tanggal)}
                       </span>
                       <p className="mt-0.5 line-clamp-1 text-sm font-semibold text-ink">
@@ -1173,7 +1173,7 @@ export function HomePage() {
                     <UserCircle2 className="h-16 w-16" />
                   </div>
                 )}
-                <span className="relative -mt-3.5 rounded-full bg-forest-700 px-3 py-0.5 text-[10px] font-semibold text-white shadow-sm">
+                <span className="relative -mt-3.5 rounded-full bg-forest-700 px-3 py-0.5 text-xs font-semibold text-white shadow-sm">
                   {person.jabatan}
                 </span>
               </div>
@@ -1192,7 +1192,7 @@ export function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="grid overflow-hidden rounded-3xl border border-paper-line bg-white md:grid-cols-12">
           <div className="flex flex-col justify-center bg-gradient-to-br from-forest-900 to-forest-800 p-8 text-white md:col-span-7 sm:p-10">
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-ochre-100">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-ochre-100">
               <Smartphone className="h-3.5 w-3.5" />
               Akses Cepat di Ponsel (PWA)
             </span>

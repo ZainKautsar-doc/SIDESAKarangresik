@@ -268,7 +268,7 @@ export function ManagePetaPage() {
               className="flex flex-col justify-between gap-4 rounded-2xl border border-paper-line bg-white p-5 shadow-sm sm:flex-row sm:items-center"
             >
               <div>
-                <span className="inline-block rounded-full bg-forest-50 px-2.5 py-0.5 text-[11px] font-semibold text-forest-700">
+                <span className="inline-block rounded-full bg-forest-50 px-2.5 py-0.5 text-xs font-semibold text-forest-700">
                   {item.kategori}
                 </span>
                 <h2 className="mt-1 font-bold text-ink">{item.nama}</h2>
@@ -392,7 +392,7 @@ export function ManagePetaPage() {
                 />
                 <div className="mt-2 grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-ink-subtle">Latitude *</label>
+                    <label className="text-xs text-ink-subtle">Latitude *</label>
                     <input
                       required
                       value={form.lat}
@@ -401,7 +401,7 @@ export function ManagePetaPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-ink-subtle">Longitude *</label>
+                    <label className="text-xs text-ink-subtle">Longitude *</label>
                     <input
                       required
                       value={form.lng}

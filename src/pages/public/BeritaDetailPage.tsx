@@ -160,7 +160,7 @@ export function BeritaDetailPage() {
                 to={`/berita/${item.slug}`}
                 className="rounded-xl border border-paper-line bg-white p-4 transition-colors hover:border-forest-200"
               >
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-ochre-700">
+                <span className="text-xs font-semibold uppercase tracking-wider text-ochre-700">
                   {item.kategori}
                 </span>
                 <h3 className="mt-1.5 line-clamp-2 font-serif text-base font-semibold text-ink">

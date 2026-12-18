@@ -227,7 +227,7 @@ export function DashboardPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-semibold">{action.label}</p>
-                  <p className="flex items-center gap-1 text-[11px] font-normal text-ink-subtle">
+                  <p className="flex items-center gap-1 text-xs font-normal text-ink-subtle">
                     <Icon className="h-3 w-3" />
                     Buka modul
                   </p>

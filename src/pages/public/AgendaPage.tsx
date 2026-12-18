@@ -156,7 +156,7 @@ export function AgendaPage() {
                   <span className="mt-1 text-xs font-semibold uppercase tracking-wider text-ochre-100">
                     {badge.month}
                   </span>
-                  <span className="font-mono text-[10px] opacity-75">
+                  <span className="font-mono text-xs opacity-75">
                     {badge.year}
                   </span>
                 </div>
@@ -167,7 +167,7 @@ export function AgendaPage() {
                       {item.kategori}
                     </span>
                     {isPast && (
-                      <span className="rounded-md bg-paper-warm px-2.5 py-0.5 text-[11px] font-medium text-ink-subtle">
+                      <span className="rounded-md bg-paper-warm px-2.5 py-0.5 text-xs font-medium text-ink-subtle">
                         Selesai
                       </span>
                     )}

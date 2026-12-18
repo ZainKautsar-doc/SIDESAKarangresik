@@ -161,7 +161,7 @@ export function UmkmPage() {
                     </span>
                   </div>
                 )}
-                <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-ochre-700 ring-1 ring-paper-line">
+                <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-semibold text-ochre-700 ring-1 ring-paper-line">
                   {item.kategori}
                 </span>
               </div>

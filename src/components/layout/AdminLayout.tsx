@@ -112,7 +112,7 @@ export function AdminLayout() {
               <span className="block font-serif text-base font-bold text-white">
                 Admin SIDESA
               </span>
-              <span className="block text-[11px] text-forest-200/70">
+              <span className="block text-xs text-forest-200/70">
                 Desa Karangresik
               </span>
             </div>
@@ -133,7 +133,7 @@ export function AdminLayout() {
         >
           {navGroups.map((group) => (
             <div key={group.title}>
-              <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-200/50">
+              <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest-200/50">
                 {group.title}
               </p>
               <div className="space-y-0.5">

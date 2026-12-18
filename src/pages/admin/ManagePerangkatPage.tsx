@@ -223,7 +223,7 @@ export function ManagePerangkatPage() {
                   </div>
                 )}
                 <div className="min-w-0">
-                  <span className="text-[11px] font-semibold text-ink-subtle">
+                  <span className="text-xs font-semibold text-ink-subtle">
                     Urutan #{item.urutan}
                   </span>
                   <h2 className="truncate font-bold text-ink">{item.nama}</h2>

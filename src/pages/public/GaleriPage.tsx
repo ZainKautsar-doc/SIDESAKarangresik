@@ -122,7 +122,7 @@ export function GaleriPage() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 rounded-md bg-forest-900/85 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+                <span className="absolute left-3 top-3 rounded-md bg-forest-900/85 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-sm">
                   {item.kategori}
                 </span>
               </div>
@@ -136,7 +136,7 @@ export function GaleriPage() {
                   </p>
                 )}
                 {item.tanggal && (
-                  <p className="mt-2 flex items-center gap-1 font-mono text-[11px] text-ink-subtle">
+                  <p className="mt-2 flex items-center gap-1 font-mono text-xs text-ink-subtle">
                     <Calendar className="h-3 w-3" />
                     {formatTanggal(item.tanggal)}
                   </p>

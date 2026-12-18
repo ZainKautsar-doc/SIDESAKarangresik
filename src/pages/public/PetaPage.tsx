@@ -210,7 +210,7 @@ export function PetaPage() {
                     className="flex-1 text-left"
                   >
                     <span
-                      className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${
                         item.type === 'umkm'
                           ? 'bg-ochre-50 text-ochre-700'
                           : 'bg-forest-50 text-forest-800'

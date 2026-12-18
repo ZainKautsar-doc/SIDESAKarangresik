@@ -124,7 +124,7 @@ export function BeritaListPage() {
                     </span>
                   </div>
                 )}
-                <span className="absolute left-3 top-3 rounded-md bg-forest-900 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">
+                <span className="absolute left-3 top-3 rounded-md bg-forest-900 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">
                   {item.kategori}
                 </span>
               </div>

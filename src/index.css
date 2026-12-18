@@ -6,10 +6,18 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    /* Skala font sedikit lebih besar agar nyaman dibaca di HP & laptop */
+    font-size: 17px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
   }
 
   body {
-    @apply bg-paper text-ink font-sans;
+    @apply bg-paper text-ink font-sans leading-relaxed;
   }
 
   h1,

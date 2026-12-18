@@ -341,7 +341,7 @@ export function ManageUmkmPage() {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <span className="inline-block rounded-full bg-ochre-50 px-2.5 py-0.5 text-[11px] font-semibold text-ochre-700">
+                  <span className="inline-block rounded-full bg-ochre-50 px-2.5 py-0.5 text-xs font-semibold text-ochre-700">
                     {item.kategori}
                   </span>
                   <h2 className="mt-1 font-bold text-ink">{item.nama_usaha}</h2>
@@ -459,7 +459,7 @@ export function ManageUmkmPage() {
                     className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
                   />
                   {form.no_wa && (
-                    <p className="mt-1 text-[11px] text-forest-700">
+                    <p className="mt-1 text-xs text-forest-700">
                       Tersimpan sebagai: {normalizeWhatsAppNumber(form.no_wa)}
                     </p>
                   )}
@@ -536,7 +536,7 @@ export function ManageUmkmPage() {
                 />
                 <div className="mt-2 grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-ink-subtle">Latitude</label>
+                    <label className="text-xs text-ink-subtle">Latitude</label>
                     <input
                       value={form.lat}
                       onChange={(e) => setForm({ ...form, lat: e.target.value })}
@@ -545,7 +545,7 @@ export function ManageUmkmPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-ink-subtle">Longitude</label>
+                    <label className="text-xs text-ink-subtle">Longitude</label>
                     <input
                       value={form.lng}
                       onChange={(e) => setForm({ ...form, lng: e.target.value })}

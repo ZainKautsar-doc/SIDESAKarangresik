@@ -253,7 +253,7 @@ export function QrCodePosterCard() {
               <p className="mt-3 text-center font-serif text-sm font-semibold text-ink">
                 {activePreset.label}
               </p>
-              <p className="mt-0.5 text-center text-[11px] text-ink-subtle">
+              <p className="mt-0.5 text-center text-xs text-ink-subtle">
                 {activePreset.subtitle}
               </p>
             </>

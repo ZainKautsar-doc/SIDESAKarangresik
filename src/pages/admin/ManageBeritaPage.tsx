@@ -289,7 +289,7 @@ export function ManageBeritaPage() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         item.is_published
                           ? 'bg-forest-50 text-forest-700'
                           : 'bg-slate-100 text-ink-muted'

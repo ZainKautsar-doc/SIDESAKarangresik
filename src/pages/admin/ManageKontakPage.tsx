@@ -208,10 +208,10 @@ export function ManageKontakPage() {
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-semibold text-ink-subtle">
+                  <span className="text-xs font-semibold text-ink-subtle">
                     #{item.urutan}
                   </span>
-                  <span className="rounded-full bg-forest-50 px-2.5 py-0.5 text-[11px] font-semibold text-forest-700">
+                  <span className="rounded-full bg-forest-50 px-2.5 py-0.5 text-xs font-semibold text-forest-700">
                     {item.kategori}
                   </span>
                 </div>

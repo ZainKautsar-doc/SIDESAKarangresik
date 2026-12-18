@@ -108,7 +108,7 @@ export function PublicLayout() {
                 SIDESA Karangresik
               </span>
               <span
-                className={`block text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                className={`block text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                   isTransparent ? 'text-forest-100/75' : 'text-ink-subtle'
                 }`}
               >
