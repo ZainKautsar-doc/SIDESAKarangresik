@@ -359,7 +359,18 @@ export function HomePage() {
           SEKSI 1: FULL-BLEED ATMOSPHERIC HERO + SPOTLIGHT KEPALA DESA
       ================================================================ */}
       <section className="relative overflow-hidden bg-forest-900 pb-20 pt-28 text-white sm:pb-24 sm:pt-32 lg:pb-28 lg:pt-36">
+        {/* Background Landscape Photo (Dummy - mudah diganti foto asli desa) */}
+        <img
+          src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=80"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+        />
         {/* Atmospheric Radial & Contour Layers */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-forest-900/95 via-forest-900/85 to-forest-800/80"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(180,123,43,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(29,92,64,0.45),transparent_60%)]"

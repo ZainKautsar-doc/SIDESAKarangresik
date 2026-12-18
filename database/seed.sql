@@ -72,12 +72,12 @@ ON CONFLICT (key) DO UPDATE SET
 
 -- 2. Seed Perangkat Desa
 INSERT INTO perangkat_desa (nama, jabatan, urutan, foto_url) VALUES
-  ('H. Ahmad Hidayat, S.IP', 'Kepala Desa', 1, NULL),
-  ('Dedi Kurniawan, S.E', 'Sekretaris Desa', 2, NULL),
-  ('Siti Rohmah, S.Pd', 'Kaur Keuangan', 3, NULL),
-  ('Rudi Hartono', 'Kaur Tata Usaha & Umum', 4, NULL),
-  ('Asep Saepudin', 'Kasi Pemerintahan', 5, NULL),
-  ('Nengsih Rahayu', 'Kasi Kesejahteraan & Pelayanan', 6, NULL);
+  ('H. Ahmad Hidayat, S.IP', 'Kepala Desa', 1, 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80'),
+  ('Dedi Kurniawan, S.E', 'Sekretaris Desa', 2, 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80'),
+  ('Siti Rohmah, S.Pd', 'Kaur Keuangan', 3, 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80'),
+  ('Rudi Hartono', 'Kaur Tata Usaha & Umum', 4, 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80'),
+  ('Asep Saepudin', 'Kasi Pemerintahan', 5, 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80'),
+  ('Nengsih Rahayu', 'Kasi Kesejahteraan & Pelayanan', 6, 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80');
 
 -- 3. Seed Layanan Surat Administrasi
 INSERT INTO layanan_surat (nama_surat, deskripsi, persyaratan, alur, estimasi_waktu) VALUES
@@ -131,7 +131,7 @@ INSERT INTO umkm (nama_usaha, pemilik, kategori, deskripsi, daftar_produk, kisar
   'Dusun Karangresik Krajan',
   -7.304210,
   108.229450,
-  NULL
+  'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80'
 ),
 (
   'Keripik Singkong & Sale Pisang Berkah',
@@ -145,7 +145,7 @@ INSERT INTO umkm (nama_usaha, pemilik, kategori, deskripsi, daftar_produk, kisar
   'Dusun Sukamaju',
   -7.306120,
   108.232180,
-  NULL
+  'https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&w=800&q=80'
 ),
 (
   'Anyaman Bambu & Mendong Karya Mandiri',
@@ -159,7 +159,7 @@ INSERT INTO umkm (nama_usaha, pemilik, kategori, deskripsi, daftar_produk, kisar
   'Dusun Sindangsari',
   -7.302890,
   108.234120,
-  NULL
+  'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80'
 ),
 (
   'Toko Kelontong & Sembako Barokah',
@@ -173,7 +173,7 @@ INSERT INTO umkm (nama_usaha, pemilik, kategori, deskripsi, daftar_produk, kisar
   'Dusun Mekarwangi',
   -7.307540,
   108.227910,
-  NULL
+  'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80'
 ),
 (
   'Bengkel Motor & Las Listrik Kang Dani',
@@ -187,7 +187,7 @@ INSERT INTO umkm (nama_usaha, pemilik, kategori, deskripsi, daftar_produk, kisar
   'Dusun Karangresik Krajan',
   -7.305320,
   108.230890,
-  NULL
+  'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80'
 );
 
 -- 5. Seed Fasilitas Umum (Fasum)
@@ -257,3 +257,10 @@ INSERT INTO kontak_penting (nama, jabatan_instansi, kategori, no_telp, no_wa, ke
   ('Babinsa Desa Karangresik', 'Koramil / Keamanan Wilayah', 'Keamanan', '081234567903', '6281234567903', 'Koordinasi keamanan lingkungan dan tanggap bencana', 4),
   ('Bhabinkamtibmas Karangresik', 'Polsek / Ketertiban Umum', 'Keamanan', '081234567904', '6281234567904', 'Laporan gangguan kamtibmas dan pengamanan kegiatan warga', 5),
   ('Pemadam Kebakaran & BPBD', 'Panggilan Darurat Daerah', 'Darurat', '112', NULL, 'Nomor darurat kebakaran, pohon tumbang, dan bencana alam', 6);
+
+-- 9. Seed Galeri Dokumentasi Desa
+INSERT INTO galeri (judul, kategori, keterangan, foto_url, tanggal) VALUES
+  ('Hamparan Persawahan & Alam Asri Desa Karangresik', 'Potensi Desa', 'Pemandangan area pertanian produktif warga di wilayah utara desa.', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80', CURRENT_DATE - 10),
+  ('Musyawarah & Rembug Warga di Balai Desa', 'Kegiatan', 'Pertemuan perangkat desa bersama perwakilan tokoh masyarakat 4 dusun.', 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80', CURRENT_DATE - 7),
+  ('Perbaikan Infrastruktur Jalan & Drainase Dusun', 'Pembangunan', 'Peningkatan akses jalan lingkungan untuk mendukung mobilitas warga.', 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80', CURRENT_DATE - 4),
+  ('Bazar Produk Olahan & Hasil Bumi UMKM Karangresik', 'UMKM', 'Pameran produk unggulan kuliner dan kerajinan warga desa.', 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80', CURRENT_DATE - 1);

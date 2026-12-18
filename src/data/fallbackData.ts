@@ -69,7 +69,8 @@ export const FALLBACK_PERANGKAT: PerangkatDesa[] = [
     nama: 'H. Ahmad Hidayat, S.IP',
     jabatan: 'Kepala Desa',
     urutan: 1,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80',
     created_at: '2026-01-01T00:00:00Z',
   },
   {
@@ -77,7 +78,8 @@ export const FALLBACK_PERANGKAT: PerangkatDesa[] = [
     nama: 'Dedi Kurniawan, S.E',
     jabatan: 'Sekretaris Desa',
     urutan: 2,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80',
     created_at: '2026-01-01T00:00:00Z',
   },
   {
@@ -85,7 +87,8 @@ export const FALLBACK_PERANGKAT: PerangkatDesa[] = [
     nama: 'Siti Rohmah, S.Pd',
     jabatan: 'Kaur Keuangan',
     urutan: 3,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80',
     created_at: '2026-01-01T00:00:00Z',
   },
   {
@@ -93,7 +96,8 @@ export const FALLBACK_PERANGKAT: PerangkatDesa[] = [
     nama: 'Rudi Hartono',
     jabatan: 'Kaur Tata Usaha & Umum',
     urutan: 4,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
     created_at: '2026-01-01T00:00:00Z',
   },
   {
@@ -101,7 +105,8 @@ export const FALLBACK_PERANGKAT: PerangkatDesa[] = [
     nama: 'Asep Saepudin',
     jabatan: 'Kasi Pemerintahan',
     urutan: 5,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80',
     created_at: '2026-01-01T00:00:00Z',
   },
   {
@@ -109,7 +114,8 @@ export const FALLBACK_PERANGKAT: PerangkatDesa[] = [
     nama: 'Nengsih Rahayu',
     jabatan: 'Kasi Kesejahteraan & Pelayanan',
     urutan: 6,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80',
     created_at: '2026-01-01T00:00:00Z',
   },
 ];
@@ -130,7 +136,8 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Karangresik Krajan',
     lat: -7.30421,
     lng: 108.22945,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
     created_at: '2026-01-10T00:00:00Z',
   },
   {
@@ -148,7 +155,8 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Sukamaju',
     lat: -7.30612,
     lng: 108.23218,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&w=800&q=80',
     created_at: '2026-01-11T00:00:00Z',
   },
   {
@@ -166,7 +174,8 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Sindangsari',
     lat: -7.30289,
     lng: 108.23412,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
     created_at: '2026-01-12T00:00:00Z',
   },
   {
@@ -184,7 +193,8 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Mekarwangi',
     lat: -7.30754,
     lng: 108.22791,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
     created_at: '2026-01-13T00:00:00Z',
   },
   {
@@ -202,7 +212,8 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Karangresik Krajan',
     lat: -7.30532,
     lng: 108.23089,
-    foto_url: null,
+    foto_url:
+      'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80',
     created_at: '2026-01-14T00:00:00Z',
   },
 ];
@@ -345,7 +356,8 @@ export const FALLBACK_BERITA: Berita[] = [
     kategori: 'Pengumuman',
     konten:
       'Pemerintah Desa Karangresik secara resmi meluncurkan Sistem Informasi Digital Desa (SIDESA KARANGRESIK) sebagai upaya modernisasi pelayanan publik dan transparansi informasi desa.\n\nMelalui portal ini, warga dapat memeriksa persyaratan pembuatan surat administrasi sebelum datang ke Kantor Desa, melihat peta interaktif fasilitas umum, memantau ringkasan APBDes, serta mempromosikan produk UMKM lokal yang terhubung langsung ke WhatsApp pelaku usaha.\n\nKepala Desa Karangresik berharap kehadiran SIDESA dapat mempercepat arus informasi antara pemerintah desa dan masyarakat serta membuka peluang pasar lebih luas bagi para pelaku usaha mikro di seluruh dusun.',
-    gambar_url: null,
+    gambar_url:
+      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80',
     is_published: true,
     created_at: '2026-12-13T08:00:00Z',
   },
@@ -357,7 +369,8 @@ export const FALLBACK_BERITA: Berita[] = [
     kategori: 'Kegiatan',
     konten:
       'Ratusan warga Dusun Sukamaju bersama perangkat desa dan karang taruna melaksanakan kegiatan Jumat Bersih dengan fokus pembersihan saluran irigasi pertanian serta pemangkasan ranting pohon di sepanjang jalan desa.\n\nKegiatan ini bertujuan menjaga kelancaran aliran air menuju area persawahan warga sekaligus mengantisipasi genangan air saat curah hujan meningkat.\n\nAntusiasme warga terlihat sejak pukul 07.00 WIB. Setelah kegiatan selesai, warga berkumpul di balai dusun untuk ramah tamah dan membahas jadwal ronda malam bulanan.',
-    gambar_url: null,
+    gambar_url:
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80',
     is_published: true,
     created_at: '2026-12-09T09:30:00Z',
   },
@@ -369,7 +382,8 @@ export const FALLBACK_BERITA: Berita[] = [
     kategori: 'Ekonomi',
     konten:
       'Sebanyak 35 pelaku UMKM dari empat dusun di Desa Karangresik mengikuti pelatihan pemasaran digital dan teknik pengambilan foto produk menggunakan ponsel pintar yang digelar di Aula Kantor Desa.\n\nPara peserta dibimbing cara membuat katalog produk yang menarik, menentukan harga jual yang kompetitif, serta memanfaatkan fitur katalog UMKM di website SIDESA KARANGRESIK untuk menerima pesanan langsung melalui WhatsApp.\n\nKe depan, pemerintah desa berkomitmen melakukan pendampingan berkala termasuk pengurusan Nomor Induk Berusaha (NIB) dan sertifikasi halal bagi produk kuliner lokal.',
-    gambar_url: null,
+    gambar_url:
+      'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80',
     is_published: true,
     created_at: '2026-12-03T10:15:00Z',
   },
@@ -422,7 +436,48 @@ export const FALLBACK_AGENDA: Agenda[] = [
   },
 ];
 
-export const FALLBACK_GALERI: GaleriItem[] = [];
+export const FALLBACK_GALERI: GaleriItem[] = [
+  {
+    id: 'fallback-galeri-1',
+    judul: 'Hamparan Persawahan & Alam Asri Desa Karangresik',
+    kategori: 'Potensi Desa',
+    keterangan: 'Pemandangan area pertanian produktif warga di wilayah utara desa.',
+    foto_url:
+      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+    tanggal: '2026-12-01',
+    created_at: '2026-12-01T00:00:00Z',
+  },
+  {
+    id: 'fallback-galeri-2',
+    judul: 'Musyawarah & Rembug Warga di Balai Desa',
+    kategori: 'Kegiatan',
+    keterangan: 'Pertemuan perangkat desa bersama perwakilan tokoh masyarakat 4 dusun.',
+    foto_url:
+      'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80',
+    tanggal: '2026-12-05',
+    created_at: '2026-12-05T00:00:00Z',
+  },
+  {
+    id: 'fallback-galeri-3',
+    judul: 'Perbaikan Infrastruktur Jalan & Drainase Dusun',
+    kategori: 'Pembangunan',
+    keterangan: 'Peningkatan akses jalan lingkungan untuk mendukung mobilitas warga.',
+    foto_url:
+      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80',
+    tanggal: '2026-12-08',
+    created_at: '2026-12-08T00:00:00Z',
+  },
+  {
+    id: 'fallback-galeri-4',
+    judul: 'Bazar Produk Olahan & Hasil Bumi UMKM Karangresik',
+    kategori: 'UMKM',
+    keterangan: 'Pameran produk unggulan kuliner dan kerajinan warga desa.',
+    foto_url:
+      'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80',
+    tanggal: '2026-12-12',
+    created_at: '2026-12-12T00:00:00Z',
+  },
+];
 
 export const FALLBACK_KONTAK: KontakPenting[] = [
   {
