@@ -1,11 +1,16 @@
-import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bold,
   Edit2,
   Eye,
   EyeOff,
+  Heading2,
+  Italic,
+  List,
   Loader2,
   Newspaper,
   Plus,
+  Quote,
   Search,
   Trash2,
   Upload,
@@ -16,6 +21,10 @@ import { useToast } from '../../components/common/ToastContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { supabase } from '../../lib/supabase';
 import type { Berita } from '../../types/database';
+import {
+  ArticleBody,
+  estimateReadingMinutes,
+} from '../../utils/articleContent';
 import { formatTanggal } from '../../utils/formatters';
 import { slugify } from '../../utils/slugify';
 import { deleteStorageFileByUrl, uploadCompressedImage } from '../../utils/storage';
@@ -51,8 +60,38 @@ export function ManageBeritaPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [originalGambarUrl, setOriginalGambarUrl] = useState<string>('');
   const [form, setForm] = useState<BeritaFormState>(EMPTY_FORM);
+  const [editorTab, setEditorTab] = useState<'write' | 'preview'>('write');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  function insertFormat(prefix: string, suffix = '', placeholder = 'teks') {
+    const el = textareaRef.current;
+    if (!el) {
+      setForm((prev) => ({
+        ...prev,
+        konten: `${prev.konten}${prev.konten ? '\n\n' : ''}${prefix}${placeholder}${suffix}`,
+      }));
+      return;
+    }
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    const selected = form.konten.slice(start, end) || placeholder;
+    const nextContent =
+      form.konten.slice(0, start) +
+      prefix +
+      selected +
+      suffix +
+      form.konten.slice(end);
+    setForm((prev) => ({ ...prev, konten: nextContent }));
+    window.setTimeout(() => {
+      el.focus();
+      el.setSelectionRange(
+        start + prefix.length,
+        start + prefix.length + selected.length
+      );
+    }, 0);
+  }
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -92,12 +131,14 @@ export function ManageBeritaPage() {
     setEditingId(null);
     setOriginalGambarUrl('');
     setForm(EMPTY_FORM);
+    setEditorTab('write');
     setModalOpen(true);
   }
 
   function openEdit(item: Berita) {
     setEditingId(item.id);
     setOriginalGambarUrl(item.gambar_url ?? '');
+    setEditorTab('write');
     setForm({
       judul: item.judul,
       slug: item.slug,
@@ -403,17 +444,115 @@ export function ManageBeritaPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-ink">
-                  Isi Artikel *
-                </label>
-                <textarea
-                  required
-                  rows={7}
-                  value={form.konten}
-                  onChange={(e) => setForm({ ...form, konten: e.target.value })}
-                  placeholder="Tulis isi berita lengkap di sini..."
-                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
-                />
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <label className="text-xs font-semibold text-ink">
+                    Isi Artikel *
+                  </label>
+                  <div className="inline-flex rounded-lg border border-paper-line bg-paper/60 p-0.5 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setEditorTab('write')}
+                      className={`rounded-md px-3 py-1 font-semibold transition-colors ${
+                        editorTab === 'write'
+                          ? 'bg-white text-forest-800 shadow-xs'
+                          : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      Tulis
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditorTab('preview')}
+                      className={`rounded-md px-3 py-1 font-semibold transition-colors ${
+                        editorTab === 'preview'
+                          ? 'bg-white text-forest-800 shadow-xs'
+                          : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      Pratinjau
+                    </button>
+                  </div>
+                </div>
+
+                {editorTab === 'write' ? (
+                  <div className="overflow-hidden rounded-xl border border-paper-line bg-white focus-within:border-forest-700 focus-within:ring-2 focus-within:ring-forest-700/15">
+                    {/* Toolbar Pemformatan Berita */}
+                    <div className="flex flex-wrap items-center gap-1 border-b border-paper-line bg-paper/50 px-2.5 py-1.5">
+                      <button
+                        type="button"
+                        onClick={() => insertFormat('\n\n## ', '\n\n', 'Subjudul Bagian')}
+                        title="Tambah Subjudul"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink-muted hover:bg-white hover:text-ink"
+                      >
+                        <Heading2 className="h-3.5 w-3.5" />
+                        Subjudul
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => insertFormat('**', '**', 'teks tebal')}
+                        title="Teks Tebal"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink-muted hover:bg-white hover:text-ink"
+                      >
+                        <Bold className="h-3.5 w-3.5" />
+                        Tebal
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => insertFormat('*', '*', 'teks miring')}
+                        title="Teks Miring"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink-muted hover:bg-white hover:text-ink"
+                      >
+                        <Italic className="h-3.5 w-3.5" />
+                        Miring
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => insertFormat('\n\n> ', '\n\n', 'Kutipan pernyataan Kepala Desa atau warga')}
+                        title="Tambah Kutipan"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink-muted hover:bg-white hover:text-ink"
+                      >
+                        <Quote className="h-3.5 w-3.5" />
+                        Kutipan
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => insertFormat('\n\n- ', '\n- Poin kedua', 'Poin pertama')}
+                        title="Daftar Poin"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink-muted hover:bg-white hover:text-ink"
+                      >
+                        <List className="h-3.5 w-3.5" />
+                        Daftar
+                      </button>
+                    </div>
+                    <textarea
+                      ref={textareaRef}
+                      required
+                      rows={9}
+                      value={form.konten}
+                      onChange={(e) => setForm({ ...form, konten: e.target.value })}
+                      placeholder="Tulis paragraf pembuka berita di sini. Tekan Enter 2x untuk paragraf baru, atau gunakan tombol Subjudul / Kutipan di atas..."
+                      className="w-full resize-y border-0 px-3.5 py-3 text-sm leading-relaxed text-ink focus:outline-none"
+                    />
+                  </div>
+                ) : (
+                  <div className="min-h-[220px] rounded-xl border border-paper-line bg-paper/30 p-5">
+                    {form.konten.trim() ? (
+                      <ArticleBody content={form.konten} />
+                    ) : (
+                      <p className="text-xs italic text-ink-subtle">
+                        Belum ada isi artikel untuk dipratinjau.
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <div className="mt-1.5 flex items-center justify-between text-xs text-ink-subtle">
+                  <span>Gunakan baris kosong antar paragraf agar bacaan rapi.</span>
+                  <span className="font-mono">
+                    {form.konten.trim() ? form.konten.trim().split(/\s+/).length : 0} kata •{' '}
+                    {estimateReadingMinutes(form.konten)} mnt baca
+                  </span>
+                </div>
               </div>
 
               <div>
