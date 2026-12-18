@@ -2,13 +2,12 @@ import { FormEvent, useEffect, useState } from 'react';
 import {
   Download,
   Edit2,
-  Loader2,
   MessageCircle,
   Phone,
   Plus,
   Trash2,
-  X,
 } from 'lucide-react';
+import { AdminModal } from '../../components/admin/AdminModal';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
 import { useToast } from '../../components/common/ToastContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -255,23 +254,16 @@ export function ManageKontakPage() {
         </div>
       )}
 
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between border-b border-paper-line pb-3">
-              <h2 className="font-serif text-xl font-semibold text-ink">
-                {editingId ? 'Edit Kontak Penting' : 'Tambah Kontak Penting'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-ink-subtle hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
+      <AdminModal
+        open={modalOpen}
+        title={editingId ? 'Edit Kontak Penting' : 'Tambah Kontak Penting'}
+        subtitle="Nomor WhatsApp otomatis diformat ke 628... untuk tombol sekali klik."
+        onClose={() => setModalOpen(false)}
+        onSubmit={handleSubmit}
+        submitLabel={editingId ? 'Simpan Perubahan' : 'Simpan Kontak'}
+        saving={saving}
+        size="lg"
+      >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-ink">
@@ -282,7 +274,7 @@ export function ManageKontakPage() {
                     value={form.nama}
                     onChange={(e) => setForm({ ...form, nama: e.target.value })}
                     placeholder="Ambulans Siaga Desa"
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div>
@@ -296,7 +288,7 @@ export function ManageKontakPage() {
                       setForm({ ...form, jabatan_instansi: e.target.value })
                     }
                     placeholder="Layanan Darurat Medis 24 Jam"
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div>
@@ -306,7 +298,7 @@ export function ManageKontakPage() {
                   <select
                     value={form.kategori}
                     onChange={(e) => setForm({ ...form, kategori: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   >
                     {KONTAK_KATEGORI.map((kat) => (
                       <option key={kat} value={kat}>
@@ -324,7 +316,7 @@ export function ManageKontakPage() {
                     min={1}
                     value={form.urutan}
                     onChange={(e) => setForm({ ...form, urutan: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div>
@@ -335,7 +327,7 @@ export function ManageKontakPage() {
                     value={form.no_telp}
                     onChange={(e) => setForm({ ...form, no_telp: e.target.value })}
                     placeholder="0812... atau 112"
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div>
@@ -346,7 +338,7 @@ export function ManageKontakPage() {
                     value={form.no_wa}
                     onChange={(e) => setForm({ ...form, no_wa: e.target.value })}
                     placeholder="0812-3456-7890"
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
               </div>
@@ -359,31 +351,10 @@ export function ManageKontakPage() {
                   rows={2}
                   value={form.keterangan}
                   onChange={(e) => setForm({ ...form, keterangan: e.target.value })}
-                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                 />
               </div>
-
-              <div className="flex justify-end gap-2 border-t border-paper-line pt-4">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-paper-line px-4 py-2 text-sm font-semibold text-ink hover:bg-paper/60"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
-                >
-                  {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {editingId ? 'Simpan Perubahan' : 'Simpan Kontak'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
     </div>
   );
 }

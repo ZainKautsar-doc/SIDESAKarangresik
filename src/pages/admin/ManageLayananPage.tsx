@@ -4,11 +4,10 @@ import {
   Download,
   Edit2,
   FileText,
-  Loader2,
   Plus,
   Trash2,
-  X,
 } from 'lucide-react';
+import { AdminModal } from '../../components/admin/AdminModal';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
 import { useToast } from '../../components/common/ToastContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -259,23 +258,16 @@ export function ManageLayananPage() {
         </div>
       )}
 
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between border-b border-paper-line pb-3">
-              <h2 className="font-serif text-xl font-semibold text-ink">
-                {editingId ? 'Edit Panduan Layanan' : 'Tambah Panduan Layanan'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-ink-subtle hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
+      <AdminModal
+        open={modalOpen}
+        title={editingId ? 'Edit Panduan Layanan' : 'Tambah Panduan Layanan'}
+        subtitle="Lengkapi jenis surat, persyaratan berkas, dan alur pengurusan."
+        onClose={() => setModalOpen(false)}
+        onSubmit={handleSubmit}
+        submitLabel={editingId ? 'Simpan Perubahan' : 'Simpan Layanan'}
+        saving={saving}
+        size="xl"
+      >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-ink">
@@ -286,7 +278,7 @@ export function ManageLayananPage() {
                     value={form.nama_surat}
                     onChange={(e) => setForm({ ...form, nama_surat: e.target.value })}
                     placeholder="Surat Keterangan Usaha (SKU)"
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div>
@@ -299,7 +291,7 @@ export function ManageLayananPage() {
                       setForm({ ...form, estimasi_waktu: e.target.value })
                     }
                     placeholder="1 Hari Kerja"
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
               </div>
@@ -312,7 +304,7 @@ export function ManageLayananPage() {
                   rows={2}
                   value={form.deskripsi}
                   onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
-                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                 />
               </div>
 
@@ -327,7 +319,7 @@ export function ManageLayananPage() {
                       <input
                         value={syarat}
                         onChange={(e) => updateSyarat(idx, e.target.value)}
-                        className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm focus:border-forest-700 focus:outline-none"
+                        className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                       />
                       <button
                         type="button"
@@ -351,7 +343,7 @@ export function ManageLayananPage() {
                       }
                     }}
                     placeholder="Tambah persyaratan baru..."
-                    className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm focus:border-forest-700 focus:outline-none"
+                    className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                   <button
                     type="button"
@@ -373,31 +365,10 @@ export function ManageLayananPage() {
                   value={form.alur}
                   onChange={(e) => setForm({ ...form, alur: e.target.value })}
                   placeholder="Langkah 1 -> Langkah 2 -> Surat selesai"
-                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                 />
               </div>
-
-              <div className="flex justify-end gap-2 border-t border-paper-line pt-4">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-paper-line px-4 py-2 text-sm font-semibold text-ink hover:bg-paper/60"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
-                >
-                  {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {editingId ? 'Simpan Perubahan' : 'Simpan Layanan'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
     </div>
   );
 }

@@ -10,8 +10,8 @@ import {
   Store,
   Trash2,
   Upload,
-  X,
 } from 'lucide-react';
+import { AdminModal } from '../../components/admin/AdminModal';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
 import { useToast } from '../../components/common/ToastContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -283,13 +283,13 @@ export function ManageUmkmPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari nama usaha, pemilik, atau dusun..."
-            className="w-full rounded-xl border border-paper-line bg-white py-2 pl-9 pr-3 text-sm focus:border-forest-700 focus:outline-none"
+            className="w-full rounded-xl border border-paper-line bg-white py-2 pl-9 pr-3 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
           />
         </div>
         <select
           value={filterKategori}
           onChange={(e) => setFilterKategori(e.target.value)}
-          className="rounded-xl border border-paper-line bg-white px-3 py-2 text-sm text-ink focus:border-forest-700 focus:outline-none"
+          className="rounded-xl border border-paper-line bg-white px-3 py-2 text-sm text-ink focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
         >
           <option value="Semua">Semua Kategori</option>
           {KATEGORI_LIST.map((kat) => (
@@ -392,23 +392,17 @@ export function ManageUmkmPage() {
       )}
 
       {/* Modal Form */}
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between border-b border-paper-line pb-3">
-              <h2 className="font-serif text-xl font-semibold text-ink">
-                {editingId ? 'Edit Data UMKM' : 'Tambah UMKM Baru'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-ink-subtle hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
+      <AdminModal
+        open={modalOpen}
+        title={editingId ? 'Edit Data UMKM' : 'Tambah UMKM Baru'}
+        subtitle="Isi data usaha, nomor WhatsApp, dan koordinat agar tampil di Peta."
+        onClose={() => setModalOpen(false)}
+        onSubmit={handleSubmit}
+        submitLabel={editingId ? 'Simpan Perubahan' : 'Simpan UMKM'}
+        saving={saving}
+        disabled={uploading}
+        size="xl"
+      >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-ink">
@@ -418,7 +412,7 @@ export function ManageUmkmPage() {
                     required
                     value={form.nama_usaha}
                     onChange={(e) => setForm({ ...form, nama_usaha: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div>
@@ -428,7 +422,7 @@ export function ManageUmkmPage() {
                   <select
                     value={form.kategori}
                     onChange={(e) => setForm({ ...form, kategori: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   >
                     {KATEGORI_LIST.map((kat) => (
                       <option key={kat} value={kat}>
@@ -444,7 +438,7 @@ export function ManageUmkmPage() {
                   <input
                     value={form.pemilik}
                     onChange={(e) => setForm({ ...form, pemilik: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div>
@@ -456,7 +450,7 @@ export function ManageUmkmPage() {
                     placeholder="0812-3456-7890"
                     value={form.no_wa}
                     onChange={(e) => setForm({ ...form, no_wa: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                   {form.no_wa && (
                     <p className="mt-1 text-xs text-forest-700">
@@ -472,7 +466,7 @@ export function ManageUmkmPage() {
                     placeholder="Rp 10.000 - Rp 50.000"
                     value={form.kisaran_harga}
                     onChange={(e) => setForm({ ...form, kisaran_harga: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div>
@@ -483,7 +477,7 @@ export function ManageUmkmPage() {
                     placeholder="Senin - Sabtu, 08.00 - 17.00 WIB"
                     value={form.jam_buka}
                     onChange={(e) => setForm({ ...form, jam_buka: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -494,7 +488,7 @@ export function ManageUmkmPage() {
                     placeholder="Dusun Karangresik Krajan"
                     value={form.dusun}
                     onChange={(e) => setForm({ ...form, dusun: e.target.value })}
-                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                    className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
               </div>
@@ -507,7 +501,7 @@ export function ManageUmkmPage() {
                   placeholder="Pisahkan dengan koma, misal: Keripik Singkong, Sale Pisang"
                   value={form.daftar_produk}
                   onChange={(e) => setForm({ ...form, daftar_produk: e.target.value })}
-                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                 />
               </div>
 
@@ -519,7 +513,7 @@ export function ManageUmkmPage() {
                   rows={3}
                   value={form.deskripsi}
                   onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
-                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                  className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                 />
               </div>
 
@@ -532,7 +526,7 @@ export function ManageUmkmPage() {
                   placeholder="-7.304210, 108.229450"
                   value={form.coordInput}
                   onChange={(e) => handleCoordPaste(e.target.value)}
-                  className="w-full rounded-lg border border-paper-line bg-white px-3 py-2 text-sm focus:border-forest-700 focus:outline-none"
+                  className="w-full rounded-lg border border-paper-line bg-white px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                 />
                 <div className="mt-2 grid grid-cols-2 gap-3">
                   <div>
@@ -586,28 +580,7 @@ export function ManageUmkmPage() {
                   )}
                 </div>
               </div>
-
-              <div className="flex justify-end gap-2 border-t border-paper-line pt-4">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-paper-line px-4 py-2 text-sm font-semibold text-ink hover:bg-paper/60"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving || uploading}
-                  className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
-                >
-                  {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {editingId ? 'Simpan Perubahan' : 'Simpan UMKM'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
     </div>
   );
 }
