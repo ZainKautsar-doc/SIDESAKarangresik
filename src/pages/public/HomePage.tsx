@@ -381,12 +381,11 @@ export function HomePage() {
               <p className="text-sm font-medium text-forest-200/90">
                 Selamat Datang di
               </p>
-              <h1 className="mt-1.5 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
-                <span className="inline-flex items-center gap-3">
-                  <span>Desa</span>
-                  <span className="h-9 w-0.5 bg-ochre-600 sm:h-11" />
+              <h1 className="mt-1.5 font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+                <span className="block">Desa Karangresik</span>
+                <span className="mt-2 block font-sans text-lg font-medium tracking-normal text-ochre-100 sm:text-xl lg:text-2xl">
+                  Kec. Jamanis, Kab. Tasikmalaya
                 </span>
-                <span className="block text-ochre-100">Karangresik</span>
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-forest-100/80 sm:text-base">

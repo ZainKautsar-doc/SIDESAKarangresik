@@ -9,9 +9,9 @@ INSERT INTO info_desa (key, konten, updated_at) VALUES
   'identitas',
   '{
     "nama_desa": "Desa Karangresik",
-    "kecamatan": "Kecamatan Cipedes",
-    "kabupaten": "Kota Tasikmalaya",
-    "alamat": "Jl. Raya Karangresik No. 12, Karangresik, Tasikmalaya",
+    "kecamatan": "Kec. Jamanis",
+    "kabupaten": "Kab. Tasikmalaya",
+    "alamat": "Jl. Raya Karangresik No. 12, Kec. Jamanis, Kab. Tasikmalaya",
     "email": "pemdes@karangresik.desa.id",
     "telepon": "(0265) 334512",
     "jam_kerja": "Senin - Jumat, 08.00 - 15.00 WIB",
