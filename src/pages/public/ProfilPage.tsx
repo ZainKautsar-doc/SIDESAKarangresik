@@ -254,7 +254,10 @@ export function ProfilPage() {
       </section>
 
       {/* Demografi Penduduk */}
-      <section className="rounded-2xl border border-paper-line bg-white p-6 sm:p-8">
+      <section
+        id="demografi"
+        className="scroll-mt-24 rounded-2xl border border-paper-line bg-white p-6 sm:p-8"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper-line pb-4">
           <div>
             <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest-700">
@@ -345,7 +348,10 @@ export function ProfilPage() {
       </section>
 
       {/* Transparansi APBDes */}
-      <section className="rounded-2xl border border-paper-line bg-white p-6 sm:p-8">
+      <section
+        id="apbdes"
+        className="scroll-mt-24 rounded-2xl border border-paper-line bg-white p-6 sm:p-8"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper-line pb-4">
           <div>
             <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-ochre-700">
