@@ -99,6 +99,11 @@ const ManageKontakPage = lazy(() =>
     default: m.ManageKontakPage,
   }))
 );
+const PanduanOperatorPage = lazy(() =>
+  import('./pages/admin/PanduanOperatorPage').then((m) => ({
+    default: m.PanduanOperatorPage,
+  }))
+);
 const SettingsPage = lazy(() =>
   import('./pages/admin/SettingsPage').then((m) => ({ default: m.SettingsPage }))
 );
@@ -149,6 +154,7 @@ export default function App() {
                 <Route path="agenda" element={<ManageAgendaPage />} />
                 <Route path="galeri" element={<ManageGaleriPage />} />
                 <Route path="kontak" element={<ManageKontakPage />} />
+                <Route path="panduan" element={<PanduanOperatorPage />} />
                 <Route path="pengaturan" element={<SettingsPage />} />
               </Route>
             </Route>

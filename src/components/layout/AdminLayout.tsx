@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
+  BookOpen,
   Building2,
   Calendar,
   FileText,
@@ -51,6 +52,7 @@ const navGroups = [
   {
     title: 'Sistem',
     items: [
+      { label: 'Panduan Operator', to: '/admin/panduan', icon: BookOpen },
       { label: 'Pengaturan Akun', to: '/admin/pengaturan', icon: Settings },
     ],
   },
@@ -101,7 +103,7 @@ export function AdminLayout() {
 
       {/* Editorial Forest Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-forest-900 text-forest-100 transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-forest-900 text-forest-100 transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0 print:hidden ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
