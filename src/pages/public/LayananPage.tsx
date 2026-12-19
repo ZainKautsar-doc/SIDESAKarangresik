@@ -133,48 +133,54 @@ export function LayananPage() {
                     </div>
                   </div>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-ink-subtle transition-transform ${
+                    className={`h-5 w-5 shrink-0 text-ink-subtle transition-transform duration-300 ${
                       isOpen ? 'rotate-180 text-forest-700' : ''
                     }`}
                   />
                 </button>
 
-                {isOpen && (
-                  <div className="border-t border-paper-line bg-paper/40 px-5 pb-6 pt-4">
-                    {item.deskripsi && (
-                      <p className="text-sm leading-relaxed text-ink-muted">
-                        {item.deskripsi}
-                      </p>
-                    )}
-
-                    <div className="mt-5 grid gap-5 md:grid-cols-2">
-                      <div className="rounded-xl border border-paper-line bg-white p-4">
-                        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-forest-800">
-                          Persyaratan Berkas
-                        </h3>
-                        <ul className="mt-3 space-y-2 text-sm text-ink">
-                          {item.persyaratan.map((syarat, sIdx) => (
-                            <li key={sIdx} className="flex items-start gap-2">
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
-                              <span>{syarat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="rounded-xl border border-paper-line bg-white p-4">
-                        <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ochre-700">
-                          <Workflow className="h-4 w-4 text-ochre-600" />
-                          Alur Pengurusan
-                        </h3>
-                        <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-muted">
-                          {item.alur ||
-                            'Bawa seluruh dokumen persyaratan ke loket pelayanan Kantor Desa Karangresik pada jam kerja.'}
+                <div
+                  className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-paper-line bg-paper/40 px-5 pb-6 pt-4">
+                      {item.deskripsi && (
+                        <p className="text-sm leading-relaxed text-ink-muted">
+                          {item.deskripsi}
                         </p>
+                      )}
+
+                      <div className="mt-5 grid gap-5 md:grid-cols-2">
+                        <div className="rounded-xl border border-paper-line bg-white p-4">
+                          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-forest-800">
+                            Persyaratan Berkas
+                          </h3>
+                          <ul className="mt-3 space-y-2 text-sm text-ink">
+                            {item.persyaratan.map((syarat, sIdx) => (
+                              <li key={sIdx} className="flex items-start gap-2">
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
+                                <span>{syarat}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="rounded-xl border border-paper-line bg-white p-4">
+                          <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ochre-700">
+                            <Workflow className="h-4 w-4 text-ochre-600" />
+                            Alur Pengurusan
+                          </h3>
+                          <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-muted">
+                            {item.alur ||
+                              'Bawa seluruh dokumen persyaratan ke loket pelayanan Kantor Desa Karangresik pada jam kerja.'}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

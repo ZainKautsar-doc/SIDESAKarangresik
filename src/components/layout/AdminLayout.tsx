@@ -93,18 +93,18 @@ export function AdminLayout() {
 
   return (
     <div className="flex min-h-screen bg-paper text-ink">
-      {/* Backdrop Mobile */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 z-30 bg-forest-900/50 backdrop-blur-xs lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-          aria-hidden="true"
-        />
-      )}
+      {/* Backdrop Mobile dengan Fade Halus */}
+      <div
+        className={`fixed inset-0 z-30 bg-forest-900/50 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
+          sidebarOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        onClick={() => setSidebarOpen(false)}
+        aria-hidden="true"
+      />
 
       {/* Editorial Forest Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-forest-900 text-forest-100 transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0 print:hidden ${
+        className={`fixed inset-y-0 left-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-forest-900 text-forest-100 shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:sticky lg:top-0 lg:translate-x-0 lg:shadow-none print:hidden ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

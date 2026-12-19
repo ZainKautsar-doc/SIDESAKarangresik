@@ -192,7 +192,7 @@ export function GaleriPage() {
           )}
 
           <div
-            className="max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl bg-ink text-white shadow-2xl"
+            className="animate-modal-in max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl bg-ink text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <img

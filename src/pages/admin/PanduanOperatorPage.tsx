@@ -234,46 +234,52 @@ export function PanduanOperatorPage() {
                     </div>
                   </div>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-ink-subtle transition-transform print:hidden ${
+                    className={`h-5 w-5 shrink-0 text-ink-subtle transition-transform duration-300 print:hidden ${
                       isOpen ? 'rotate-180 text-forest-700' : ''
                     }`}
                   />
                 </button>
 
-                {isOpen && (
-                  <div className="border-t border-paper-line bg-paper/40 px-5 pb-6 pt-4">
-                    <ol className="space-y-2.5 text-sm text-ink">
-                      {section.steps.map((step, idx) => (
-                        <li key={idx} className="flex items-start gap-3">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-forest-700 font-mono text-xs font-bold text-white">
-                            {idx + 1}
-                          </span>
-                          <span className="leading-relaxed text-ink-muted">
-                            {step}
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
+                <div
+                  className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-paper-line bg-paper/40 px-5 pb-6 pt-4">
+                      <ol className="space-y-2.5 text-sm text-ink">
+                        {section.steps.map((step, idx) => (
+                          <li key={idx} className="flex items-start gap-3">
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-forest-700 font-mono text-xs font-bold text-white">
+                              {idx + 1}
+                            </span>
+                            <span className="leading-relaxed text-ink-muted">
+                              {step}
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
 
-                    {section.tip && (
-                      <div className="mt-4 rounded-xl border border-ochre-100 bg-ochre-50 px-4 py-3 text-xs leading-relaxed text-ochre-700">
-                        <strong>Catatan:</strong> {section.tip}
-                      </div>
-                    )}
+                      {section.tip && (
+                        <div className="mt-4 rounded-xl border border-ochre-100 bg-ochre-50 px-4 py-3 text-xs leading-relaxed text-ochre-700">
+                          <strong>Catatan:</strong> {section.tip}
+                        </div>
+                      )}
 
-                    {section.moduleLink && (
-                      <div className="mt-4 print:hidden">
-                        <Link
-                          to={section.moduleLink.to}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-forest-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-forest-800"
-                        >
-                          {section.moduleLink.label}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    )}
+                      {section.moduleLink && (
+                        <div className="mt-4 print:hidden">
+                          <Link
+                            to={section.moduleLink.to}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-forest-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-forest-800"
+                          >
+                            {section.moduleLink.label}
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
