@@ -43,6 +43,7 @@ export function estimateReadingMinutes(content: string): number {
  */
 export function stripArticleMarkup(content: string): string {
   return content
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '')
     .replace(/^#{1,3}\s+/gm, '')
     .replace(/^>\s+/gm, '')
     .replace(/^[-*]\s+/gm, '• ')
@@ -91,6 +92,29 @@ export function ArticleBody({ content }: { content: string }) {
   return (
     <div className="space-y-5 text-[1.03rem] leading-[1.85] text-ink/90">
       {blocks.map((block, index) => {
+        // Gambar sisipan (![caption](url))
+        const imgMatch = block.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)$/);
+        if (imgMatch) {
+          const [, caption, src] = imgMatch;
+          return (
+            <figure key={index} className="my-6">
+              <div className="overflow-hidden rounded-2xl border border-paper-line bg-paper-warm">
+                <img
+                  src={src}
+                  alt={caption || 'Foto dokumentasi berita'}
+                  loading="lazy"
+                  className="max-h-[420px] w-full object-cover"
+                />
+              </div>
+              {caption && (
+                <figcaption className="mt-2 text-center text-xs italic text-ink-subtle">
+                  {caption}
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+
         // Subjudul (## atau ###)
         if (/^#{2,3}\s+/.test(block)) {
           const headingText = block.replace(/^#{2,3}\s+/, '').trim();

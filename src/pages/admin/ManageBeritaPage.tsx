@@ -5,6 +5,7 @@ import {
   Eye,
   EyeOff,
   Heading2,
+  ImagePlus,
   Italic,
   List,
   Loader2,
@@ -14,6 +15,7 @@ import {
   Search,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import { AdminModal } from '../../components/admin/AdminModal';
 import { TableRowSkeleton } from '../../components/common/Skeleton';
@@ -37,6 +39,7 @@ interface BeritaFormState {
   kategori: string;
   konten: string;
   gambar_url: string;
+  galeri_urls: string[];
   is_published: boolean;
 }
 
@@ -46,6 +49,7 @@ const EMPTY_FORM: BeritaFormState = {
   kategori: 'Kegiatan',
   konten: '',
   gambar_url: '',
+  galeri_urls: [],
   is_published: true,
 };
 
@@ -59,10 +63,13 @@ export function ManageBeritaPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [originalGambarUrl, setOriginalGambarUrl] = useState<string>('');
+  const [originalGaleriUrls, setOriginalGaleriUrls] = useState<string[]>([]);
   const [form, setForm] = useState<BeritaFormState>(EMPTY_FORM);
   const [editorTab, setEditorTab] = useState<'write' | 'preview'>('write');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadingInline, setUploadingInline] = useState(false);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   function insertFormat(prefix: string, suffix = '', placeholder = 'teks') {
@@ -130,6 +137,7 @@ export function ManageBeritaPage() {
   function openCreate() {
     setEditingId(null);
     setOriginalGambarUrl('');
+    setOriginalGaleriUrls([]);
     setForm(EMPTY_FORM);
     setEditorTab('write');
     setModalOpen(true);
@@ -138,6 +146,8 @@ export function ManageBeritaPage() {
   function openEdit(item: Berita) {
     setEditingId(item.id);
     setOriginalGambarUrl(item.gambar_url ?? '');
+    const galeri = Array.isArray(item.galeri_urls) ? item.galeri_urls : [];
+    setOriginalGaleriUrls(galeri);
     setEditorTab('write');
     setForm({
       judul: item.judul,
@@ -145,6 +155,7 @@ export function ManageBeritaPage() {
       kategori: item.kategori,
       konten: item.konten,
       gambar_url: item.gambar_url ?? '',
+      galeri_urls: galeri,
       is_published: item.is_published,
     });
     setModalOpen(true);
@@ -172,6 +183,57 @@ export function ManageBeritaPage() {
     }
   }
 
+  async function handleInlineImageUpload(file: File | undefined) {
+    if (!file) return;
+    setUploadingInline(true);
+    try {
+      const url = await uploadCompressedImage(file, 'berita', 'inline');
+      insertFormat(`\n\n![`, `](${url})\n\n`, 'Keterangan foto dokumentasi');
+      showToast('Foto berhasil disisipkan ke dalam artikel.', 'success');
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Gagal menyisipkan foto',
+        'error'
+      );
+    } finally {
+      setUploadingInline(false);
+    }
+  }
+
+  async function handleGalleryFilesChange(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    setUploadingGallery(true);
+    try {
+      const uploadedUrls: string[] = [];
+      for (const file of Array.from(files)) {
+        const url = await uploadCompressedImage(file, 'berita', 'galeri');
+        uploadedUrls.push(url);
+      }
+      setForm((prev) => ({
+        ...prev,
+        galeri_urls: [...prev.galeri_urls, ...uploadedUrls],
+      }));
+      showToast(
+        `${uploadedUrls.length} foto tambahan berhasil diunggah.`,
+        'success'
+      );
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Gagal unggah foto galeri',
+        'error'
+      );
+    } finally {
+      setUploadingGallery(false);
+    }
+  }
+
+  function removeGalleryPhoto(index: number) {
+    setForm((prev) => ({
+      ...prev,
+      galeri_urls: prev.galeri_urls.filter((_, i) => i !== index),
+    }));
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setSaving(true);
@@ -185,6 +247,7 @@ export function ManageBeritaPage() {
       kategori: form.kategori,
       konten: form.konten.trim(),
       gambar_url: form.gambar_url.trim() || null,
+      galeri_urls: form.galeri_urls,
       is_published: form.is_published,
     };
 
@@ -209,6 +272,15 @@ export function ManageBeritaPage() {
 
     if (editingId && originalGambarUrl && originalGambarUrl !== payload.gambar_url) {
       await deleteStorageFileByUrl(originalGambarUrl);
+    }
+
+    if (editingId && originalGaleriUrls.length > 0) {
+      const removedUrls = originalGaleriUrls.filter(
+        (oldUrl) => !payload.galeri_urls.includes(oldUrl)
+      );
+      for (const oldUrl of removedUrls) {
+        await deleteStorageFileByUrl(oldUrl);
+      }
     }
 
     showToast(
@@ -245,6 +317,11 @@ export function ManageBeritaPage() {
       return;
     }
     await deleteStorageFileByUrl(item.gambar_url);
+    if (Array.isArray(item.galeri_urls)) {
+      for (const url of item.galeri_urls) {
+        await deleteStorageFileByUrl(url);
+      }
+    }
     showToast('Berita berhasil dihapus.', 'success');
     loadData();
   }
@@ -398,7 +475,7 @@ export function ManageBeritaPage() {
         onSubmit={handleSubmit}
         submitLabel={editingId ? 'Simpan Perubahan' : 'Simpan Berita'}
         saving={saving}
-        disabled={uploading}
+        disabled={uploading || uploadingInline || uploadingGallery}
         size="xl"
       >
               <div>
@@ -523,6 +600,27 @@ export function ManageBeritaPage() {
                         <List className="h-3.5 w-3.5" />
                         Daftar
                       </button>
+                      <label
+                        title="Sisipkan Foto di Tengah Artikel"
+                        className="ml-auto inline-flex cursor-pointer items-center gap-1 rounded-md bg-forest-50 px-2.5 py-1 text-xs font-semibold text-forest-800 hover:bg-forest-100"
+                      >
+                        {uploadingInline ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <ImagePlus className="h-3.5 w-3.5" />
+                        )}
+                        {uploadingInline ? 'Mengunggah...' : 'Sisipkan Foto'}
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          className="hidden"
+                          disabled={uploadingInline}
+                          onChange={(e) => {
+                            handleInlineImageUpload(e.target.files?.[0]);
+                            e.target.value = '';
+                          }}
+                        />
+                      </label>
                     </div>
                     <textarea
                       ref={textareaRef}
@@ -583,6 +681,64 @@ export function ManageBeritaPage() {
                     />
                   )}
                 </div>
+              </div>
+
+              {/* Galeri Foto Tambahan (Multi-Upload) */}
+              <div className="rounded-xl border border-paper-line bg-paper/40 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-ink">
+                      Foto Dokumentasi Tambahan ({form.galeri_urls.length} foto)
+                    </label>
+                    <p className="text-xs text-ink-subtle">
+                      Bisa pilih banyak foto sekaligus — tampil sebagai galeri di bawah artikel.
+                    </p>
+                  </div>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-paper-line bg-white px-3 py-2 text-xs font-semibold text-ink hover:bg-paper">
+                    {uploadingGallery ? (
+                      <Loader2 className="h-4 w-4 animate-spin text-forest-700" />
+                    ) : (
+                      <ImagePlus className="h-4 w-4 text-forest-700" />
+                    )}
+                    {uploadingGallery ? 'Mengunggah...' : 'Tambah Foto'}
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      multiple
+                      className="hidden"
+                      disabled={uploadingGallery}
+                      onChange={(e) => {
+                        handleGalleryFilesChange(e.target.files);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                </div>
+
+                {form.galeri_urls.length > 0 && (
+                  <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+                    {form.galeri_urls.map((url, idx) => (
+                      <div
+                        key={`${url}-${idx}`}
+                        className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-paper-line bg-white"
+                      >
+                        <img
+                          src={url}
+                          alt={`Dokumentasi ${idx + 1}`}
+                          className="h-full w-full object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeGalleryPhoto(idx)}
+                          aria-label="Hapus foto tambahan"
+                          className="absolute right-1 top-1 rounded-full bg-ink/75 p-1 text-white opacity-90 transition-opacity hover:bg-red-600"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <label className="flex items-center gap-2.5 text-sm font-medium text-ink">

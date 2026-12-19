@@ -5,8 +5,11 @@ import {
   ArrowRight,
   Calendar,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   FileText,
+  Images,
   ListTree,
   MessageCircle,
   Newspaper,
@@ -14,6 +17,7 @@ import {
   Share2,
   Store,
   User,
+  X,
 } from 'lucide-react';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import {
@@ -38,6 +42,7 @@ export function BeritaDetailPage() {
   const [agendaList, setAgendaList] = useState<Agenda[]>([]);
   const [copied, setCopied] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   usePageMeta(
     berita?.judul || 'Detail Berita',
@@ -82,6 +87,32 @@ export function BeritaDetailPage() {
     () => (berita ? extractArticleHeadings(berita.konten) : []),
     [berita]
   );
+
+  const galleryPhotos = useMemo(
+    () => (Array.isArray(berita?.galeri_urls) ? berita.galeri_urls.filter(Boolean) : []),
+    [berita]
+  );
+
+  useEffect(() => {
+    if (lightboxIdx === null || galleryPhotos.length === 0) return;
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      if (e.key === 'ArrowRight') {
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev + 1) % galleryPhotos.length
+        );
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIdx((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + galleryPhotos.length) % galleryPhotos.length
+        );
+      }
+    }
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [lightboxIdx, galleryPhotos.length]);
 
   async function handleCopyLink() {
     try {
@@ -251,6 +282,35 @@ export function BeritaDetailPage() {
             <div className="mt-7">
               <ArticleBody content={berita.konten} />
             </div>
+
+            {/* Galeri Dokumentasi Tambahan */}
+            {galleryPhotos.length > 0 && (
+              <section className="mt-10 border-t border-paper-line pt-7">
+                <div className="flex items-center gap-2">
+                  <Images className="h-4 w-4 text-forest-700" />
+                  <h2 className="font-serif text-xl font-semibold text-ink">
+                    Dokumentasi Foto Lainnya ({galleryPhotos.length})
+                  </h2>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {galleryPhotos.map((url, idx) => (
+                    <button
+                      key={`${url}-${idx}`}
+                      type="button"
+                      onClick={() => setLightboxIdx(idx)}
+                      className="group aspect-[4/3] overflow-hidden rounded-xl border border-paper-line bg-paper-warm"
+                    >
+                      <img
+                        src={url}
+                        alt={`Dokumentasi ${berita.judul} ${idx + 1}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Article Footer */}
             <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-paper-line pt-6">
@@ -449,6 +509,70 @@ export function BeritaDetailPage() {
           </aside>
         </div>
       </div>
+
+      {/* Lightbox Galeri Berita */}
+      {lightboxIdx !== null && galleryPhotos[lightboxIdx] && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-900/95 p-4"
+          onClick={() => setLightboxIdx(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxIdx(null)}
+            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            aria-label="Tutup pratinjau"
+          >
+            <X className="h-6 w-6" />
+          </button>
+
+          {galleryPhotos.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIdx(
+                    (lightboxIdx - 1 + galleryPhotos.length) %
+                      galleryPhotos.length
+                  );
+                }}
+                className="absolute left-3 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 sm:left-6"
+                aria-label="Foto sebelumnya"
+              >
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIdx((lightboxIdx + 1) % galleryPhotos.length);
+                }}
+                className="absolute right-3 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 sm:right-6"
+                aria-label="Foto berikutnya"
+              >
+                <ChevronRight className="h-6 w-6" />
+              </button>
+            </>
+          )}
+
+          <div
+            className="max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl bg-ink shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={galleryPhotos[lightboxIdx]}
+              alt={`Dokumentasi ${berita.judul} ${lightboxIdx + 1}`}
+              className="max-h-[80vh] w-full bg-black object-contain"
+            />
+            <div className="flex items-center justify-between px-4 py-3 text-xs text-forest-100/85">
+              <span className="truncate">{berita.judul}</span>
+              <span className="shrink-0 font-mono">
+                {lightboxIdx + 1} / {galleryPhotos.length}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

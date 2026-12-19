@@ -62,6 +62,50 @@ export const FALLBACK_APBDES: InfoApbdes = {
   belanja: 1792500000,
   pembiayaan: 52500000,
   infografis_url: '',
+  rincian_pendapatan: [
+    { sumber: 'Dana Desa (DD)', jumlah: 985000000 },
+    { sumber: 'Alokasi Dana Desa (ADD)', jumlah: 520000000 },
+    { sumber: 'Bagi Hasil Pajak & Retribusi Daerah (BHPRD)', jumlah: 145000000 },
+    { sumber: 'Bantuan Keuangan Provinsi / Kabupaten', jumlah: 130000000 },
+    { sumber: 'Pendapatan Asli Desa (PADes)', jumlah: 65000000 },
+  ],
+  rincian_belanja: [
+    {
+      bidang: 'Pelaksanaan Pembangunan Desa',
+      uraian:
+        'Perbaikan jalan lingkungan dusun, normalisasi irigasi, drainase, PMT Posyandu, & sarana pendidikan',
+      anggaran: 685000000,
+      realisasi: 610500000,
+    },
+    {
+      bidang: 'Penyelenggaraan Pemerintahan Desa',
+      uraian:
+        'Penghasilan tetap perangkat desa, operasional kantor desa, & layanan administrasi kependudukan',
+      anggaran: 545000000,
+      realisasi: 492000000,
+    },
+    {
+      bidang: 'Pemberdayaan Masyarakat Desa',
+      uraian:
+        'Pelatihan pemasaran digital UMKM, program ketahanan pangan kelompok tani, & digitalisasi SIDESA',
+      anggaran: 217500000,
+      realisasi: 188000000,
+    },
+    {
+      bidang: 'Pembinaan Kemasyarakatan',
+      uraian:
+        'Pembinaan Karang Taruna, kegiatan keagamaan, ketertiban Linmas, & fasilitas olahraga desa',
+      anggaran: 195000000,
+      realisasi: 172000000,
+    },
+    {
+      bidang: 'Penanggulangan Bencana, Darurat & Mendesak',
+      uraian:
+        'Penyaluran Bantuan Langsung Tunai (BLT) Desa & dana tanggap darurat bencana',
+      anggaran: 150000000,
+      realisasi: 135000000,
+    },
+  ],
 };
 
 export const FALLBACK_PERANGKAT: PerangkatDesa[] = [

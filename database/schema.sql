@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS berita (
   kategori TEXT DEFAULT 'Kegiatan',
   konten TEXT NOT NULL,
   gambar_url TEXT,
+  galeri_urls TEXT[] DEFAULT '{}',
   is_published BOOLEAN DEFAULT true,
   created_at TIMESTAMPTZ DEFAULT now()
 );

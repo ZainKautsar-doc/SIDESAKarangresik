@@ -394,6 +394,140 @@ export function ProfilPage() {
           </div>
         </div>
 
+        {/* Rincian Penggunaan Belanja per Bidang */}
+        {apbdes.rincian_belanja && apbdes.rincian_belanja.length > 0 && (
+          <div className="mt-8 border-t border-paper-line pt-7">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h3 className="font-serif text-xl font-semibold text-ink">
+                  Rincian Penggunaan Belanja Desa per Bidang
+                </h3>
+                <p className="mt-0.5 text-xs text-ink-muted">
+                  Perbandingan anggaran dan realisasi serapan untuk setiap bidang
+                  pembangunan &amp; pelayanan warga.
+                </p>
+              </div>
+              <span className="font-mono text-xs font-semibold text-forest-700">
+                Total Realisasi:{' '}
+                {formatRupiah(
+                  apbdes.rincian_belanja.reduce(
+                    (acc, item) => acc + (item.realisasi || 0),
+                    0
+                  )
+                )}
+              </span>
+            </div>
+
+            <div className="mt-5 space-y-4">
+              {apbdes.rincian_belanja.map((item, idx) => {
+                const serapanPct =
+                  item.anggaran > 0
+                    ? Math.min(
+                        100,
+                        Math.round((item.realisasi / item.anggaran) * 100)
+                      )
+                    : 0;
+                const porsiPct =
+                  apbdes.belanja > 0
+                    ? Math.round((item.anggaran / apbdes.belanja) * 100)
+                    : 0;
+
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-xl border border-paper-line bg-paper/40 p-4 sm:p-5"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="max-w-2xl">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-bold text-ochre-700">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <h4 className="font-serif text-base font-semibold text-ink">
+                            {item.bidang}
+                          </h4>
+                          <span className="rounded-md bg-white px-2 py-0.5 font-mono text-xs font-medium text-ink-subtle ring-1 ring-paper-line">
+                            {porsiPct}% dari APBDes
+                          </span>
+                        </div>
+                        {item.uraian && (
+                          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                            {item.uraian}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="text-left sm:text-right">
+                        <p className="font-mono text-sm font-bold text-forest-900">
+                          {formatRupiah(item.anggaran)}
+                        </p>
+                        <p className="font-mono text-xs text-ink-subtle">
+                          Realisasi: {formatRupiah(item.realisasi)} ({serapanPct}%)
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-paper-warm">
+                      <div
+                        className="h-full rounded-full bg-forest-700 transition-all"
+                        style={{ width: `${serapanPct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Rincian Sumber Pendapatan Desa */}
+        {apbdes.rincian_pendapatan && apbdes.rincian_pendapatan.length > 0 && (
+          <div className="mt-8 border-t border-paper-line pt-7">
+            <h3 className="font-serif text-xl font-semibold text-ink">
+              Rincian Sumber Pendapatan Desa
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Asal sumber dana penerimaan Desa Karangresik Tahun Anggaran{' '}
+              {apbdes.tahun}.
+            </p>
+
+            <div className="mt-4 divide-y divide-paper-line rounded-xl border border-paper-line bg-paper/30">
+              {apbdes.rincian_pendapatan.map((item, idx) => {
+                const pct =
+                  apbdes.pendapatan > 0
+                    ? Math.round((item.jumlah / apbdes.pendapatan) * 100)
+                    : 0;
+                return (
+                  <div
+                    key={idx}
+                    className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex-1">
+                      <p className="text-sm font-semibold text-ink">
+                        {item.sumber}
+                      </p>
+                      <div className="mt-1.5 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-paper-warm">
+                        <div
+                          className="h-full rounded-full bg-ochre-600"
+                          style={{ width: `${Math.min(100, pct)}%` }}
+                        />
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 sm:text-right">
+                      <span className="font-mono text-xs text-ink-subtle">
+                        {pct}%
+                      </span>
+                      <span className="font-mono text-sm font-bold text-forest-900">
+                        {formatRupiah(item.jumlah)}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {apbdes.infografis_url && (
           <div className="mt-6 overflow-hidden rounded-xl border border-paper-line">
             <img

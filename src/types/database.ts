@@ -14,6 +14,7 @@ export interface Berita {
   kategori: string;
   konten: string;
   gambar_url: string | null;
+  galeri_urls?: string[] | null;
   is_published: boolean;
   created_at: string;
 }
@@ -103,12 +104,26 @@ export interface InfoDemografi {
   dusun: DusunDemografi[];
 }
 
+export interface ApbdesPendapatanItem {
+  sumber: string;
+  jumlah: number;
+}
+
+export interface ApbdesBelanjaItem {
+  bidang: string;
+  uraian: string;
+  anggaran: number;
+  realisasi: number;
+}
+
 export interface InfoApbdes {
   tahun: string;
   pendapatan: number;
   belanja: number;
   pembiayaan: number;
   infografis_url: string;
+  rincian_pendapatan?: ApbdesPendapatanItem[];
+  rincian_belanja?: ApbdesBelanjaItem[];
 }
 
 export interface InfoDesaMap {

@@ -741,6 +741,188 @@ export function ManageProfilDesaPage() {
             </div>
           </div>
 
+          {/* Rincian Belanja per Bidang */}
+          <div className="rounded-xl border border-paper-line bg-paper/60 p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label className="block text-xs font-semibold text-ink">
+                  Rincian Penggunaan Belanja per Bidang
+                </label>
+                <p className="text-xs text-ink-subtle">
+                  Ditampilkan detail di halaman Profil → Transparansi APBDes.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setApbdes({
+                    ...apbdes,
+                    rincian_belanja: [
+                      ...(apbdes.rincian_belanja ?? []),
+                      { bidang: '', uraian: '', anggaran: 0, realisasi: 0 },
+                    ],
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-lg bg-forest-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-forest-800"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Tambah Bidang
+              </button>
+            </div>
+            <div className="space-y-3">
+              {(apbdes.rincian_belanja ?? []).map((item, idx) => (
+                <div
+                  key={idx}
+                  className="space-y-2 rounded-xl border border-paper-line bg-white p-3"
+                >
+                  <div className="flex items-center gap-2">
+                    <input
+                      placeholder="Nama Bidang (misal: Pelaksanaan Pembangunan Desa)"
+                      value={item.bidang}
+                      onChange={(e) => {
+                        const next = [...(apbdes.rincian_belanja ?? [])];
+                        next[idx] = { ...next[idx], bidang: e.target.value };
+                        setApbdes({ ...apbdes, rincian_belanja: next });
+                      }}
+                      className="flex-1 rounded-lg border border-paper-line px-3 py-1.5 text-sm font-medium focus:border-forest-700 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setApbdes({
+                          ...apbdes,
+                          rincian_belanja: (apbdes.rincian_belanja ?? []).filter(
+                            (_, i) => i !== idx
+                          ),
+                        })
+                      }
+                      className="rounded-lg p-1.5 text-red-600 hover:bg-red-50"
+                      aria-label="Hapus bidang"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <input
+                    placeholder="Uraian penggunaan (misal: perbaikan jalan dusun, Posyandu, drainase)"
+                    value={item.uraian}
+                    onChange={(e) => {
+                      const next = [...(apbdes.rincian_belanja ?? [])];
+                      next[idx] = { ...next[idx], uraian: e.target.value };
+                      setApbdes({ ...apbdes, rincian_belanja: next });
+                    }}
+                    className="w-full rounded-lg border border-paper-line px-3 py-1.5 text-xs focus:border-forest-700 focus:outline-none"
+                  />
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <div>
+                      <label className="text-xs text-ink-subtle">Anggaran (Rp)</label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={item.anggaran}
+                        onChange={(e) => {
+                          const next = [...(apbdes.rincian_belanja ?? [])];
+                          next[idx] = {
+                            ...next[idx],
+                            anggaran: Number(e.target.value) || 0,
+                          };
+                          setApbdes({ ...apbdes, rincian_belanja: next });
+                        }}
+                        className="w-full rounded-lg border border-paper-line px-3 py-1.5 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs text-ink-subtle">Realisasi (Rp)</label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={item.realisasi}
+                        onChange={(e) => {
+                          const next = [...(apbdes.rincian_belanja ?? [])];
+                          next[idx] = {
+                            ...next[idx],
+                            realisasi: Number(e.target.value) || 0,
+                          };
+                          setApbdes({ ...apbdes, rincian_belanja: next });
+                        }}
+                        className="w-full rounded-lg border border-paper-line px-3 py-1.5 text-sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Rincian Sumber Pendapatan */}
+          <div className="rounded-xl border border-paper-line bg-paper/60 p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <label className="text-xs font-semibold text-ink">
+                Rincian Sumber Pendapatan Desa
+              </label>
+              <button
+                type="button"
+                onClick={() =>
+                  setApbdes({
+                    ...apbdes,
+                    rincian_pendapatan: [
+                      ...(apbdes.rincian_pendapatan ?? []),
+                      { sumber: '', jumlah: 0 },
+                    ],
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-lg bg-forest-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-forest-800"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Tambah Sumber
+              </button>
+            </div>
+            <div className="space-y-2">
+              {(apbdes.rincian_pendapatan ?? []).map((item, idx) => (
+                <div key={idx} className="grid grid-cols-12 gap-2">
+                  <input
+                    placeholder="Sumber Dana (misal: Dana Desa)"
+                    value={item.sumber}
+                    onChange={(e) => {
+                      const next = [...(apbdes.rincian_pendapatan ?? [])];
+                      next[idx] = { ...next[idx], sumber: e.target.value };
+                      setApbdes({ ...apbdes, rincian_pendapatan: next });
+                    }}
+                    className="col-span-7 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm"
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    placeholder="Jumlah (Rp)"
+                    value={item.jumlah}
+                    onChange={(e) => {
+                      const next = [...(apbdes.rincian_pendapatan ?? [])];
+                      next[idx] = {
+                        ...next[idx],
+                        jumlah: Number(e.target.value) || 0,
+                      };
+                      setApbdes({ ...apbdes, rincian_pendapatan: next });
+                    }}
+                    className="col-span-4 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setApbdes({
+                        ...apbdes,
+                        rincian_pendapatan: (
+                          apbdes.rincian_pendapatan ?? []
+                        ).filter((_, i) => i !== idx),
+                      })
+                    }
+                    className="col-span-1 flex items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div>
             <label className="mb-1 block text-xs font-semibold text-ink">
               Gambar Infografis APBDes (opsional, otomatis dikompres)
