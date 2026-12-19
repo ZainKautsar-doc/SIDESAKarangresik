@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
   BookOpen,
@@ -59,6 +59,7 @@ const navGroups = [
 ];
 
 export function AdminLayout() {
+  const location = useLocation();
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -211,7 +212,10 @@ export function AdminLayout() {
           </span>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">
+        <main
+          key={location.pathname}
+          className="animate-page-in mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8"
+        >
           <Outlet />
         </main>
       </div>

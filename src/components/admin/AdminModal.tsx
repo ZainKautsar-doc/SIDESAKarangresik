@@ -72,7 +72,7 @@ export function AdminModal({
       <form
         onSubmit={onSubmit}
         onClick={(e) => e.stopPropagation()}
-        className={`flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-paper-line bg-white shadow-2xl ${SIZE_CLASSES[size]}`}
+        className={`animate-modal-in flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-paper-line bg-white shadow-2xl ${SIZE_CLASSES[size]}`}
       >
         {/* Sticky Header */}
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-paper-line bg-paper/75 px-5 py-4 sm:px-6">

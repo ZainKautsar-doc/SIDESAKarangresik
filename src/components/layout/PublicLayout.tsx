@@ -264,7 +264,7 @@ export function PublicLayout() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main key={location.pathname} className="animate-page-in flex-1">
         <Outlet />
       </main>
 

@@ -23,6 +23,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { MapViewer, type MapMarkerItem } from '../../components/common/MapViewer';
+import { Reveal } from '../../components/common/Reveal';
 import { CardSkeleton } from '../../components/common/Skeleton';
 import { VillageLogo } from '../../components/common/VillageLogo';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -388,7 +389,7 @@ export function HomePage() {
         <div className="relative w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
-            <div className="lg:col-span-7">
+            <div className="animate-fade-up lg:col-span-7">
               <p className="text-sm font-medium text-forest-200/90">
                 Selamat Datang di
               </p>
@@ -455,7 +456,10 @@ export function HomePage() {
             </div>
 
             {/* Right Spotlight Kepala Desa */}
-            <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <div
+              className="animate-fade-up flex justify-center lg:col-span-5 lg:justify-end"
+              style={{ animationDelay: '120ms' }}
+            >
               <div className="relative flex flex-col items-center">
                 {/* Decorative Halo */}
                 <div
@@ -592,28 +596,30 @@ export function HomePage() {
         </div>
 
         {/* 6 Pintasan Ikon Horizontal */}
-        <div className="mt-6 grid grid-cols-3 gap-2.5 rounded-2xl border border-paper-line bg-white p-3 sm:grid-cols-6 sm:p-4">
-          {quickAccessItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.label}
-                to={item.to}
-                className="group flex flex-col items-center rounded-xl p-3 text-center transition-colors hover:bg-paper"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-50 text-forest-700 transition-colors group-hover:bg-forest-700 group-hover:text-white">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <span className="mt-2 text-xs font-bold text-ink">
-                  {item.label}
-                </span>
-                <span className="mt-0.5 hidden text-xs text-ink-subtle sm:block">
-                  {item.sub}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+        <Reveal delayMs={80}>
+          <div className="mt-6 grid grid-cols-3 gap-2.5 rounded-2xl border border-paper-line bg-white p-3 sm:grid-cols-6 sm:p-4">
+            {quickAccessItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className="group flex flex-col items-center rounded-xl p-3 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-paper"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-50 text-forest-700 transition-colors group-hover:bg-forest-700 group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <span className="mt-2 text-xs font-bold text-ink">
+                    {item.label}
+                  </span>
+                  <span className="mt-0.5 hidden text-xs text-ink-subtle sm:block">
+                    {item.sub}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </Reveal>
       </section>
 
       {/* ================================================================
@@ -646,13 +652,14 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {layananList.slice(0, 8).map((item) => (
-            <Link
-              key={item.id}
-              to="/layanan"
-              className="group flex flex-col justify-between rounded-2xl border border-paper-line bg-white p-5 transition-all hover:border-forest-200 hover:bg-forest-50/30"
-            >
+        <Reveal>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {layananList.slice(0, 8).map((item) => (
+              <Link
+                key={item.id}
+                to="/layanan"
+                className="group flex flex-col justify-between rounded-2xl border border-paper-line bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-forest-200 hover:bg-forest-50/30 hover:shadow-md"
+              >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest-50 text-forest-700 transition-colors group-hover:bg-forest-700 group-hover:text-white">
@@ -675,7 +682,8 @@ export function HomePage() {
               </div>
             </Link>
           ))}
-        </div>
+          </div>
+        </Reveal>
 
         {/* Bottom Info Strip */}
         <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-paper-line bg-white p-5 sm:flex-row sm:items-center">
@@ -720,14 +728,15 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {FLOW_STEPS.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.num}
-                  className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm"
-                >
+          <Reveal>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {FLOW_STEPS.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <div
+                    key={step.num}
+                    className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm transition-transform duration-200 hover:-translate-y-1"
+                  >
                   <div className="flex items-start justify-between">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-ochre-100">
                       <Icon className="h-5 w-5" />
@@ -745,7 +754,8 @@ export function HomePage() {
                 </div>
               );
             })}
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -767,7 +777,8 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <Reveal>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
             {/* Pendapatan */}
             <div className="flex items-center gap-4 rounded-2xl border border-paper-line bg-paper/40 p-5">
               <CircularRing percent={100} strokeColor="#14452F" />
@@ -821,7 +832,8 @@ export function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
+            </div>
+          </Reveal>
 
           <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-xl border border-paper-line bg-paper/50 px-5 py-4 sm:flex-row">
             <p className="text-xs text-ink-muted">
@@ -1158,12 +1170,13 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          {perangkatList.slice(0, 4).map((person) => (
-            <div
-              key={person.id}
-              className="flex flex-col items-center text-center"
-            >
+        <Reveal>
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {perangkatList.slice(0, 4).map((person) => (
+              <div
+                key={person.id}
+                className="group flex flex-col items-center text-center transition-transform duration-200 hover:-translate-y-1"
+              >
               <div className="relative flex flex-col items-center">
                 {person.foto_url ? (
                   <img
@@ -1186,7 +1199,8 @@ export function HomePage() {
               <p className="text-xs text-ink-subtle">Desa Karangresik</p>
             </div>
           ))}
-        </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* ================================================================
