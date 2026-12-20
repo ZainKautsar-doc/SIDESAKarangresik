@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import {
   Building2,
+  ImagePlus,
   Loader2,
   Plus,
   Save,
@@ -8,6 +9,7 @@ import {
   Upload,
   Users,
   Wallet,
+  X,
 } from 'lucide-react';
 import { useToast } from '../../components/common/ToastContext';
 import { VillageLogo } from '../../components/common/VillageLogo';
@@ -40,6 +42,8 @@ export function ManageProfilDesaPage() {
 
   const [identitas, setIdentitas] = useState<InfoIdentitas>(FALLBACK_IDENTITAS);
   const [savedLogoUrl, setSavedLogoUrl] = useState('');
+  const [savedHeroUrls, setSavedHeroUrls] = useState<string[]>([]);
+  const [uploadingHero, setUploadingHero] = useState(false);
   const [profil, setProfil] = useState<InfoProfil>(FALLBACK_PROFIL);
   const [demografi, setDemografi] = useState<InfoDemografi>(FALLBACK_DEMOGRAFI);
   const [apbdes, setApbdes] = useState<InfoApbdes>(FALLBACK_APBDES);
@@ -59,6 +63,11 @@ export function ManageProfilDesaPage() {
           };
           setIdentitas(loadedIdentitas);
           setSavedLogoUrl(loadedIdentitas.logo_url || '');
+          setSavedHeroUrls(
+            Array.isArray(loadedIdentitas.hero_urls)
+              ? loadedIdentitas.hero_urls
+              : []
+          );
         }
         if (map.get('profil')) {
           setProfil({
@@ -135,14 +144,63 @@ export function ManageProfilDesaPage() {
     }
   }
 
+  async function handleHeroUpload(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    setUploadingHero(true);
+    try {
+      const uploaded: string[] = [];
+      for (const file of Array.from(files)) {
+        // Kualitas HD (max 1920px, ~950KB) agar foto Hero tetap jernih di layar laptop
+        const url = await uploadCompressedImage(file, 'desa', 'hero', {
+          maxWidth: 1920,
+          maxSizeKB: 950,
+          initialQuality: 0.92,
+        });
+        uploaded.push(url);
+      }
+      setIdentitas((prev) => ({
+        ...prev,
+        hero_urls: [...(prev.hero_urls ?? []), ...uploaded],
+      }));
+      showToast(
+        `${uploaded.length} foto Hero berhasil diunggah. Klik Simpan Identitas untuk menerapkan.`,
+        'success'
+      );
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Gagal unggah foto Hero',
+        'error'
+      );
+    } finally {
+      setUploadingHero(false);
+    }
+  }
+
+  function removeHeroPhoto(index: number) {
+    setIdentitas((prev) => ({
+      ...prev,
+      hero_urls: (prev.hero_urls ?? []).filter((_, i) => i !== index),
+    }));
+  }
+
   async function handleSubmitIdentitas(e: FormEvent) {
     e.preventDefault();
     const prevLogo = savedLogoUrl;
+    const prevHeroes = savedHeroUrls;
+    const nextHeroes = identitas.hero_urls ?? [];
+
     await saveSection('identitas', identitas, 'Identitas & Kontak Desa');
+
     if (prevLogo && prevLogo !== identitas.logo_url) {
       await deleteStorageFileByUrl(prevLogo);
     }
+    const removedHeroes = prevHeroes.filter((u) => !nextHeroes.includes(u));
+    for (const oldUrl of removedHeroes) {
+      await deleteStorageFileByUrl(oldUrl);
+    }
+
     setSavedLogoUrl(identitas.logo_url || '');
+    setSavedHeroUrls(nextHeroes);
   }
 
   function handleSubmitProfil(e: FormEvent) {
@@ -351,10 +409,72 @@ export function ManageProfilDesaPage() {
             </div>
           </div>
 
+          {/* Foto Sampul Hero Beranda (Bisa lebih dari 1 -> otomatis bergeser) */}
+          <div className="rounded-xl border border-paper-line bg-paper/50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-sm font-bold text-ink">
+                  Foto Sampul Hero Beranda ({(identitas.hero_urls ?? []).length} foto)
+                </p>
+                <p className="text-xs text-ink-subtle">
+                  Unggah 1 foto untuk latar statis, atau lebih dari 1 foto agar
+                  otomatis bergeser halus di Beranda. Kosongkan untuk memakai foto bawaan.
+                </p>
+              </div>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-paper-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper">
+                {uploadingHero ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-forest-700" />
+                ) : (
+                  <ImagePlus className="h-4 w-4 text-forest-700" />
+                )}
+                {uploadingHero ? 'Mengunggah...' : 'Tambah Foto Hero'}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  className="hidden"
+                  disabled={uploadingHero}
+                  onChange={(e) => {
+                    handleHeroUpload(e.target.files);
+                    e.target.value = '';
+                  }}
+                />
+              </label>
+            </div>
+
+            {(identitas.hero_urls ?? []).length > 0 && (
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                {(identitas.hero_urls ?? []).map((url, idx) => (
+                  <div
+                    key={`${url}-${idx}`}
+                    className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-paper-line bg-white"
+                  >
+                    <img
+                      src={url}
+                      alt={`Hero Beranda ${idx + 1}`}
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute bottom-1.5 left-1.5 rounded bg-ink/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                      #{idx + 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeHeroPhoto(idx)}
+                      aria-label="Hapus foto hero"
+                      className="absolute right-1.5 top-1.5 rounded-full bg-ink/75 p-1 text-white transition-colors hover:bg-red-600"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <div className="flex justify-end">
             <button
               type="submit"
-              disabled={saving || uploading}
+              disabled={saving || uploading || uploadingHero}
               className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
             >
               {saving ? (

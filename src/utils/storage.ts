@@ -1,5 +1,5 @@
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
-import { compressImage } from './compressImage';
+import { compressImage, type CompressImageOptions } from './compressImage';
 
 export type StorageBucket = 'umkm' | 'berita' | 'desa';
 
@@ -16,7 +16,8 @@ const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2MB sesuai batas bucket Supabase
 export async function uploadCompressedImage(
   file: File,
   bucket: StorageBucket,
-  folder = ''
+  folder = '',
+  compressOptions: CompressImageOptions = {}
 ): Promise<string> {
   if (!isSupabaseConfigured) {
     throw new Error(
@@ -39,6 +40,7 @@ export async function uploadCompressedImage(
     maxSizeKB: 400,
     initialQuality: 0.85,
     mimeType: 'image/jpeg',
+    ...compressOptions,
   });
 
   if (compressed.size > MAX_UPLOAD_BYTES) {

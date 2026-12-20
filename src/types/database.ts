@@ -77,6 +77,7 @@ export interface InfoIdentitas {
   telepon: string;
   jam_kerja: string;
   logo_url: string;
+  hero_urls?: string[];
 }
 
 export interface InfoProfil {

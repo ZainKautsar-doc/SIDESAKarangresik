@@ -6,6 +6,8 @@ import {
   Building2,
   Calendar,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
   Clock,
   FileCheck2,
@@ -143,6 +145,7 @@ export function HomePage() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
+  const [heroIdx, setHeroIdx] = useState(0);
 
   const [identitas, setIdentitas] = useState<InfoIdentitas | null>(null);
   const [demografi, setDemografi] = useState<InfoDemografi | null>(null);
@@ -307,6 +310,24 @@ export function HomePage() {
   const sideNews = beritaList.slice(1, 3);
   const bottomNews = beritaList.slice(3, 6);
 
+  const heroImages = useMemo(() => {
+    return Array.isArray(identitas?.hero_urls)
+      ? identitas.hero_urls.filter(Boolean)
+      : [];
+  }, [identitas]);
+
+  useEffect(() => {
+    setHeroIdx(0);
+  }, [heroImages.length]);
+
+  useEffect(() => {
+    if (heroImages.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % heroImages.length);
+    }, 12000);
+    return () => window.clearInterval(timer);
+  }, [heroImages.length]);
+
   // Hitung proporsi APBDes untuk ring visual
   const pendapatan = apbdes?.pendapatan ?? 0;
   const belanja = apbdes?.belanja ?? 0;
@@ -360,22 +381,76 @@ export function HomePage() {
           SEKSI 1: FULL-BLEED ATMOSPHERIC HERO + SPOTLIGHT KEPALA DESA
       ================================================================ */}
       <section className="relative flex min-h-[85svh] items-center overflow-hidden bg-forest-900 pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:min-h-[100svh] lg:py-28">
-        {/* Background Landscape Photo (Dummy - mudah diganti foto asli desa) */}
-        <img
-          src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-        />
-        {/* Scrim terarah agar foto lanskap tetap jelas & teks kiri tetap kontras tinggi */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-900/80 via-forest-900/45 to-forest-900/20"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-900/75 via-transparent to-forest-900/40"
-        />
+        {/* Background Landscape Photo / Auto-Crossfade Slider (Default: solid bg-forest-900 jika belum ada foto) */}
+        {heroImages.length > 0 && (
+          <>
+            {heroImages.map((src, idx) => (
+              <img
+                key={`${src}-${idx}`}
+                src={src}
+                alt=""
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
+                  idx === heroIdx ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            {/* Scrim terarah agar foto tetap jernih & teks kiri tetap kontras tinggi */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-900/75 via-forest-900/35 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-900/65 via-transparent to-forest-900/30"
+            />
+          </>
+        )}
+
+        {/* Kontrol Geser Minimalis (hanya tampil jika foto Hero > 1) */}
+        {heroImages.length > 1 && (
+          <div className="absolute bottom-5 right-5 z-20 flex items-center gap-2 rounded-full bg-forest-900/35 px-2.5 py-1.5 backdrop-blur-sm">
+            <button
+              type="button"
+              onClick={() =>
+                setHeroIdx(
+                  (prev) => (prev - 1 + heroImages.length) % heroImages.length
+                )
+              }
+              aria-label="Foto sebelumnya"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-white/65 transition-colors hover:bg-white/15 hover:text-white"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              {heroImages.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setHeroIdx(idx)}
+                  aria-label={`Pilih foto ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    idx === heroIdx
+                      ? 'w-5 bg-white/90'
+                      : 'w-1.5 bg-white/35 hover:bg-white/60'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setHeroIdx((prev) => (prev + 1) % heroImages.length)
+              }
+              aria-label="Foto berikutnya"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-white/65 transition-colors hover:bg-white/15 hover:text-white"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"

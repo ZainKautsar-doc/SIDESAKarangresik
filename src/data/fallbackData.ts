@@ -23,6 +23,7 @@ export const FALLBACK_IDENTITAS: InfoIdentitas = {
   telepon: '(0265) 334512',
   jam_kerja: 'Senin - Jumat, 08.00 - 15.00 WIB',
   logo_url: '',
+  hero_urls: [],
 };
 
 export const FALLBACK_PROFIL: InfoProfil = {

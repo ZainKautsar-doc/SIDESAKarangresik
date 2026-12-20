@@ -267,7 +267,7 @@ export function LoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@karangresik.desa.id"
+                    placeholder="Masukkan email"
                     className="w-full rounded-xl border border-paper-line bg-paper/40 py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-subtle focus:border-forest-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-700/15"
                   />
                 </div>
