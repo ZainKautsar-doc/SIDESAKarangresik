@@ -75,18 +75,18 @@ const GUIDE_SECTIONS: GuideSection[] = [
   },
   {
     id: 'kelola-berita',
-    title: '4. Menulis Berita & Mengatur Status Draft / Publish',
-    summary: 'Publikasi kegiatan desa, pengumuman resmi, dan dokumentasi berita.',
+    title: '4. Menulis Berita, Multi-Foto & Status Draft / Publish',
+    summary: 'Editor artikel profesional, sisip foto di tengah paragraf, galeri dokumentasi, dan publikasi.',
     icon: Newspaper,
     moduleLink: { label: 'Buka Berita & Kegiatan', to: '/admin/berita' },
     steps: [
-      'Buka menu Berita & Kegiatan → klik "Tulis Berita".',
-      'Ketik Judul Berita — kolom Slug URL akan terisi otomatis sebagai alamat tautan berita.',
-      'Pilih Kategori, tulis isi artikel lengkap (gunakan Enter/baris baru untuk memisahkan paragraf), lalu unggah Foto Sampul.',
-      'Centang "Langsung tampilkan ke publik (Publish)" jika berita siap tayang, atau hilangkan centang untuk menyimpannya sebagai Draft terlebih dahulu.',
-      'Di daftar berita, Anda juga dapat mengubah status Published ↔ Draft kapan saja dengan sekali klik.',
+      'Buka menu Berita & Kegiatan → klik "Tulis Berita". Ketik Judul Berita dan kolom Slug URL akan terisi otomatis.',
+      'Gunakan toolbar format di atas kolom isi untuk membuat Subjudul (##), Teks Tebal (**...**), Kutipan (>), dan Daftar Poin (-). Subjudul otomatis membentuk Daftar Isi di sidebar halaman baca.',
+      'Gunakan tab "Pratinjau" untuk melihat tampilan akhir artikel persis seperti yang dibaca warga sebelum dipublikasikan.',
+      'Multi-Foto Berita: unggah Foto Sampul utama, sisipkan foto di tengah paragraf melalui tombol "Sisipkan Foto di Artikel" (bisa disertai keterangan/caption), serta tambahkan beberapa foto di bagian "Galeri Foto Tambahan" untuk tampil sebagai lightbox di bawah berita.',
+      'Centang "Langsung tampilkan ke publik (Publish)" jika siap tayang, atau biarkan tidak tercentang untuk menyimpannya sebagai Draft. Status Published ↔ Draft juga bisa diubah sekali klik dari daftar berita.',
     ],
-    tip: 'Berita berstatus Draft tidak dapat dilihat oleh pengunjung publik maupun lewat tautan langsung.',
+    tip: 'Berita berstatus Draft tidak dapat dilihat oleh pengunjung publik maupun lewat tautan langsung. Saat berita dihapus, seluruh foto sampul dan galeri terkait ikut terhapus otomatis dari server.',
   },
   {
     id: 'agenda-galeri-kontak',
@@ -103,15 +103,16 @@ const GUIDE_SECTIONS: GuideSection[] = [
   },
   {
     id: 'profil-perangkat-apbdes',
-    title: '6. Memperbarui Profil Desa, Perangkat, Demografi & APBDes',
-    summary: 'Mengganti logo resmi, struktur aparatur, angka penduduk, dan transparansi anggaran.',
+    title: '6. Memperbarui Profil Desa, Foto Hero Beranda, Perangkat & APBDes',
+    summary: 'Mengatur foto latar beranda (slider HD), logo resmi, struktur aparatur, demografi, dan rincian anggaran.',
     icon: Building2,
     moduleLink: { label: 'Buka Profil & APBDes', to: '/admin/profil-desa' },
     steps: [
-      'Perangkat Desa (/admin/perangkat): tambahkan nama, jabatan, foto, dan Urutan Tampil. Perangkat dengan Urutan #1 (Kepala Desa) akan otomatis tampil di Spotlight Hero Beranda.',
+      'Foto Hero Beranda (/admin/profil-desa → tab Identitas & Logo): unggah 1 atau lebih foto lanskap desa (kualitas HD, otomatis dikompres jernih). Jika lebih dari 1 foto, beranda otomatis bergeser tiap 12 detik dan dapat digeser manual (tombol minimalis / usap jari di HP). Jika kosong, beranda memakai latar hijau solid resmi desa.',
       'Identitas & Logo (/admin/profil-desa → tab Identitas & Logo): unggah Logo Resmi Desa, perbarui alamat, jam pelayanan, telepon, dan email kantor desa.',
+      'Perangkat Desa (/admin/perangkat): tambahkan nama, jabatan, foto, dan Urutan Tampil. Perangkat dengan Urutan #1 (Kepala Desa) otomatis tampil di Spotlight Hero Beranda (di atas pada HP, di kanan pada laptop).',
       'Sejarah & Visi-Misi: perbarui riwayat desa, visi, poin misi (bisa tambah/hapus poin), serta batas wilayah.',
-      'Demografi & APBDes: masukkan angka penduduk, KK, sebaran dusun, serta angka Pendapatan, Belanja, Pembiayaan, dan gambar infografis APBDes tahunan.',
+      'Demografi & Rincian APBDes: masukkan angka penduduk, KK, sebaran dusun, serta total Pendapatan, Belanja, Pembiayaan, gambar infografis, Rincian Sumber Pendapatan, dan Rincian Penggunaan Belanja per Bidang (lengkap dengan daftar program kerjanya).',
     ],
     tip: 'Menu Profil & APBDes menggunakan mode Update-Only (hanya ubah, tidak bisa terhapus) agar data utama desa selalu aman.',
   },
@@ -134,10 +135,10 @@ const GUIDE_SECTIONS: GuideSection[] = [
     summary: 'Solusi cepat jika mengalami kendala saat mengoperasikan dashboard.',
     icon: HelpCircle,
     steps: [
-      'Foto gagal diunggah: pastikan format file adalah JPG, PNG, atau WebP (bukan HEIC/PDF) dan ukuran file asli tidak melebihi 10MB.',
+      'Foto gagal diunggah: pastikan format file adalah JPG, PNG, atau WebP (bukan HEIC/PDF). Sistem mengompres foto otomatis (reguler <400KB, Hero HD <950KB) dengan batas maksimal server 2MB per file.',
       'UMKM belum muncul di Peta Desa: periksa apakah kolom Latitude dan Longitude pada data UMKM tersebut sudah terisi.',
+      'Foto Hero Beranda belum berubah setelah diunggah: muat ulang (refresh) halaman beranda agar cache browser langsung menyinkronkan foto terbaru.',
       'Lupa kata sandi akun admin: hubungi koordinator KKN / pengelola proyek Supabase untuk reset kata sandi melalui menu Authentication → Users di Supabase.',
-      'Perubahan data belum terlihat di HP warga: muat ulang (refresh) halaman browser atau tunggu beberapa detik karena koneksi internet seluler.',
     ],
   },
 ];
@@ -192,7 +193,7 @@ export function PanduanOperatorPage() {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Cari panduan (misal: koordinat, WhatsApp, QR Code, Draft, foto)..."
+          placeholder="Cari panduan (misal: hero, multi-foto, APBDes, koordinat, WhatsApp, QR Code)..."
           className="w-full rounded-xl border border-paper-line bg-white py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-subtle focus:border-forest-700 focus:outline-none"
         />
       </div>

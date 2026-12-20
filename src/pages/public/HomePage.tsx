@@ -426,7 +426,7 @@ export function HomePage() {
       <section
         onTouchStart={handleHeroTouchStart}
         onTouchEnd={handleHeroTouchEnd}
-        className="relative flex min-h-[85svh] items-center overflow-hidden bg-forest-900 pb-20 pt-28 text-white sm:pb-20 sm:pt-32 lg:min-h-[100svh] lg:py-28"
+        className="relative flex min-h-[85svh] items-center overflow-hidden bg-forest-900 pb-20 pt-24 text-white sm:pb-20 sm:pt-28 lg:min-h-[100svh] lg:py-28"
       >
         {/* Background Landscape Photo / Auto-Crossfade Slider (Default: solid bg-forest-900 jika belum ada foto) */}
         {heroImages.length > 0 && (
@@ -521,9 +521,9 @@ export function HomePage() {
         />
 
         <div className="relative w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            {/* Left Copy */}
-            <div className="animate-fade-up lg:col-span-7">
+          <div className="grid items-center gap-7 sm:gap-9 lg:grid-cols-12 lg:gap-10">
+            {/* Left Copy (Di bawah foto pada mobile, di kiri pada desktop) */}
+            <div className="order-2 animate-fade-up text-center lg:order-1 lg:col-span-7 lg:text-left">
               <p className="text-sm font-medium text-forest-200/90">
                 Selamat Datang di
               </p>
@@ -534,14 +534,14 @@ export function HomePage() {
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-forest-100/80 sm:text-base">
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-forest-100/80 sm:mt-5 sm:text-base lg:mx-0">
                 Dengan dukungan layanan digital, Pemerintah{' '}
                 {identitas?.nama_desa || 'Desa Karangresik'} menghadirkan akses
                 informasi administrasi, transparansi keuangan, peta wilayah, dan
                 direktori UMKM yang cepat serta terbuka bagi seluruh warga.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7 lg:justify-start">
                 <Link
                   to="/layanan"
                   className="inline-flex items-center gap-2 rounded-full bg-ochre-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-ochre-700"
@@ -559,7 +559,7 @@ export function HomePage() {
               </div>
 
               {/* Micro-Stats Bar */}
-              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-6">
+              <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-4 border-t border-white/15 pt-5 sm:gap-x-8 lg:mt-10 lg:justify-start lg:pt-6">
                 <div>
                   <p className="font-mono text-sm font-semibold text-white">
                     {loading ? '—' : `${layananList.length} Layanan Surat`}
@@ -589,23 +589,23 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Right Spotlight Kepala Desa */}
+            {/* Right Spotlight Kepala Desa (Di atas pada mobile, di kanan pada desktop) */}
             <div
-              className="animate-fade-up flex justify-center lg:col-span-5 lg:justify-end"
+              className="order-1 animate-fade-up flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
               style={{ animationDelay: '120ms' }}
             >
               <div className="relative flex flex-col items-center">
                 {/* Decorative Halo */}
                 <div
                   aria-hidden="true"
-                  className="absolute -right-4 top-6 h-52 w-52 rounded-full bg-forest-600/35 blur-2xl"
+                  className="absolute -right-4 top-6 h-40 w-40 rounded-full bg-forest-600/35 blur-2xl sm:h-52 sm:w-52"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute -left-4 bottom-8 h-36 w-36 rounded-full bg-ochre-600/20 blur-xl"
+                  className="absolute -left-4 bottom-8 h-28 w-28 rounded-full bg-ochre-600/20 blur-xl sm:h-36 sm:w-36"
                 />
 
-                <div className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-4 border-white/20 bg-forest-800/80 shadow-2xl sm:h-72 sm:w-72">
+                <div className="relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border-4 border-white/20 bg-forest-800/80 shadow-2xl sm:h-60 sm:w-60 lg:h-72 lg:w-72">
                   {kepalaDesa?.foto_url ? (
                     <img
                       src={kepalaDesa.foto_url}
@@ -616,7 +616,7 @@ export function HomePage() {
                     <div className="flex flex-col items-center justify-center p-6 text-center">
                       <VillageLogo
                         logoUrl={identitas?.logo_url || undefined}
-                        className="h-24 w-24 drop-shadow-lg"
+                        className="h-20 w-20 drop-shadow-lg sm:h-24 sm:w-24"
                       />
                       <span className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-ochre-100">
                         Pemerintah Desa
@@ -626,7 +626,7 @@ export function HomePage() {
                 </div>
 
                 {/* Floating Nameplate Pill */}
-                <div className="relative -mt-6 rounded-2xl border border-white/20 bg-white px-5 py-2.5 text-center text-ink shadow-xl">
+                <div className="relative -mt-5 rounded-2xl border border-white/20 bg-white px-4 py-2 text-center text-ink shadow-xl sm:-mt-6 sm:px-5 sm:py-2.5">
                   <p className="font-serif text-sm font-bold text-forest-900 sm:text-base">
                     {kepalaDesa?.nama || 'Pemerintah Desa Karangresik'}
                   </p>
