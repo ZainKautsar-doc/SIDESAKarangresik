@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowDown,
@@ -146,6 +146,17 @@ export function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [heroIdx, setHeroIdx] = useState(0);
+  const [loadedHeroes, setLoadedHeroes] = useState<Record<string, boolean>>({});
+  const [cachedHeroUrls, setCachedHeroUrls] = useState<string[]>(() => {
+    try {
+      const raw = sessionStorage.getItem('sidesa_hero_urls_cache');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+    } catch {
+      return [];
+    }
+  });
+  const touchStartXRef = useRef<number | null>(null);
 
   const [identitas, setIdentitas] = useState<InfoIdentitas | null>(null);
   const [demografi, setDemografi] = useState<InfoDemografi | null>(null);
@@ -172,6 +183,18 @@ export function HomePage() {
         ]);
       if (!active) return;
       setIdentitas(info.identitas);
+      const nextHeroUrls = Array.isArray(info.identitas.hero_urls)
+        ? info.identitas.hero_urls.filter(Boolean)
+        : [];
+      setCachedHeroUrls(nextHeroUrls);
+      try {
+        sessionStorage.setItem(
+          'sidesa_hero_urls_cache',
+          JSON.stringify(nextHeroUrls)
+        );
+      } catch {
+        // Abaikan jika sessionStorage tidak tersedia
+      }
       setDemografi(info.demografi);
       setApbdes(info.apbdes);
       setUmkmList(umkm);
@@ -311,10 +334,13 @@ export function HomePage() {
   const bottomNews = beritaList.slice(3, 6);
 
   const heroImages = useMemo(() => {
-    return Array.isArray(identitas?.hero_urls)
-      ? identitas.hero_urls.filter(Boolean)
-      : [];
-  }, [identitas]);
+    if (identitas) {
+      return Array.isArray(identitas.hero_urls)
+        ? identitas.hero_urls.filter(Boolean)
+        : [];
+    }
+    return cachedHeroUrls;
+  }, [identitas, cachedHeroUrls]);
 
   useEffect(() => {
     setHeroIdx(0);
@@ -375,41 +401,74 @@ export function HomePage() {
     },
   ];
 
+  function handleHeroTouchStart(e: React.TouchEvent<HTMLElement>) {
+    if (heroImages.length <= 1) return;
+    touchStartXRef.current = e.touches[0].clientX;
+  }
+
+  function handleHeroTouchEnd(e: React.TouchEvent<HTMLElement>) {
+    if (heroImages.length <= 1 || touchStartXRef.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(deltaX) < 45) return;
+    if (deltaX < 0) {
+      setHeroIdx((prev) => (prev + 1) % heroImages.length);
+    } else {
+      setHeroIdx((prev) => (prev - 1 + heroImages.length) % heroImages.length);
+    }
+  }
+
   return (
     <div>
       {/* ================================================================
           SEKSI 1: FULL-BLEED ATMOSPHERIC HERO + SPOTLIGHT KEPALA DESA
       ================================================================ */}
-      <section className="relative flex min-h-[85svh] items-center overflow-hidden bg-forest-900 pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:min-h-[100svh] lg:py-28">
+      <section
+        onTouchStart={handleHeroTouchStart}
+        onTouchEnd={handleHeroTouchEnd}
+        className="relative flex min-h-[85svh] items-center overflow-hidden bg-forest-900 pb-20 pt-28 text-white sm:pb-20 sm:pt-32 lg:min-h-[100svh] lg:py-28"
+      >
         {/* Background Landscape Photo / Auto-Crossfade Slider (Default: solid bg-forest-900 jika belum ada foto) */}
         {heroImages.length > 0 && (
           <>
-            {heroImages.map((src, idx) => (
-              <img
-                key={`${src}-${idx}`}
-                src={src}
-                alt=""
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-                  idx === heroIdx ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            ))}
+            {heroImages.map((src, idx) => {
+              const isVisible = idx === heroIdx && Boolean(loadedHeroes[src]);
+              return (
+                <img
+                  key={`${src}-${idx}`}
+                  src={src}
+                  alt=""
+                  aria-hidden="true"
+                  onLoad={() =>
+                    setLoadedHeroes((prev) =>
+                      prev[src] ? prev : { ...prev, [src]: true }
+                    )
+                  }
+                  className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out will-change-transform ${
+                    isVisible ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-0'
+                  }`}
+                />
+              );
+            })}
             {/* Scrim terarah agar foto tetap jernih & teks kiri tetap kontras tinggi */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-900/75 via-forest-900/35 to-transparent"
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-900/75 via-forest-900/35 to-transparent transition-opacity duration-700 ${
+                loadedHeroes[heroImages[heroIdx]] ? 'opacity-100' : 'opacity-0'
+              }`}
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-900/65 via-transparent to-forest-900/30"
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-900/65 via-transparent to-forest-900/30 transition-opacity duration-700 ${
+                loadedHeroes[heroImages[heroIdx]] ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           </>
         )}
 
-        {/* Kontrol Geser Minimalis (hanya tampil jika foto Hero > 1) */}
+        {/* Kontrol Geser Minimalis (Tengah bawah di HP + swipe jari, pojok kanan bawah di desktop) */}
         {heroImages.length > 1 && (
-          <div className="absolute bottom-5 right-5 z-20 flex items-center gap-2 rounded-full bg-forest-900/35 px-2.5 py-1.5 backdrop-blur-sm">
+          <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-forest-900/45 px-3 py-1.5 backdrop-blur-sm sm:bottom-5 sm:left-auto sm:right-5 sm:translate-x-0 sm:bg-forest-900/35 sm:px-2.5">
             <button
               type="button"
               onClick={() =>
@@ -418,12 +477,12 @@ export function HomePage() {
                 )
               }
               aria-label="Foto sebelumnya"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-white/65 transition-colors hover:bg-white/15 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/15 hover:text-white sm:h-6 sm:w-6"
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
+              <ChevronLeft className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
             </button>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 px-1">
               {heroImages.map((_, idx) => (
                 <button
                   key={idx}
@@ -432,8 +491,8 @@ export function HomePage() {
                   aria-label={`Pilih foto ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     idx === heroIdx
-                      ? 'w-5 bg-white/90'
-                      : 'w-1.5 bg-white/35 hover:bg-white/60'
+                      ? 'w-5 bg-white/95'
+                      : 'w-1.5 bg-white/40 hover:bg-white/70'
                   }`}
                 />
               ))}
@@ -445,9 +504,9 @@ export function HomePage() {
                 setHeroIdx((prev) => (prev + 1) % heroImages.length)
               }
               aria-label="Foto berikutnya"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-white/65 transition-colors hover:bg-white/15 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/15 hover:text-white sm:h-6 sm:w-6"
             >
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
             </button>
           </div>
         )}
