@@ -160,10 +160,12 @@ export function ManageGaleriPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-ink">Kelola Galeri Desa</h1>
+          <h1 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+            Kelola Galeri Desa
+          </h1>
           <p className="mt-1 text-sm text-ink-muted">
             Unggah dokumentasi foto kegiatan, potensi alam, pembangunan, dan UMKM
             (otomatis terkompresi).
@@ -172,7 +174,7 @@ export function ManageGaleriPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-forest-800"
+          className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-forest-800 sm:w-auto"
         >
           <Plus className="h-4 w-4" />
           Unggah Foto
@@ -229,11 +231,11 @@ export function ManageGaleriPage() {
                     {formatTanggal(item.tanggal)}
                   </p>
                 )}
-                <div className="mt-4 flex justify-end gap-2 border-t border-slate-100 pt-3">
+                <div className="mt-4 flex gap-2 border-t border-slate-100 pt-3 sm:justify-end">
                   <button
                     type="button"
                     onClick={() => openEdit(item)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-paper-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper/60"
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-paper-line px-3 py-2 text-xs font-semibold text-ink hover:bg-paper/60 sm:flex-none sm:py-1.5"
                   >
                     <Edit2 className="h-3.5 w-3.5" />
                     Edit
@@ -241,7 +243,7 @@ export function ManageGaleriPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(item)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 sm:flex-none sm:py-1.5"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Hapus

@@ -244,9 +244,9 @@ export function ManageProfilDesaPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-ink">
+        <h1 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
           Kelola Profil, Demografi & APBDes
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
@@ -256,7 +256,7 @@ export function ManageProfilDesaPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -264,14 +264,14 @@ export function ManageProfilDesaPage() {
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors sm:justify-start sm:px-4 sm:py-2 ${
                 activeTab === tab.key
                   ? 'bg-forest-700 text-white shadow-sm'
                   : 'border border-paper-line bg-white text-ink hover:bg-forest-50 hover:text-forest-800'
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {tab.label}
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{tab.label}</span>
             </button>
           );
         })}
@@ -281,7 +281,7 @@ export function ManageProfilDesaPage() {
       {activeTab === 'identitas' && (
         <form
           onSubmit={handleSubmitIdentitas}
-          className="space-y-5 rounded-2xl border border-paper-line bg-white p-6 shadow-sm"
+          className="space-y-5 rounded-2xl border border-paper-line bg-white p-4 shadow-sm sm:p-6"
         >
           <div className="flex flex-wrap items-center gap-4 border-b border-slate-100 pb-5">
             <VillageLogo
@@ -739,9 +739,12 @@ export function ManageProfilDesaPage() {
                 Tambah Dusun
               </button>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2.5 sm:space-y-2">
               {demografi.dusun.map((d, idx) => (
-                <div key={idx} className="grid grid-cols-12 gap-2">
+                <div
+                  key={idx}
+                  className="flex flex-col gap-2 rounded-lg border border-paper-line/70 bg-white p-2.5 sm:grid sm:grid-cols-12 sm:border-0 sm:bg-transparent sm:p-0"
+                >
                   <input
                     placeholder="Nama Dusun"
                     value={d.nama}
@@ -750,35 +753,38 @@ export function ManageProfilDesaPage() {
                       next[idx] = { ...next[idx], nama: e.target.value };
                       setDemografi({ ...demografi, dusun: next });
                     }}
-                    className="col-span-7 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm"
+                    className="w-full rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm sm:col-span-7"
                   />
-                  <input
-                    type="number"
-                    min={0}
-                    placeholder="Jumlah"
-                    value={d.jumlah}
-                    onChange={(e) => {
-                      const next = [...demografi.dusun];
-                      next[idx] = {
-                        ...next[idx],
-                        jumlah: Number(e.target.value) || 0,
-                      };
-                      setDemografi({ ...demografi, dusun: next });
-                    }}
-                    className="col-span-4 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm"
-                  />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setDemografi({
-                        ...demografi,
-                        dusun: demografi.dusun.filter((_, i) => i !== idx),
-                      })
-                    }
-                    className="col-span-1 flex items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <div className="flex items-center gap-2 sm:col-span-5 sm:grid sm:grid-cols-5">
+                    <input
+                      type="number"
+                      min={0}
+                      placeholder="Jumlah"
+                      value={d.jumlah}
+                      onChange={(e) => {
+                        const next = [...demografi.dusun];
+                        next[idx] = {
+                          ...next[idx],
+                          jumlah: Number(e.target.value) || 0,
+                        };
+                        setDemografi({ ...demografi, dusun: next });
+                      }}
+                      className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm sm:col-span-4"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDemografi({
+                          ...demografi,
+                          dusun: demografi.dusun.filter((_, i) => i !== idx),
+                        })
+                      }
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-red-600 hover:bg-red-50 sm:col-span-1 sm:h-auto sm:w-auto"
+                      aria-label="Hapus dusun"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -805,7 +811,7 @@ export function ManageProfilDesaPage() {
       {activeTab === 'apbdes' && (
         <form
           onSubmit={handleSubmitApbdes}
-          className="space-y-5 rounded-2xl border border-paper-line bg-white p-6 shadow-sm"
+          className="space-y-5 rounded-2xl border border-paper-line bg-white p-4 shadow-sm sm:p-6"
         >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -996,9 +1002,12 @@ export function ManageProfilDesaPage() {
                 Tambah Sumber
               </button>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2.5 sm:space-y-2">
               {(apbdes.rincian_pendapatan ?? []).map((item, idx) => (
-                <div key={idx} className="grid grid-cols-12 gap-2">
+                <div
+                  key={idx}
+                  className="flex flex-col gap-2 rounded-lg border border-paper-line/70 bg-white p-2.5 sm:grid sm:grid-cols-12 sm:border-0 sm:bg-transparent sm:p-0"
+                >
                   <input
                     placeholder="Sumber Dana (misal: Dana Desa)"
                     value={item.sumber}
@@ -1007,37 +1016,40 @@ export function ManageProfilDesaPage() {
                       next[idx] = { ...next[idx], sumber: e.target.value };
                       setApbdes({ ...apbdes, rincian_pendapatan: next });
                     }}
-                    className="col-span-7 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm"
+                    className="w-full rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm sm:col-span-7"
                   />
-                  <input
-                    type="number"
-                    min={0}
-                    placeholder="Jumlah (Rp)"
-                    value={item.jumlah}
-                    onChange={(e) => {
-                      const next = [...(apbdes.rincian_pendapatan ?? [])];
-                      next[idx] = {
-                        ...next[idx],
-                        jumlah: Number(e.target.value) || 0,
-                      };
-                      setApbdes({ ...apbdes, rincian_pendapatan: next });
-                    }}
-                    className="col-span-4 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm"
-                  />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setApbdes({
-                        ...apbdes,
-                        rincian_pendapatan: (
-                          apbdes.rincian_pendapatan ?? []
-                        ).filter((_, i) => i !== idx),
-                      })
-                    }
-                    className="col-span-1 flex items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <div className="flex items-center gap-2 sm:col-span-5 sm:grid sm:grid-cols-5">
+                    <input
+                      type="number"
+                      min={0}
+                      placeholder="Jumlah (Rp)"
+                      value={item.jumlah}
+                      onChange={(e) => {
+                        const next = [...(apbdes.rincian_pendapatan ?? [])];
+                        next[idx] = {
+                          ...next[idx],
+                          jumlah: Number(e.target.value) || 0,
+                        };
+                        setApbdes({ ...apbdes, rincian_pendapatan: next });
+                      }}
+                      className="flex-1 rounded-lg border border-paper-line bg-white px-3 py-1.5 text-sm sm:col-span-4"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setApbdes({
+                          ...apbdes,
+                          rincian_pendapatan: (
+                            apbdes.rincian_pendapatan ?? []
+                          ).filter((_, i) => i !== idx),
+                        })
+                      }
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-red-600 hover:bg-red-50 sm:col-span-1 sm:h-auto sm:w-auto"
+                      aria-label="Hapus sumber pendapatan"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

@@ -85,6 +85,21 @@ export function AdminLayout() {
     });
   }, []);
 
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [sidebarOpen]);
+
+  const activePageTitle =
+    navGroups
+      .flatMap((g) => g.items)
+      .find((item) => location.pathname.startsWith(item.to))?.label ||
+    'Admin SIDESA';
+
   async function handleLogout() {
     setLoggingOut(true);
     await supabase.auth.signOut();
@@ -92,7 +107,7 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-paper text-ink">
+    <div className="flex min-h-screen overflow-x-clip bg-paper text-ink">
       {/* Backdrop Mobile dengan Fade Halus */}
       <div
         className={`fixed inset-0 z-30 bg-forest-900/50 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
@@ -104,7 +119,7 @@ export function AdminLayout() {
 
       {/* Editorial Forest Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-forest-900 text-forest-100 shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:sticky lg:top-0 lg:translate-x-0 lg:shadow-none print:hidden ${
+        className={`fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-[min(18rem,84vw)] shrink-0 flex-col bg-forest-900 text-forest-100 shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:translate-x-0 lg:shadow-none print:hidden ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -197,24 +212,32 @@ export function AdminLayout() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-paper-line bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-paper-line bg-white/95 px-3.5 py-2.5 backdrop-blur-md lg:hidden print:hidden">
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-paper-line px-2.5 py-1.5 text-ink hover:bg-paper"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-paper-line bg-paper/50 px-2.5 py-1.5 text-ink hover:bg-paper"
             aria-label="Buka menu admin"
           >
-            <Menu className="h-4 w-4" />
-            <span className="text-xs font-semibold">Menu Admin</span>
+            <Menu className="h-4 w-4 text-forest-700" />
+            <span className="text-xs font-semibold">Menu</span>
           </button>
-          <span className="font-serif text-sm font-bold text-forest-900">
-            SIDESA Karangresik
+          <span className="truncate font-serif text-sm font-bold text-forest-900">
+            {activePageTitle}
           </span>
+          <Link
+            to="/"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-paper-line bg-white px-2 py-1.5 text-xs font-semibold text-forest-700 hover:bg-forest-50"
+            aria-label="Lihat website publik"
+          >
+            <span className="hidden xs:inline">Web</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </header>
 
         <main
           key={location.pathname}
-          className="animate-page-in mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8"
+          className="animate-page-in mx-auto w-full max-w-6xl flex-1 px-3.5 py-5 sm:p-6 lg:p-8"
         >
           <Outlet />
         </main>

@@ -161,13 +161,13 @@ export function PanduanOperatorPage() {
   }, [searchQuery]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-paper-line pb-5">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="flex flex-col gap-3 border-b border-paper-line pb-4 sm:flex-row sm:items-end sm:justify-between sm:pb-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ochre-700">
             Dokumentasi Internal Admin
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-ink">
+          <h1 className="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
             Panduan Operator SIDESA
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -179,7 +179,7 @@ export function PanduanOperatorPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-xl border border-paper-line bg-white px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-paper print:hidden"
+          className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-paper-line bg-white px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-paper sm:w-auto print:hidden"
         >
           <Printer className="h-4 w-4 text-forest-700" />
           Cetak Panduan
@@ -219,14 +219,14 @@ export function PanduanOperatorPage() {
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen && !searchQuery ? null : section.id)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-paper/40"
+                  className="flex w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-paper/40 sm:gap-4 sm:p-5"
                 >
-                  <div className="flex items-start gap-3.5">
-                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest-50 text-forest-700">
-                      <Icon className="h-5 w-5" />
+                  <div className="flex min-w-0 items-start gap-3 sm:gap-3.5">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-forest-50 text-forest-700 sm:h-10 sm:w-10">
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
-                    <div>
-                      <h2 className="font-serif text-lg font-semibold text-ink">
+                    <div className="min-w-0">
+                      <h2 className="font-serif text-base font-semibold leading-snug text-ink sm:text-lg">
                         {section.title}
                       </h2>
                       <p className="mt-0.5 text-xs text-ink-muted">
@@ -247,7 +247,7 @@ export function PanduanOperatorPage() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="border-t border-paper-line bg-paper/40 px-5 pb-6 pt-4">
+                    <div className="border-t border-paper-line bg-paper/40 px-4 pb-5 pt-4 sm:px-5 sm:pb-6">
                       <ol className="space-y-2.5 text-sm text-ink">
                         {section.steps.map((step, idx) => (
                           <li key={idx} className="flex items-start gap-3">

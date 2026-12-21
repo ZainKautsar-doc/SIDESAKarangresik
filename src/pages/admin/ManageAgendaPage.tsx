@@ -170,18 +170,20 @@ export function ManageAgendaPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-ink">Kelola Agenda Desa</h1>
+          <h1 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+            Kelola Agenda Desa
+          </h1>
           <p className="mt-1 text-sm text-ink-muted">
             Atur jadwal Posyandu, Musdes, kerja bakti, dan kegiatan resmi desa.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0 sm:items-center">
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-xl border border-paper-line bg-white px-4 py-2.5 text-sm font-semibold text-ink shadow-sm hover:bg-paper/60"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-paper-line bg-white px-3.5 py-2.5 text-xs font-semibold text-ink shadow-sm hover:bg-paper/60 sm:px-4 sm:text-sm"
           >
             <Download className="h-4 w-4 text-forest-700" />
             Export CSV
@@ -189,7 +191,7 @@ export function ManageAgendaPage() {
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-forest-800"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest-700 px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-forest-800 sm:px-4 sm:text-sm"
           >
             <Plus className="h-4 w-4" />
             Tambah Agenda
@@ -235,9 +237,9 @@ export function ManageAgendaPage() {
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-paper-line bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-3.5 rounded-2xl border border-paper-line bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:gap-4 sm:p-5"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="rounded-full bg-ochre-50 px-2.5 py-0.5 font-semibold text-ochre-700">
                     {item.kategori}
@@ -263,11 +265,11 @@ export function ManageAgendaPage() {
                   )}
                 </div>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex items-center gap-2 border-t border-paper-line/80 pt-3 sm:shrink-0 sm:border-t-0 sm:pt-0">
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-paper-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper/60"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-paper-line px-3 py-2 text-xs font-semibold text-ink hover:bg-paper/60 sm:flex-none sm:py-1.5"
                 >
                   <Edit2 className="h-3.5 w-3.5" />
                   Edit
@@ -275,7 +277,7 @@ export function ManageAgendaPage() {
                 <button
                   type="button"
                   onClick={() => handleDelete(item)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 sm:flex-none sm:py-1.5"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Hapus

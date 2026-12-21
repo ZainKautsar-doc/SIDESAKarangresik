@@ -61,7 +61,7 @@ export function AdminModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 !m-0 flex items-center justify-center bg-forest-900/55 p-3 backdrop-blur-[2px] sm:p-5"
+      className="fixed inset-0 z-50 !m-0 flex items-end justify-center bg-forest-900/55 p-0 backdrop-blur-[2px] sm:items-center sm:p-5"
       onClick={() => {
         if (!saving) onClose();
       }}
@@ -72,14 +72,14 @@ export function AdminModal({
       <form
         onSubmit={onSubmit}
         onClick={(e) => e.stopPropagation()}
-        className={`animate-modal-in flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-paper-line bg-white shadow-2xl ${SIZE_CLASSES[size]}`}
+        className={`animate-modal-in flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-paper-line bg-white shadow-2xl sm:max-h-[88vh] sm:rounded-2xl ${SIZE_CLASSES[size]}`}
       >
         {/* Sticky Header */}
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-paper-line bg-paper/75 px-5 py-4 sm:px-6">
-          <div>
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-paper-line bg-paper/75 px-4 py-3.5 sm:px-6 sm:py-4">
+          <div className="min-w-0">
             <h2
               id="admin-modal-title"
-              className="font-serif text-xl font-semibold text-ink"
+              className="font-serif text-lg font-semibold leading-snug text-ink sm:text-xl"
             >
               {title}
             </h2>
@@ -91,7 +91,7 @@ export function AdminModal({
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="rounded-lg p-1.5 text-ink-subtle transition-colors hover:bg-paper-warm hover:text-ink disabled:opacity-50"
+            className="shrink-0 rounded-lg p-1.5 text-ink-subtle transition-colors hover:bg-paper-warm hover:text-ink disabled:opacity-50"
             aria-label="Tutup form"
           >
             <X className="h-5 w-5" />
@@ -99,24 +99,24 @@ export function AdminModal({
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-6">
+        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           {children}
         </div>
 
         {/* Sticky Footer */}
-        <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-paper-line bg-paper/60 px-5 py-3.5 sm:px-6">
+        <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-paper-line bg-paper/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5 sm:px-6 sm:py-3.5">
           <button
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="rounded-xl border border-paper-line bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-paper-warm disabled:opacity-50"
+            className="w-full rounded-xl border border-paper-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-paper-warm disabled:opacity-50 sm:w-auto sm:py-2"
           >
             Batal
           </button>
           <button
             type="submit"
             disabled={saving || disabled}
-            className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-forest-800 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-800 disabled:opacity-60 sm:w-auto sm:py-2"
           >
             {saving && <Loader2 className="h-4 w-4 animate-spin" />}
             {submitLabel}

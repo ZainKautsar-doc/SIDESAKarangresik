@@ -159,10 +159,10 @@ export function QrCodePosterCard() {
   }
 
   return (
-    <div className="rounded-2xl border border-paper-line bg-white p-6">
+    <div className="rounded-2xl border border-paper-line bg-white p-4 sm:p-6">
       <div className="flex items-center gap-2 text-forest-700">
-        <QrCode className="h-5 w-5" />
-        <h2 className="font-serif text-lg font-semibold text-ink">
+        <QrCode className="h-5 w-5 shrink-0" />
+        <h2 className="font-serif text-base font-semibold text-ink sm:text-lg">
           QR Code Portal Desa (Siap Cetak)
         </h2>
       </div>
@@ -190,13 +190,13 @@ export function QrCodePosterCard() {
             <label className="mb-1.5 block text-xs font-semibold text-ink-muted">
               Pilih Halaman Tujuan
             </label>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {PRESETS.map((preset, idx) => (
                 <button
                   key={preset.path}
                   type="button"
                   onClick={() => setSelectedPresetIdx(idx)}
-                  className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                  className={`rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-colors sm:py-2 ${
                     selectedPresetIdx === idx
                       ? 'border-forest-700 bg-forest-50 text-forest-900'
                       : 'border-paper-line bg-white text-ink-muted hover:bg-paper'
@@ -209,7 +209,7 @@ export function QrCodePosterCard() {
           </div>
 
           <div className="flex items-center justify-between gap-2 rounded-xl border border-paper-line bg-paper/50 px-3 py-2 text-xs text-ink-muted">
-            <span className="truncate font-mono">{fullUrl}</span>
+            <span className="min-w-0 truncate font-mono">{fullUrl}</span>
             <button
               type="button"
               onClick={handleCopyUrl}
@@ -220,12 +220,12 @@ export function QrCodePosterCard() {
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
             <button
               type="button"
               onClick={handleDownloadPoster}
               disabled={!qrDataUrl}
-              className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-4 py-2 text-xs font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-forest-800 disabled:opacity-60 sm:py-2"
             >
               <Printer className="h-4 w-4" />
               Unduh Poster Siap Cetak
@@ -234,7 +234,7 @@ export function QrCodePosterCard() {
               type="button"
               onClick={handleDownloadQrOnly}
               disabled={!qrDataUrl}
-              className="inline-flex items-center gap-2 rounded-xl border border-paper-line bg-paper px-4 py-2 text-xs font-semibold text-ink hover:bg-paper-warm disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-paper-line bg-paper px-4 py-2.5 text-xs font-semibold text-ink hover:bg-paper-warm disabled:opacity-60 sm:py-2"
             >
               <Download className="h-4 w-4 text-forest-700" />
               Unduh QR Saja (PNG)
