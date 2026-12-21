@@ -626,11 +626,15 @@ export function HomePage() {
                 </div>
 
                 {/* Floating Nameplate Pill */}
-                <div className="relative -mt-5 rounded-2xl border border-white/20 bg-white px-4 py-2 text-center text-ink shadow-xl sm:-mt-6 sm:px-5 sm:py-2.5">
-                  <p className="font-serif text-sm font-bold text-forest-900 sm:text-base">
+                <div className="relative -mt-5 min-w-[220px] rounded-2xl border border-ochre-600/25 bg-paper/95 px-5 py-2.5 text-center shadow-[0_16px_36px_-10px_rgba(10,37,25,0.5)] ring-1 ring-white/60 backdrop-blur-md sm:-mt-6 sm:min-w-[260px] sm:px-7 sm:py-3">
+                  <p className="font-serif text-base font-semibold leading-snug tracking-tight text-forest-900 sm:text-lg">
                     {kepalaDesa?.nama || 'Pemerintah Desa Karangresik'}
                   </p>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ochre-700">
+                  <div
+                    aria-hidden="true"
+                    className="mx-auto my-1.5 h-px w-10 bg-gradient-to-r from-transparent via-ochre-600/60 to-transparent"
+                  />
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ochre-700 sm:text-xs">
                     {kepalaDesa?.jabatan || 'Kepala Desa Karangresik'}
                   </p>
                 </div>
