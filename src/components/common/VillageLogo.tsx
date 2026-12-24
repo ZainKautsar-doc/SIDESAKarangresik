@@ -72,21 +72,21 @@ export function VillageLogo({
     >
       <path
         d="M32 4L9 13.5v17.8c0 14.3 9.8 26.2 23 29.5 13.2-3.3 23-15.2 23-29.5V13.5L32 4z"
-        fill="#14452F"
+        fill="#1D4E89"
       />
       <path
         d="M32 8.2L13 16.1v15.2c0 11.7 7.9 21.5 19 24.4 11.1-2.9 19-12.7 19-24.4V16.1L32 8.2z"
-        stroke="#C99746"
+        stroke="#C2842D"
         strokeWidth="1.75"
-        fill="#0F3524"
+        fill="#0F2744"
       />
       <path
         d="M32 17.5c-4.8 4.8-7.5 10-7.5 15.2a7.5 7.5 0 0015 0c0-5.2-2.7-10.4-7.5-15.2z"
-        fill="#F5E8CE"
+        fill="#F6E9CE"
       />
       <path
         d="M32 21.5v21M26.8 31.5l5.2 3.5 5.2-3.5M27.8 26.8l4.2 2.8 4.2-2.8"
-        stroke="#14452F"
+        stroke="#1D4E89"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -19,8 +19,8 @@ function createPinIcon(fill: string, stroke: string) {
   });
 }
 
-const fasumIcon = createPinIcon('#14452F', '#0A2519');
-const umkmIcon = createPinIcon('#B47B2B', '#78350F');
+const fasumIcon = createPinIcon('#1D4E89', '#0F2744');
+const umkmIcon = createPinIcon('#C2842D', '#78350F');
 
 export interface MapMarkerItem {
   id: string;
@@ -97,8 +97,8 @@ export function MapViewer({
                   <span
                     className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
                       marker.type === 'umkm'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-emerald-100 text-emerald-800'
+                        ? 'bg-ochre-100 text-ochre-700'
+                        : 'bg-forest-100 text-forest-800'
                     }`}
                   >
                     {marker.type === 'umkm' ? `UMKM • ${marker.category}` : marker.category}

@@ -919,7 +919,7 @@ export function HomePage() {
             <div className="mt-10 grid gap-5 md:grid-cols-3">
             {/* Pendapatan */}
             <div className="flex items-center gap-4 rounded-2xl border border-paper-line bg-paper/40 p-5">
-              <CircularRing percent={100} strokeColor="#14452F" />
+              <CircularRing percent={100} strokeColor="#1D4E89" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   Pendapatan Desa
@@ -935,7 +935,7 @@ export function HomePage() {
 
             {/* Belanja */}
             <div className="flex items-center gap-4 rounded-2xl border border-paper-line bg-paper/40 p-5">
-              <CircularRing percent={belanjaPct} strokeColor="#B47B2B" />
+              <CircularRing percent={belanjaPct} strokeColor="#C2842D" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   Belanja Desa

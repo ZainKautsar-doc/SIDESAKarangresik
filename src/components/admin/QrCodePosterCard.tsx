@@ -48,7 +48,7 @@ export function QrCodePosterCard() {
       width: 600,
       margin: 2,
       color: {
-        dark: '#0A2519',
+        dark: '#0F2744',
         light: '#FFFFFF',
       },
     })
@@ -90,16 +90,16 @@ export function QrCodePosterCard() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Latar kertas hangat
-    ctx.fillStyle = '#F7F5F0';
+    // Latar kertas bersih
+    ctx.fillStyle = '#F8F9FB';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Header Hijau Hutan
-    ctx.fillStyle = '#0A2519';
+    // Header Biru Nusantara (Deep Navy)
+    ctx.fillStyle = '#0F2744';
     ctx.fillRect(0, 0, canvas.width, 240);
 
     // Aksen garis Emas/Ochre
-    ctx.fillStyle = '#B47B2B';
+    ctx.fillStyle = '#C2842D';
     ctx.fillRect(0, 240, canvas.width, 10);
 
     ctx.fillStyle = '#FFFFFF';
@@ -107,7 +107,7 @@ export function QrCodePosterCard() {
     ctx.font = 'bold 48px Georgia, serif';
     ctx.fillText('SIDESA KARANGRESIK', canvas.width / 2, 115);
 
-    ctx.fillStyle = '#DCE9E1';
+    ctx.fillStyle = '#DCE8F7';
     ctx.font = '500 24px sans-serif';
     ctx.fillText(
       'Portal Resmi Pemerintah Desa Karangresik',
@@ -138,7 +138,7 @@ export function QrCodePosterCard() {
     });
     ctx.drawImage(qrImg, 210, 440, 480, 480);
 
-    ctx.fillStyle = '#14452F';
+    ctx.fillStyle = '#1D4E89';
     ctx.font = 'bold 24px monospace';
     ctx.fillText(fullUrl, canvas.width / 2, 1020);
 
