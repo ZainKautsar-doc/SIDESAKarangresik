@@ -135,6 +135,51 @@ const QUICK_SEARCH_CHIPS = [
   { label: 'Kantor Desa', query: 'kantor' },
 ];
 
+function getOfficeStatus(): {
+  isOpen: boolean;
+  label: string;
+  note: string;
+} {
+  try {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(now);
+
+    const weekday = parts.find((p) => p.type === 'weekday')?.value ?? 'Mon';
+    const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+    const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+    const totalMinutes = hour * 60 + minute;
+
+    const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday);
+    const isWorkingHours = totalMinutes >= 8 * 60 && totalMinutes < 15 * 60;
+
+    if (isWeekday && isWorkingHours) {
+      return {
+        isOpen: true,
+        label: 'Loket Buka',
+        note: 'Melayani hingga pukul 15.00 WIB',
+      };
+    }
+
+    return {
+      isOpen: false,
+      label: 'Loket Tutup',
+      note: 'Buka hari kerja (Sen–Jum) pukul 08.00 WIB',
+    };
+  } catch {
+    return {
+      isOpen: true,
+      label: 'Pelayanan Desa',
+      note: 'Senin – Jumat, 08.00 – 15.00 WIB',
+    };
+  }
+}
+
 export function HomePage() {
   usePageMeta(
     'Beranda',
@@ -328,7 +373,7 @@ export function HomePage() {
       })),
   ];
 
-  const kepalaDesa = perangkatList[0] ?? null;
+  const officeStatus = useMemo(() => getOfficeStatus(), []);
   const featuredNews = beritaList[0] ?? null;
   const sideNews = beritaList.slice(1, 3);
   const bottomNews = beritaList.slice(3, 6);
@@ -521,9 +566,9 @@ export function HomePage() {
         />
 
         <div className="relative w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-7 sm:gap-9 lg:grid-cols-12 lg:gap-10">
-            {/* Left Copy (Di bawah foto pada mobile, di kiri pada desktop) */}
-            <div className="order-2 animate-fade-up text-center lg:order-1 lg:col-span-7 lg:text-left">
+          <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12">
+            {/* Left Copy */}
+            <div className="animate-fade-up lg:col-span-7">
               <p className="text-sm font-medium text-forest-200/90">
                 Selamat Datang di
               </p>
@@ -534,14 +579,14 @@ export function HomePage() {
                 </span>
               </h1>
 
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-forest-100/80 sm:mt-5 sm:text-base lg:mx-0">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-forest-100/85 sm:mt-5 sm:text-base">
                 Dengan dukungan layanan digital, Pemerintah{' '}
                 {identitas?.nama_desa || 'Desa Karangresik'} menghadirkan akses
                 informasi administrasi, transparansi keuangan, peta wilayah, dan
                 direktori UMKM yang cepat serta terbuka bagi seluruh warga.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7 lg:justify-start">
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
                 <Link
                   to="/layanan"
                   className="inline-flex items-center gap-2 rounded-full bg-ochre-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-ochre-700"
@@ -559,21 +604,13 @@ export function HomePage() {
               </div>
 
               {/* Micro-Stats Bar */}
-              <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-4 border-t border-white/15 pt-5 sm:gap-x-8 lg:mt-10 lg:justify-start lg:pt-6">
+              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-5 lg:mt-10 lg:pt-6">
                 <div>
                   <p className="font-mono text-sm font-semibold text-white">
                     {loading ? '—' : `${layananList.length} Layanan Surat`}
                   </p>
-                  <p className="text-xs text-forest-200/70">
+                  <p className="text-xs text-forest-200/75">
                     Syarat &amp; alur transparan
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-sm font-semibold text-white">
-                    {identitas?.jam_kerja || 'Sen–Jum 08.00 – 15.00 WIB'}
-                  </p>
-                  <p className="text-xs text-forest-200/70">
-                    Jam operasional Kantor Desa
                   </p>
                 </div>
                 <div>
@@ -582,61 +619,118 @@ export function HomePage() {
                       ? '—'
                       : `${formatNumber(demografi.total_penduduk)} Jiwa`}
                   </p>
-                  <p className="text-xs text-forest-200/70">
-                    Penduduk terdaftar ({demografi?.tahun || '2026'})
+                  <p className="text-xs text-forest-200/75">
+                    Penduduk terdaftar ({demografi?.tahun || '2025'})
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-sm font-semibold text-white">
+                    {loading ? '—' : `${umkmList.length} UMKM Warga`}
+                  </p>
+                  <p className="text-xs text-forest-200/75">
+                    Direktori usaha lokal
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Spotlight Kepala Desa (Di atas pada mobile, di kanan pada desktop) */}
+            {/* Right: Kartu Info Layanan Kantor Desa */}
             <div
-              className="order-1 animate-fade-up flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
+              className="animate-fade-up lg:col-span-5"
               style={{ animationDelay: '120ms' }}
             >
-              <div className="relative flex flex-col items-center">
-                {/* Decorative Halo */}
+              <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/20 bg-forest-900/65 p-5 shadow-[0_24px_50px_-14px_rgba(6,18,34,0.6)] backdrop-blur-md sm:p-6 lg:ml-auto lg:mr-0">
                 <div
                   aria-hidden="true"
-                  className="absolute -right-4 top-6 h-40 w-40 rounded-full bg-forest-600/35 blur-2xl sm:h-52 sm:w-52"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute -left-4 bottom-8 h-28 w-28 rounded-full bg-ochre-600/20 blur-xl sm:h-36 sm:w-36"
+                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-ochre-600/20 blur-2xl"
                 />
 
-                <div className="relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border-4 border-white/20 bg-forest-800/80 shadow-2xl sm:h-60 sm:w-60 lg:h-72 lg:w-72">
-                  {kepalaDesa?.foto_url ? (
-                    <img
-                      src={kepalaDesa.foto_url}
-                      alt={kepalaDesa.nama}
-                      className="h-full w-full object-cover"
+                {/* Header Kartu + Status Loket Otomatis */}
+                <div className="relative flex items-start justify-between gap-3 border-b border-white/15 pb-4">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <VillageLogo
+                      logoUrl={identitas?.logo_url || undefined}
+                      className="h-10 w-10 shrink-0 drop-shadow-md"
                     />
-                  ) : (
-                    <div className="flex flex-col items-center justify-center p-6 text-center">
-                      <VillageLogo
-                        logoUrl={identitas?.logo_url || undefined}
-                        className="h-20 w-20 drop-shadow-lg sm:h-24 sm:w-24"
-                      />
-                      <span className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-ochre-100">
-                        Pemerintah Desa
-                      </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ochre-100">
+                        Pelayanan Publik
+                      </p>
+                      <h2 className="truncate font-serif text-base font-semibold text-white sm:text-lg">
+                        Kantor Desa Karangresik
+                      </h2>
                     </div>
-                  )}
+                  </div>
+
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                      officeStatus.isOpen
+                        ? 'border-emerald-400/35 bg-emerald-400/15 text-emerald-200'
+                        : 'border-ochre-100/25 bg-ochre-600/25 text-ochre-100'
+                    }`}
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        officeStatus.isOpen
+                          ? 'animate-pulse bg-emerald-300'
+                          : 'bg-ochre-100'
+                      }`}
+                    />
+                    {officeStatus.label}
+                  </span>
                 </div>
 
-                {/* Floating Nameplate Pill */}
-                <div className="relative -mt-5 min-w-[220px] rounded-2xl border border-ochre-600/25 bg-paper/95 px-5 py-2.5 text-center shadow-[0_16px_36px_-10px_rgba(10,37,25,0.5)] ring-1 ring-white/60 backdrop-blur-md sm:-mt-6 sm:min-w-[260px] sm:px-7 sm:py-3">
-                  <p className="font-serif text-base font-semibold leading-snug tracking-tight text-forest-900 sm:text-lg">
-                    {kepalaDesa?.nama || 'Pemerintah Desa Karangresik'}
-                  </p>
-                  <div
-                    aria-hidden="true"
-                    className="mx-auto my-1.5 h-px w-10 bg-gradient-to-r from-transparent via-ochre-600/60 to-transparent"
-                  />
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ochre-700 sm:text-xs">
-                    {kepalaDesa?.jabatan || 'Kepala Desa Karangresik'}
-                  </p>
+                {/* Detail Jam & Alamat */}
+                <div className="relative mt-4 space-y-3 text-xs sm:text-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-ochre-100">
+                      <Clock className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-forest-200/75">
+                        Jam Pelayanan
+                      </p>
+                      <p className="mt-0.5 font-medium text-white">
+                        {identitas?.jam_kerja || 'Senin - Jumat, 08.00 - 15.00 WIB'}
+                      </p>
+                      <p className="mt-0.5 text-xs text-forest-200/75">
+                        {officeStatus.note}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-ochre-100">
+                      <MapPin className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-forest-200/75">
+                        Alamat Kantor
+                      </p>
+                      <p className="mt-0.5 leading-snug text-forest-100/90">
+                        {identitas?.alamat ||
+                          'Jl. Raya Jamanis, Desa Karangresik, Kec. Jamanis, Kab. Tasikmalaya 46175'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Pintasan Cepat Darurat & Peta */}
+                <div className="relative mt-5 grid grid-cols-2 gap-2.5 border-t border-white/15 pt-4">
+                  <Link
+                    to="/kontak"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-xs font-semibold text-forest-900 shadow-sm transition-colors hover:bg-forest-50"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-ochre-700" />
+                    Kontak Darurat
+                  </Link>
+                  <Link
+                    to="/peta"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-ochre-100" />
+                    Peta &amp; Rute
+                  </Link>
                 </div>
               </div>
             </div>
