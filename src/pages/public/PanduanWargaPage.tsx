@@ -5,11 +5,11 @@ import {
   BookOpen,
   Building2,
   ChevronDown,
+  Download,
   FileText,
   Home,
   MapPin,
   Newspaper,
-  Printer,
   Search,
   Smartphone,
   Store,
@@ -168,14 +168,14 @@ export function PanduanWargaPage() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => window.print()}
+          <a
+            href="/docs/GUIDEBOOK_SIDESA_KARANGRESIK.pdf"
+            download="Guidebook-SIDESA-Karangresik.pdf"
             className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-forest-700 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-forest-800 sm:w-auto print:hidden"
           >
-            <Printer className="h-4 w-4" />
-            Cetak / Simpan PDF
-          </button>
+            <Download className="h-4 w-4" />
+            Unduh Guidebook (PDF)
+          </a>
         </div>
 
         {/* Pencarian */}

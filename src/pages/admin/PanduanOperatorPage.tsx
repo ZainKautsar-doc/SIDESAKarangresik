@@ -6,11 +6,11 @@ import {
   Building2,
   Calendar,
   ChevronDown,
+  Download,
   FileText,
   HelpCircle,
   MapPin,
   Newspaper,
-  Printer,
   QrCode,
   Search,
   ShieldCheck,
@@ -187,14 +187,14 @@ export function PanduanOperatorPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => window.print()}
+        <a
+          href="/docs/GUIDEBOOK_SIDESA_KARANGRESIK.pdf"
+          download="Guidebook-SIDESA-Karangresik.pdf"
           className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-paper-line bg-white px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-paper sm:w-auto print:hidden"
         >
-          <Printer className="h-4 w-4 text-forest-700" />
-          Cetak Panduan
-        </button>
+          <Download className="h-4 w-4 text-forest-700" />
+          Unduh Guidebook (PDF)
+        </a>
       </div>
 
       {/* Pencarian Panduan */}
