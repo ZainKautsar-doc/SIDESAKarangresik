@@ -16,6 +16,10 @@ import {
   ShieldCheck,
   Store,
 } from 'lucide-react';
+import {
+  GuideMockup,
+  type GuideMockupId,
+} from '../../components/guide/GuideMockups';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 interface GuideSection {
@@ -23,6 +27,7 @@ interface GuideSection {
   title: string;
   summary: string;
   icon: typeof BookOpen;
+  mockupId?: GuideMockupId;
   moduleLink?: { label: string; to: string };
   steps: string[];
   tip?: string;
@@ -34,6 +39,7 @@ const GUIDE_SECTIONS: GuideSection[] = [
     title: '1. Keamanan Akun & Sesi Masuk',
     summary: 'Aturan dasar masuk, keluar, dan mengganti kata sandi operator desa.',
     icon: ShieldCheck,
+    mockupId: 'admin-login',
     moduleLink: { label: 'Buka Pengaturan Akun', to: '/admin/pengaturan' },
     steps: [
       'Akses halaman login melalui tautan "Portal Perangkat Desa" di bagian paling bawah (footer) website, atau langsung buka alamat /login.',
@@ -48,6 +54,7 @@ const GUIDE_SECTIONS: GuideSection[] = [
     title: '2. Cara Mengambil Koordinat dari Google Maps',
     summary: 'Panduan cepat agar titik Fasilitas Umum dan UMKM muncul akurat di Peta Desa.',
     icon: MapPin,
+    mockupId: 'admin-koordinat',
     moduleLink: { label: 'Buka Peta & Fasum', to: '/admin/peta' },
     steps: [
       'Buka Google Maps di laptop atau HP, lalu cari lokasi yang ingin ditandai (misal: Kantor Desa, Masjid, Sekolah, atau Warung UMKM).',
@@ -63,6 +70,7 @@ const GUIDE_SECTIONS: GuideSection[] = [
     title: '3. Mengelola Direktori UMKM Warga',
     summary: 'Tambah katalog usaha warga, foto produk, nomor WhatsApp, dan lokasi peta.',
     icon: Store,
+    mockupId: 'admin-umkm',
     moduleLink: { label: 'Buka Direktori UMKM', to: '/admin/umkm' },
     steps: [
       'Buka menu Direktori UMKM → klik tombol "Tambah UMKM".',
@@ -78,6 +86,7 @@ const GUIDE_SECTIONS: GuideSection[] = [
     title: '4. Menulis Berita, Multi-Foto & Status Draft / Publish',
     summary: 'Editor artikel profesional, sisip foto di tengah paragraf, galeri dokumentasi, dan publikasi.',
     icon: Newspaper,
+    mockupId: 'admin-berita',
     moduleLink: { label: 'Buka Berita & Kegiatan', to: '/admin/berita' },
     steps: [
       'Buka menu Berita & Kegiatan → klik "Tulis Berita". Ketik Judul Berita dan kolom Slug URL akan terisi otomatis.',
@@ -106,6 +115,7 @@ const GUIDE_SECTIONS: GuideSection[] = [
     title: '6. Memperbarui Profil Desa, Foto Hero Beranda, Perangkat & APBDes',
     summary: 'Mengatur foto latar beranda (slider HD), logo resmi, struktur aparatur, demografi, dan rincian anggaran.',
     icon: Building2,
+    mockupId: 'admin-profil',
     moduleLink: { label: 'Buka Profil & APBDes', to: '/admin/profil-desa' },
     steps: [
       'Foto Hero Beranda (/admin/profil-desa → tab Identitas & Logo): unggah 1 atau lebih foto lanskap desa (kualitas HD, otomatis dikompres jernih). Jika lebih dari 1 foto, beranda otomatis bergeser tiap 12 detik dan dapat digeser manual (tombol minimalis / usap jari di HP). Jika kosong, beranda memakai latar hijau solid resmi desa.',
@@ -121,10 +131,11 @@ const GUIDE_SECTIONS: GuideSection[] = [
     title: '7. Cetak Poster QR Code & Export Rekap Excel (CSV)',
     summary: 'Media promosi portal desa untuk Kantor Desa dan laporan bulanan.',
     icon: QrCode,
+    mockupId: 'admin-qrcode',
     moduleLink: { label: 'Buka Dashboard Admin', to: '/admin/dashboard' },
     steps: [
       'Di bagian bawah Dashboard Admin, tersedia fitur "QR Code Portal Desa (Siap Cetak)".',
-      'Pastikan kolom Domain Website sudah sesuai alamat resmi website (misal https://sidesa-karangresik.vercel.app), lalu pilih halaman tujuan (Beranda, UMKM, Layanan, atau Peta).',
+      'Pastikan kolom Domain Website sudah sesuai alamat resmi website (misal https://desakarangresik.web.id), lalu pilih halaman tujuan (Beranda, UMKM, Layanan, atau Peta).',
       'Klik "Unduh Poster Siap Cetak" untuk mendapatkan gambar poster PNG siap cetak dan ditempel di mading Kantor Desa atau warung UMKM.',
       'Di halaman UMKM, Peta Fasum, Agenda, Layanan Surat, Kontak, dan Perangkat Desa tersedia tombol "Export CSV" untuk mengunduh rekap data yang langsung rapi dibuka di Microsoft Excel.',
     ],
@@ -214,7 +225,7 @@ export function PanduanOperatorPage() {
             return (
               <div
                 key={section.id}
-                className="overflow-hidden rounded-2xl border border-paper-line bg-white"
+                className="break-inside-avoid overflow-hidden rounded-2xl border border-paper-line bg-white"
               >
                 <button
                   type="button"
@@ -242,12 +253,13 @@ export function PanduanOperatorPage() {
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] print:!grid-rows-[1fr] print:!opacity-100 ${
                     isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="border-t border-paper-line bg-paper/40 px-4 pb-5 pt-4 sm:px-5 sm:pb-6">
+                    <div className="space-y-4 border-t border-paper-line bg-paper/40 px-4 pb-5 pt-4 sm:px-5 sm:pb-6">
+                      {section.mockupId && <GuideMockup id={section.mockupId} />}
                       <ol className="space-y-2.5 text-sm text-ink">
                         {section.steps.map((step, idx) => (
                           <li key={idx} className="flex items-start gap-3">

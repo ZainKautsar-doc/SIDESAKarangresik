@@ -31,7 +31,7 @@ export function QrCodePosterCard() {
   const [baseUrl, setBaseUrl] = useState(() =>
     typeof window !== 'undefined'
       ? window.location.origin
-      : 'https://sidesa-karangresik.vercel.app'
+      : 'https://desakarangresik.web.id'
   );
   const [selectedPresetIdx, setSelectedPresetIdx] = useState(0);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
@@ -181,7 +181,7 @@ export function QrCodePosterCard() {
               type="url"
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
-              placeholder="https://sidesa-karangresik.vercel.app"
+              placeholder="https://desakarangresik.web.id"
               className="w-full rounded-xl border border-paper-line bg-paper/40 px-3 py-2 text-sm text-ink focus:border-forest-700 focus:bg-white focus:outline-none"
             />
           </div>

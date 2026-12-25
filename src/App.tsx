@@ -37,6 +37,11 @@ const GaleriPage = lazy(() =>
 const KontakPage = lazy(() =>
   import('./pages/public/KontakPage').then((m) => ({ default: m.KontakPage }))
 );
+const PanduanWargaPage = lazy(() =>
+  import('./pages/public/PanduanWargaPage').then((m) => ({
+    default: m.PanduanWargaPage,
+  }))
+);
 const NotFoundPage = lazy(() =>
   import('./pages/public/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
@@ -111,7 +116,7 @@ const SettingsPage = lazy(() =>
 function PageLoader() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
-      <Loader2 className="h-7 w-7 animate-spin text-emerald-700" />
+      <Loader2 className="h-7 w-7 animate-spin text-forest-700" />
     </div>
   );
 }
@@ -134,6 +139,7 @@ export default function App() {
               <Route path="/agenda" element={<AgendaPage />} />
               <Route path="/galeri" element={<GaleriPage />} />
               <Route path="/kontak" element={<KontakPage />} />
+              <Route path="/panduan" element={<PanduanWargaPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
 

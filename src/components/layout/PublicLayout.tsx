@@ -415,6 +415,14 @@ export function PublicLayout() {
                     Peta Spasial Desa
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to="/panduan"
+                    className="text-ochre-100 transition-colors hover:text-white"
+                  >
+                    Panduan Warga (Guidebook)
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
