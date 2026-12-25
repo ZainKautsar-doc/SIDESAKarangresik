@@ -251,8 +251,7 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Karangresik Krajan',
     lat: -7.17582,
     lng: 108.16312,
-    foto_url:
-      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+    foto_url: null,
     created_at: '2026-01-10T00:00:00Z',
   },
   {
@@ -270,8 +269,7 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Sukamaju',
     lat: -7.17745,
     lng: 108.16525,
-    foto_url:
-      'https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&w=800&q=80',
+    foto_url: null,
     created_at: '2026-01-11T00:00:00Z',
   },
   {
@@ -289,8 +287,7 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Sindangsari',
     lat: -7.17465,
     lng: 108.16612,
-    foto_url:
-      'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
+    foto_url: null,
     created_at: '2026-01-12T00:00:00Z',
   },
   {
@@ -308,8 +305,7 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Mekarwangi',
     lat: -7.17821,
     lng: 108.16195,
-    foto_url:
-      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
+    foto_url: null,
     created_at: '2026-01-13T00:00:00Z',
   },
   {
@@ -327,8 +323,7 @@ export const FALLBACK_UMKM: Umkm[] = [
     dusun: 'Dusun Karangresik Krajan',
     lat: -7.17695,
     lng: 108.16445,
-    foto_url:
-      'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80',
+    foto_url: null,
     created_at: '2026-01-14T00:00:00Z',
   },
 ];
@@ -481,8 +476,7 @@ export const FALLBACK_BERITA: Berita[] = [
     kategori: 'Pengumuman',
     konten:
       'Pemerintah Desa Karangresik secara resmi meluncurkan Sistem Informasi Digital Desa (SIDESA KARANGRESIK) sebagai upaya modernisasi pelayanan publik dan transparansi informasi desa.\n\nMelalui portal ini, warga dapat memeriksa persyaratan pembuatan surat administrasi sebelum datang ke Kantor Desa, melihat peta interaktif fasilitas umum, memantau ringkasan APBDes, serta mempromosikan produk UMKM lokal yang terhubung langsung ke WhatsApp pelaku usaha.\n\nKepala Desa Karangresik berharap kehadiran SIDESA dapat mempercepat arus informasi antara pemerintah desa dan masyarakat serta membuka peluang pasar lebih luas bagi para pelaku usaha mikro di seluruh dusun.',
-    gambar_url:
-      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80',
+    gambar_url: null,
     is_published: true,
     created_at: '2026-12-13T08:00:00Z',
   },
@@ -494,8 +488,7 @@ export const FALLBACK_BERITA: Berita[] = [
     kategori: 'Kegiatan',
     konten:
       'Ratusan warga Dusun Sukamaju bersama perangkat desa dan karang taruna melaksanakan kegiatan Jumat Bersih dengan fokus pembersihan saluran irigasi pertanian serta pemangkasan ranting pohon di sepanjang jalan desa.\n\nKegiatan ini bertujuan menjaga kelancaran aliran air menuju area persawahan warga sekaligus mengantisipasi genangan air saat curah hujan meningkat.\n\nAntusiasme warga terlihat sejak pukul 07.00 WIB. Setelah kegiatan selesai, warga berkumpul di balai dusun untuk ramah tamah dan membahas jadwal ronda malam bulanan.',
-    gambar_url:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80',
+    gambar_url: null,
     is_published: true,
     created_at: '2026-12-09T09:30:00Z',
   },
@@ -507,8 +500,7 @@ export const FALLBACK_BERITA: Berita[] = [
     kategori: 'Ekonomi',
     konten:
       'Sebanyak 35 pelaku UMKM dari empat dusun di Desa Karangresik mengikuti pelatihan pemasaran digital dan teknik pengambilan foto produk menggunakan ponsel pintar yang digelar di Aula Kantor Desa.\n\nPara peserta dibimbing cara membuat katalog produk yang menarik, menentukan harga jual yang kompetitif, serta memanfaatkan fitur katalog UMKM di website SIDESA KARANGRESIK untuk menerima pesanan langsung melalui WhatsApp.\n\nKe depan, pemerintah desa berkomitmen melakukan pendampingan berkala termasuk pengurusan Nomor Induk Berusaha (NIB) dan sertifikasi halal bagi produk kuliner lokal.',
-    gambar_url:
-      'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80',
+    gambar_url: null,
     is_published: true,
     created_at: '2026-12-03T10:15:00Z',
   },
@@ -567,8 +559,7 @@ export const FALLBACK_GALERI: GaleriItem[] = [
     judul: 'Hamparan Persawahan & Alam Asri Desa Karangresik',
     kategori: 'Potensi Desa',
     keterangan: 'Pemandangan area pertanian produktif warga di wilayah utara desa.',
-    foto_url:
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+    foto_url: '/images/desa/no-image.svg',
     tanggal: '2026-12-01',
     created_at: '2026-12-01T00:00:00Z',
   },
@@ -577,8 +568,7 @@ export const FALLBACK_GALERI: GaleriItem[] = [
     judul: 'Musyawarah & Rembug Warga di Balai Desa',
     kategori: 'Kegiatan',
     keterangan: 'Pertemuan perangkat desa bersama perwakilan tokoh masyarakat 4 dusun.',
-    foto_url:
-      'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80',
+    foto_url: '/images/desa/no-image.svg',
     tanggal: '2026-12-05',
     created_at: '2026-12-05T00:00:00Z',
   },
@@ -587,8 +577,7 @@ export const FALLBACK_GALERI: GaleriItem[] = [
     judul: 'Perbaikan Infrastruktur Jalan & Drainase Dusun',
     kategori: 'Pembangunan',
     keterangan: 'Peningkatan akses jalan lingkungan untuk mendukung mobilitas warga.',
-    foto_url:
-      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80',
+    foto_url: '/images/desa/no-image.svg',
     tanggal: '2026-12-08',
     created_at: '2026-12-08T00:00:00Z',
   },
@@ -597,8 +586,7 @@ export const FALLBACK_GALERI: GaleriItem[] = [
     judul: 'Bazar Produk Olahan & Hasil Bumi UMKM Karangresik',
     kategori: 'UMKM',
     keterangan: 'Pameran produk unggulan kuliner dan kerajinan warga desa.',
-    foto_url:
-      'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80',
+    foto_url: '/images/desa/no-image.svg',
     tanggal: '2026-12-12',
     created_at: '2026-12-12T00:00:00Z',
   },

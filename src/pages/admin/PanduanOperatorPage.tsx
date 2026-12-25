@@ -120,7 +120,7 @@ const GUIDE_SECTIONS: GuideSection[] = [
     steps: [
       'Foto Hero Beranda (/admin/profil-desa → tab Identitas & Logo): unggah 1 atau lebih foto lanskap desa (kualitas HD, otomatis dikompres jernih). Jika lebih dari 1 foto, beranda otomatis bergeser tiap 12 detik dan dapat digeser manual (tombol minimalis / usap jari di HP). Jika kosong, beranda memakai latar hijau solid resmi desa.',
       'Identitas & Logo (/admin/profil-desa → tab Identitas & Logo): unggah Logo Resmi Desa, perbarui alamat, jam pelayanan, telepon, dan email kantor desa.',
-      'Perangkat Desa (/admin/perangkat): tambahkan nama, jabatan, foto, dan Urutan Tampil. Perangkat dengan Urutan #1 (Kepala Desa) otomatis tampil di Spotlight Hero Beranda (di atas pada HP, di kanan pada laptop).',
+      'Perangkat Desa (/admin/perangkat): tambahkan nama, jabatan, foto, dan Urutan Tampil. Perangkat dengan Urutan #1 (Kepala Desa) otomatis tampil paling awal di bagian Struktur Perangkat Desa Beranda & Profil.',
       'Sejarah & Visi-Misi: perbarui riwayat desa, visi, poin misi (bisa tambah/hapus poin), serta batas wilayah.',
       'Demografi & Rincian APBDes: masukkan angka penduduk, KK, sebaran dusun, serta total Pendapatan, Belanja, Pembiayaan, gambar infografis, Rincian Sumber Pendapatan, dan Rincian Penggunaan Belanja per Bidang (lengkap dengan daftar program kerjanya).',
     ],

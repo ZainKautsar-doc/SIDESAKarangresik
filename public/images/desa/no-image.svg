@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#EEF2F7"/>
+  <rect x="24" y="24" width="752" height="452" rx="18" fill="#F8F9FB" stroke="#DCE3EC" stroke-width="2" stroke-dasharray="8 8"/>
+  <g transform="translate(340, 175)">
+    <rect x="0" y="0" width="120" height="92" rx="16" fill="#DCE8F7" stroke="#B9D2EE" stroke-width="2.5"/>
+    <circle cx="36" cy="32" r="10" fill="#1D4E89" opacity="0.45"/>
+    <path d="M12 76 L46 46 L72 68 L90 54 L108 76 Z" fill="#1D4E89" opacity="0.35"/>
+  </g>
+  <text x="400" y="308" text-anchor="middle" fill="#4B596B" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">
+    Foto Dokumentasi Belum Tersedia
+  </text>
+  <text x="400" y="334" text-anchor="middle" fill="#718096" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+    Desa Karangresik • Kec. Jamanis, Kab. Tasikmalaya
+  </text>
+</svg>

@@ -130,7 +130,7 @@ export function GuideMockup({ id }: { id: GuideMockupId }) {
           url="desakarangresik.web.id"
           legend={[
             { num: 1, label: 'Menu navigasi utama' },
-            { num: 2, label: 'Hero & Spotlight Kepala Desa' },
+            { num: 2, label: 'Hero & Kartu Status Loket Kantor Desa' },
             { num: 3, label: 'Kolom pencarian lintas fitur' },
             { num: 4, label: '6 pintasan layanan cepat' },
           ]}
@@ -152,13 +152,14 @@ export function GuideMockup({ id }: { id: GuideMockupId }) {
           <rect x="36" y="110" width="210" height="7" rx="3" fill="#DCE8F7" opacity="0.55" />
           <rect x="36" y="130" width="115" height="24" rx="12" fill="#C2842D" />
           <rect x="160" y="130" width="75" height="24" rx="12" fill="#FFFFFF" opacity="0.18" />
-          {/* Right Kades Circle */}
-          <circle cx="505" cy="88" r="44" fill="#1D4E89" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="3" />
-          <circle cx="505" cy="78" r="14" fill="#DCE8F7" opacity="0.65" />
-          <path d="M482 114 C486 98, 524 98, 528 114" fill="#DCE8F7" opacity="0.65" />
-          <rect x="448" y="124" width="114" height="28" rx="8" fill="#F8F9FB" />
-          <rect x="464" y="132" width="82" height="6" rx="2" fill="#0F2744" />
-          <rect x="478" y="142" width="54" height="4" rx="2" fill="#C2842D" />
+          {/* Right Office Service Status Card */}
+          <rect x="424" y="48" width="154" height="106" rx="12" fill="#153A66" stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="1.5" />
+          <rect x="436" y="60" width="76" height="8" rx="3" fill="#FFFFFF" />
+          <rect x="524" y="58" width="42" height="13" rx="6.5" fill="#10B981" opacity="0.35" />
+          <rect x="436" y="80" width="128" height="6" rx="2" fill="#DCE8F7" opacity="0.7" />
+          <rect x="436" y="94" width="112" height="6" rx="2" fill="#DCE8F7" opacity="0.55" />
+          <rect x="436" y="118" width="60" height="22" rx="6" fill="#FFFFFF" />
+          <rect x="504" y="118" width="60" height="22" rx="6" fill="#FFFFFF" opacity="0.2" />
           {/* Global Search Bar */}
           <rect x="95" y="192" width="450" height="34" rx="17" fill="#FFFFFF" stroke="#DCE3EC" strokeWidth="2" />
           <circle cx="116" cy="209" r="6" fill="none" stroke="#1D4E89" strokeWidth="2" />
@@ -174,7 +175,7 @@ export function GuideMockup({ id }: { id: GuideMockupId }) {
           ))}
           {/* Callouts */}
           <Callout cx={365} cy={52} num={1} tx={365} ty={24} />
-          <Callout cx={596} cy={78} num={2} tx={550} ty={86} />
+          <Callout cx={604} cy={88} num={2} tx={578} ty={88} />
           <Callout cx={56} cy={209} num={3} tx={95} ty={209} />
           <Callout cx={604} cy={267} num={4} tx={586} ty={267} />
         </MockupFrame>

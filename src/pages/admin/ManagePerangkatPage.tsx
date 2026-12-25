@@ -257,7 +257,7 @@ export function ManagePerangkatPage() {
       <AdminModal
         open={modalOpen}
         title={editingId ? 'Edit Perangkat Desa' : 'Tambah Perangkat Desa'}
-        subtitle="Perangkat urutan #1 otomatis tampil di Spotlight Kepala Desa Beranda."
+        subtitle="Perangkat urutan #1 otomatis tampil paling awal di Struktur Perangkat Desa."
         onClose={() => setModalOpen(false)}
         onSubmit={handleSubmit}
         submitLabel={editingId ? 'Simpan Perubahan' : 'Simpan'}
