@@ -13,7 +13,6 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 import { fetchPublicUmkm } from '../../lib/publicData';
 import type { Umkm } from '../../types/database';
 import { buildWhatsAppOrderUrl } from '../../utils/formatWhatsApp';
-import { buildGoogleMapsUrl } from '../../utils/parseCoordinates';
 
 const KATEGORI_OPTIONS = ['Semua', 'Kuliner', 'Kelontong', 'Jasa', 'Kerajinan'];
 
@@ -216,22 +215,11 @@ export function UmkmPage() {
                     href={buildWhatsAppOrderUrl(item.no_wa, item.nama_usaha)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-green-700 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-green-700 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Pesan via WhatsApp
                   </a>
-                  {item.lat !== null && item.lng !== null && (
-                    <a
-                      href={buildGoogleMapsUrl(item.lat, item.lng)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1 rounded-xl border border-paper-line bg-paper px-3 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-paper-warm"
-                    >
-                      <MapPin className="h-3.5 w-3.5 text-forest-700" />
-                      Rute Maps
-                    </a>
-                  )}
                 </div>
               </div>
             </article>
