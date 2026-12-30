@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -18,6 +19,7 @@ import {
   Store,
   User,
   X,
+  ZoomIn,
 } from 'lucide-react';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import {
@@ -43,6 +45,7 @@ export function BeritaDetailPage() {
   const [copied, setCopied] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
   usePageMeta(
     berita?.judul || 'Detail Berita',
@@ -92,6 +95,48 @@ export function BeritaDetailPage() {
     () => (Array.isArray(berita?.galeri_urls) ? berita.galeri_urls.filter(Boolean) : []),
     [berita]
   );
+
+  const allLightboxPhotos = useMemo(() => {
+    const list: string[] = [];
+    if (berita?.gambar_url) list.push(berita.gambar_url);
+    for (const url of galleryPhotos) {
+      if (!list.includes(url)) list.push(url);
+    }
+    return list;
+  }, [berita?.gambar_url, galleryPhotos]);
+
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setLightboxIdx(null);
+      } else if (e.key === 'ArrowRight' && allLightboxPhotos.length > 1) {
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev + 1) % allLightboxPhotos.length
+        );
+      } else if (e.key === 'ArrowLeft' && allLightboxPhotos.length > 1) {
+        setLightboxIdx((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + allLightboxPhotos.length) % allLightboxPhotos.length
+        );
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxIdx, allLightboxPhotos.length]);
+
+  function openPhotoInLightbox(url: string) {
+    const idx = allLightboxPhotos.indexOf(url);
+    if (idx !== -1) setLightboxIdx(idx);
+  }
 
   useEffect(() => {
     if (lightboxIdx === null || galleryPhotos.length === 0) return;
@@ -338,16 +383,25 @@ export function BeritaDetailPage() {
               </div>
             </header>
 
-            {/* Featured Figure */}
+            {/* Featured Figure (Klik untuk perbesar penuh) */}
             {berita.gambar_url && (
               <figure className="my-7">
-                <div className="overflow-hidden rounded-2xl border border-paper-line bg-paper-warm">
+                <button
+                  type="button"
+                  onClick={() => openPhotoInLightbox(berita.gambar_url!)}
+                  className="group relative block w-full overflow-hidden rounded-2xl border border-paper-line bg-paper-warm text-left"
+                  aria-label="Perbesar foto sampul berita"
+                >
                   <img
                     src={berita.gambar_url}
                     alt={berita.judul}
-                    className="max-h-[440px] w-full object-cover"
+                    className="max-h-[460px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
                   />
-                </div>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-forest-900/75 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition-opacity group-hover:bg-forest-900/90">
+                    <ZoomIn className="h-3.5 w-3.5" />
+                    Lihat Penuh
+                  </span>
+                </button>
                 <figcaption className="mt-2.5 text-xs italic text-ink-subtle">
                   Dokumentasi: {berita.judul} — Pemerintah Desa Karangresik, Kec.
                   Jamanis.
@@ -374,8 +428,9 @@ export function BeritaDetailPage() {
                     <button
                       key={`${url}-${idx}`}
                       type="button"
-                      onClick={() => setLightboxIdx(idx)}
-                      className="group aspect-[4/3] overflow-hidden rounded-xl border border-paper-line bg-paper-warm"
+                      onClick={() => openPhotoInLightbox(url)}
+                      className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-paper-line bg-paper-warm"
+                      aria-label={`Perbesar foto dokumentasi ${idx + 1}`}
                     >
                       <img
                         src={url}
@@ -383,6 +438,9 @@ export function BeritaDetailPage() {
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
+                      <span className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white opacity-90 backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                        <ZoomIn className="h-3.5 w-3.5" />
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -614,69 +672,115 @@ export function BeritaDetailPage() {
         </div>
       </div>
 
-      {/* Lightbox Galeri Berita */}
-      {lightboxIdx !== null && galleryPhotos[lightboxIdx] && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-900/95 p-4"
-          onClick={() => setLightboxIdx(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxIdx(null)}
-            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
-            aria-label="Tutup pratinjau"
-          >
-            <X className="h-6 w-6" />
-          </button>
-
-          {galleryPhotos.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightboxIdx(
-                    (lightboxIdx - 1 + galleryPhotos.length) %
-                      galleryPhotos.length
-                  );
-                }}
-                className="absolute left-3 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 sm:left-6"
-                aria-label="Foto sebelumnya"
-              >
-                <ChevronLeft className="h-6 w-6" />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightboxIdx((lightboxIdx + 1) % galleryPhotos.length);
-                }}
-                className="absolute right-3 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 sm:right-6"
-                aria-label="Foto berikutnya"
-              >
-                <ChevronRight className="h-6 w-6" />
-              </button>
-            </>
-          )}
-
+      {/* Lightbox Fullscreen Responsif (Portal ke document.body agar selalu penuh 100dvh) */}
+      {lightboxIdx !== null &&
+        allLightboxPhotos[lightboxIdx] &&
+        createPortal(
           <div
-            className="animate-modal-in max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl bg-ink shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col bg-black/95 text-white backdrop-blur-sm"
+            onClick={() => setLightboxIdx(null)}
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (
+                touchStartXRef.current === null ||
+                allLightboxPhotos.length <= 1
+              )
+                return;
+              const delta = e.changedTouches[0].clientX - touchStartXRef.current;
+              touchStartXRef.current = null;
+              if (Math.abs(delta) < 45) return;
+              if (delta < 0) {
+                setLightboxIdx((lightboxIdx + 1) % allLightboxPhotos.length);
+              } else {
+                setLightboxIdx(
+                  (lightboxIdx - 1 + allLightboxPhotos.length) %
+                    allLightboxPhotos.length
+                );
+              }
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Pratinjau foto berita"
           >
-            <img
-              src={galleryPhotos[lightboxIdx]}
-              alt={`Dokumentasi ${berita.judul} ${lightboxIdx + 1}`}
-              className="max-h-[80vh] w-full bg-black object-contain"
-            />
-            <div className="flex items-center justify-between px-4 py-3 text-xs text-forest-100/85">
-              <span className="truncate">{berita.judul}</span>
-              <span className="shrink-0 font-mono">
-                {lightboxIdx + 1} / {galleryPhotos.length}
+            {/* Top Bar */}
+            <div
+              className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 sm:px-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-white/90">
+                {lightboxIdx + 1} / {allLightboxPhotos.length}
               </span>
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(null)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+                aria-label="Tutup pratinjau"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
-          </div>
-        </div>
-      )}
+
+            {/* Middle Full-Fit Image Stage */}
+            <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-1 sm:px-16">
+              {allLightboxPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIdx(
+                        (lightboxIdx - 1 + allLightboxPhotos.length) %
+                          allLightboxPhotos.length
+                      );
+                    }}
+                    className="absolute left-2 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-black/80 sm:left-5 sm:h-11 sm:w-11"
+                    aria-label="Foto sebelumnya"
+                  >
+                    <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIdx(
+                        (lightboxIdx + 1) % allLightboxPhotos.length
+                      );
+                    }}
+                    className="absolute right-2 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-black/80 sm:right-5 sm:h-11 sm:w-11"
+                    aria-label="Foto berikutnya"
+                  >
+                    <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </button>
+                </>
+              )}
+
+              <img
+                src={allLightboxPhotos[lightboxIdx]}
+                alt={`Dokumentasi ${berita.judul} ${lightboxIdx + 1}`}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-full max-w-full select-none rounded-lg object-contain shadow-2xl"
+              />
+            </div>
+
+            {/* Bottom Caption Bar */}
+            <div
+              className="shrink-0 px-4 py-3 text-center sm:px-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <p className="mx-auto max-w-3xl truncate text-xs text-white/80 sm:text-sm">
+                {berita.judul}
+              </p>
+              {allLightboxPhotos.length > 1 && (
+                <p className="mt-1 text-[11px] text-white/50 sm:hidden">
+                  Geser kiri/kanan untuk melihat foto lainnya
+                </p>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </>
   );
 }
