@@ -166,9 +166,37 @@ export function BeritaDetailPage() {
   }
 
   const readMinutes = estimateReadingMinutes(berita.konten);
+  const currentUrl =
+    typeof window !== 'undefined' ? window.location.href : '';
+  const shareText = `${berita.judul} — Desa Karangresik`;
   const waShareUrl = `https://wa.me/?text=${encodeURIComponent(
-    `${berita.judul}\n\nBaca selengkapnya di SIDESA Karangresik:\n${window.location.href}`
+    `${berita.judul}\n\nBaca selengkapnya di SIDESA Karangresik:\n${currentUrl}`
   )}`;
+  const fbShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+    currentUrl
+  )}`;
+  const xShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+    shareText
+  )}&url=${encodeURIComponent(currentUrl)}`;
+  const tgShareUrl = `https://t.me/share/url?url=${encodeURIComponent(
+    currentUrl
+  )}&text=${encodeURIComponent(shareText)}`;
+
+  const canNativeShare =
+    typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+  async function handleNativeShare() {
+    if (!canNativeShare || !berita) return;
+    try {
+      await navigator.share({
+        title: berita.judul,
+        text: shareText,
+        url: currentUrl,
+      });
+    } catch {
+      // Abaikan jika pengguna membatalkan dialog share
+    }
+  }
 
   return (
     <>
@@ -230,20 +258,69 @@ export function BeritaDetailPage() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <a
                     href={waShareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-green-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
+                    title="Bagikan ke WhatsApp"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-green-700 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
-                    WhatsApp
+                    <span className="hidden sm:inline">WhatsApp</span>
                   </a>
+                  <a
+                    href={fbShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Bagikan ke Facebook"
+                    aria-label="Bagikan ke Facebook"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#1877F2] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#166FE5]"
+                  >
+                    <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                    </svg>
+                    <span className="hidden sm:inline">Facebook</span>
+                  </a>
+                  <a
+                    href={xShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Bagikan ke X (Twitter)"
+                    aria-label="Bagikan ke X"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-neutral-800"
+                  >
+                    <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </a>
+                  <a
+                    href={tgShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Bagikan ke Telegram"
+                    aria-label="Bagikan ke Telegram"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#229ED9] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E8EC3]"
+                  >
+                    <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                    </svg>
+                  </a>
+                  {canNativeShare && (
+                    <button
+                      type="button"
+                      onClick={handleNativeShare}
+                      title="Bagikan ke aplikasi lain"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-paper-line bg-white px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-paper"
+                    >
+                      <Share2 className="h-3.5 w-3.5 text-forest-700" />
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-paper-line bg-paper/60 px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-paper-warm"
+                    title="Salin tautan berita"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-paper-line bg-paper/60 px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-paper-warm"
                   >
                     {copied ? (
                       <>
@@ -321,7 +398,7 @@ export function BeritaDetailPage() {
                 <ArrowLeft className="h-4 w-4" />
                 Kembali ke Indeks Berita
               </Link>
-              <div className="flex items-center gap-2 text-xs text-ink-subtle">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle">
                 <span>Bagikan kabar ini:</span>
                 <a
                   href={waShareUrl}
@@ -330,6 +407,33 @@ export function BeritaDetailPage() {
                   className="font-semibold text-green-700 hover:underline"
                 >
                   WhatsApp
+                </a>
+                <span>•</span>
+                <a
+                  href={fbShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#1877F2] hover:underline"
+                >
+                  Facebook
+                </a>
+                <span>•</span>
+                <a
+                  href={xShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-ink hover:underline"
+                >
+                  X
+                </a>
+                <span>•</span>
+                <a
+                  href={tgShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#229ED9] hover:underline"
+                >
+                  Telegram
                 </a>
                 <span>•</span>
                 <button
