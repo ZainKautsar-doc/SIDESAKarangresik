@@ -415,7 +415,7 @@ export function HomePage() {
       icon: FileText,
     },
     {
-      label: `APBDes ${apbdes?.tahun || '2026'}`,
+      label: `APBDes ${(apbdes?.tahun || '2026').slice(0, 4)}`,
       sub: 'Transparansi Dana',
       to: '/profil#apbdes',
       icon: Wallet,

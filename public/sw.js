@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sidesa-karangresik-v1';
+const CACHE_NAME = 'sidesa-karangresik-v2';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {

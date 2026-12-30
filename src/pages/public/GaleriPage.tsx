@@ -1,5 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Calendar, ChevronLeft, ChevronRight, ImageIcon, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  ImageIcon,
+  X,
+} from 'lucide-react';
 import { CardSkeleton } from '../../components/common/Skeleton';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { fetchPublicGaleri } from '../../lib/publicData';
@@ -18,6 +25,7 @@ export function GaleriPage() {
   const [items, setItems] = useState<GaleriItem[]>([]);
   const [selectedKategori, setSelectedKategori] = useState('Semua');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -38,21 +46,27 @@ export function GaleriPage() {
 
   useEffect(() => {
     if (lightboxIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     function handleKey(e: KeyboardEvent) {
       if (e.key === 'Escape') setLightboxIdx(null);
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight' && filtered.length > 1) {
         setLightboxIdx((prev) =>
           prev === null ? null : (prev + 1) % filtered.length
         );
       }
-      if (e.key === 'ArrowLeft') {
+      if (e.key === 'ArrowLeft' && filtered.length > 1) {
         setLightboxIdx((prev) =>
           prev === null ? null : (prev - 1 + filtered.length) % filtered.length
         );
       }
     }
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
   }, [lightboxIdx, filtered.length]);
 
   const activePhoto = lightboxIdx !== null ? filtered[lightboxIdx] : null;
@@ -147,82 +161,118 @@ export function GaleriPage() {
         </div>
       )}
 
-      {/* Lightbox Modal */}
-      {activePhoto && lightboxIdx !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-900/95 p-4"
-          onClick={() => setLightboxIdx(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxIdx(null)}
-            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
-            aria-label="Tutup lightbox"
-          >
-            <X className="h-6 w-6" />
-          </button>
-
-          {filtered.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightboxIdx(
-                    (lightboxIdx - 1 + filtered.length) % filtered.length
-                  );
-                }}
-                className="absolute left-3 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 sm:left-6"
-                aria-label="Foto sebelumnya"
-              >
-                <ChevronLeft className="h-6 w-6" />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightboxIdx((lightboxIdx + 1) % filtered.length);
-                }}
-                className="absolute right-3 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 sm:right-6"
-                aria-label="Foto berikutnya"
-              >
-                <ChevronRight className="h-6 w-6" />
-              </button>
-            </>
-          )}
-
+      {/* Lightbox Fullscreen Responsif (Portal ke document.body) */}
+      {activePhoto &&
+        lightboxIdx !== null &&
+        createPortal(
           <div
-            className="animate-modal-in max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl bg-ink text-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col bg-black/95 text-white backdrop-blur-sm"
+            onClick={() => setLightboxIdx(null)}
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartXRef.current === null || filtered.length <= 1)
+                return;
+              const delta = e.changedTouches[0].clientX - touchStartXRef.current;
+              touchStartXRef.current = null;
+              if (Math.abs(delta) < 45) return;
+              if (delta < 0) {
+                setLightboxIdx((lightboxIdx + 1) % filtered.length);
+              } else {
+                setLightboxIdx(
+                  (lightboxIdx - 1 + filtered.length) % filtered.length
+                );
+              }
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Pratinjau foto galeri"
           >
-            <img
-              src={activePhoto.foto_url}
-              alt={activePhoto.judul}
-              className="max-h-[72vh] w-full bg-black object-contain"
-            />
-            <div className="p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-md bg-forest-700 px-2.5 py-0.5 text-xs font-semibold text-forest-50">
+            {/* Top Bar */}
+            <div
+              className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 sm:px-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-white/90">
+                  {lightboxIdx + 1} / {filtered.length}
+                </span>
+                <span className="rounded-full bg-forest-700/80 px-2.5 py-0.5 text-xs font-semibold text-white">
                   {activePhoto.kategori}
                 </span>
-                {activePhoto.tanggal && (
-                  <span className="font-mono text-xs text-forest-200/70">
-                    {formatTanggal(activePhoto.tanggal)}
-                  </span>
-                )}
               </div>
-              <h3 className="mt-2 font-serif text-lg font-semibold">
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(null)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+                aria-label="Tutup lightbox"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Middle Full-Fit Image Stage */}
+            <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-1 sm:px-16">
+              {filtered.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIdx(
+                        (lightboxIdx - 1 + filtered.length) % filtered.length
+                      );
+                    }}
+                    className="absolute left-2 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-black/80 sm:left-5 sm:h-11 sm:w-11"
+                    aria-label="Foto sebelumnya"
+                  >
+                    <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIdx((lightboxIdx + 1) % filtered.length);
+                    }}
+                    className="absolute right-2 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-black/80 sm:right-5 sm:h-11 sm:w-11"
+                    aria-label="Foto berikutnya"
+                  >
+                    <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </button>
+                </>
+              )}
+
+              <img
+                src={activePhoto.foto_url}
+                alt={activePhoto.judul}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-full max-w-full select-none rounded-lg object-contain shadow-2xl"
+              />
+            </div>
+
+            {/* Bottom Caption Bar */}
+            <div
+              className="shrink-0 px-4 py-3 text-center sm:px-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h3 className="mx-auto max-w-3xl font-serif text-sm font-semibold text-white sm:text-base">
                 {activePhoto.judul}
               </h3>
               {activePhoto.keterangan && (
-                <p className="mt-1 text-sm text-forest-100/80">
+                <p className="mx-auto mt-0.5 max-w-3xl line-clamp-2 text-xs text-white/75">
                   {activePhoto.keterangan}
                 </p>
               )}
+              {activePhoto.tanggal && (
+                <p className="mt-1 font-mono text-[11px] text-white/55">
+                  {formatTanggal(activePhoto.tanggal)}
+                </p>
+              )}
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

@@ -32,6 +32,7 @@ import {
   ArticleBody,
   estimateReadingMinutes,
   extractArticleHeadings,
+  extractArticleImages,
   stripArticleMarkup,
 } from '../../utils/articleContent';
 import { formatTanggal } from '../../utils/formatters';
@@ -99,11 +100,16 @@ export function BeritaDetailPage() {
   const allLightboxPhotos = useMemo(() => {
     const list: string[] = [];
     if (berita?.gambar_url) list.push(berita.gambar_url);
+    if (berita?.konten) {
+      for (const url of extractArticleImages(berita.konten)) {
+        if (!list.includes(url)) list.push(url);
+      }
+    }
     for (const url of galleryPhotos) {
       if (!list.includes(url)) list.push(url);
     }
     return list;
-  }, [berita?.gambar_url, galleryPhotos]);
+  }, [berita?.gambar_url, berita?.konten, galleryPhotos]);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -245,12 +251,15 @@ export function BeritaDetailPage() {
 
   return (
     <>
-      {/* Reading Progress Bar */}
-      <div
-        aria-hidden="true"
-        className="fixed left-0 top-0 z-50 h-1 bg-ochre-600 transition-all duration-150"
-        style={{ width: `${readProgress}%` }}
-      />
+      {/* Reading Progress Bar via Portal agar selalu menempel di puncak layar */}
+      {createPortal(
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed left-0 top-0 z-50 h-1 bg-ochre-600 transition-all duration-150"
+          style={{ width: `${readProgress}%` }}
+        />,
+        document.body
+      )}
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
@@ -411,7 +420,10 @@ export function BeritaDetailPage() {
 
             {/* Editorial Body */}
             <div className="mt-7">
-              <ArticleBody content={berita.konten} />
+              <ArticleBody
+                content={berita.konten}
+                onImageClick={openPhotoInLightbox}
+              />
             </div>
 
             {/* Galeri Dokumentasi Tambahan */}

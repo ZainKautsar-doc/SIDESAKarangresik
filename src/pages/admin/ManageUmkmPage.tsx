@@ -487,7 +487,7 @@ export function ManageUmkmPage() {
                     Dusun / Lokasi
                   </label>
                   <input
-                    placeholder="Dusun Karangresik Krajan"
+                    placeholder="contoh: Dusun Pangkalan / Gereba Kidul"
                     value={form.dusun}
                     onChange={(e) => setForm({ ...form, dusun: e.target.value })}
                     className="w-full rounded-xl border border-paper-line px-3 py-2 text-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15"

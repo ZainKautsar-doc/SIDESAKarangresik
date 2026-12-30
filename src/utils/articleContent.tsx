@@ -1,9 +1,25 @@
 import type { ReactNode } from 'react';
+import { ZoomIn } from 'lucide-react';
 import { slugify } from './slugify';
 
 export interface ArticleHeading {
   id: string;
   text: string;
+}
+
+/**
+ * Mengekstrak semua URL gambar sisipan (![caption](url)) dari isi artikel.
+ */
+export function extractArticleImages(content: string): string[] {
+  const urls: string[] = [];
+  const regex = /!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/g;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(content)) !== null) {
+    if (match[1] && !urls.includes(match[1])) {
+      urls.push(match[1]);
+    }
+  }
+  return urls;
 }
 
 /**
@@ -81,7 +97,13 @@ function renderInline(text: string): ReactNode[] {
  * Merender isi artikel berita bergaya editorial (mendukung subjudul ##, kutipan >,
  * daftar -, serta teks tebal/miring, sekaligus tetap rapi untuk teks polos biasa).
  */
-export function ArticleBody({ content }: { content: string }) {
+export function ArticleBody({
+  content,
+  onImageClick,
+}: {
+  content: string;
+  onImageClick?: (url: string) => void;
+}) {
   const blocks = content
     .split(/\n\s*\n/)
     .map((b) => b.trim())
@@ -98,14 +120,34 @@ export function ArticleBody({ content }: { content: string }) {
           const [, caption, src] = imgMatch;
           return (
             <figure key={index} className="my-6">
-              <div className="overflow-hidden rounded-2xl border border-paper-line bg-paper-warm">
-                <img
-                  src={src}
-                  alt={caption || 'Foto dokumentasi berita'}
-                  loading="lazy"
-                  className="max-h-[420px] w-full object-cover"
-                />
-              </div>
+              {onImageClick ? (
+                <button
+                  type="button"
+                  onClick={() => onImageClick(src)}
+                  className="group relative block w-full overflow-hidden rounded-2xl border border-paper-line bg-paper-warm text-left"
+                  aria-label={caption ? `Perbesar ${caption}` : 'Perbesar foto artikel'}
+                >
+                  <img
+                    src={src}
+                    alt={caption || 'Foto dokumentasi berita'}
+                    loading="lazy"
+                    className="max-h-[420px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+                  />
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-forest-900/75 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition-opacity group-hover:bg-forest-900/90">
+                    <ZoomIn className="h-3.5 w-3.5" />
+                    Lihat Penuh
+                  </span>
+                </button>
+              ) : (
+                <div className="overflow-hidden rounded-2xl border border-paper-line bg-paper-warm">
+                  <img
+                    src={src}
+                    alt={caption || 'Foto dokumentasi berita'}
+                    loading="lazy"
+                    className="max-h-[420px] w-full object-cover"
+                  />
+                </div>
+              )}
               {caption && (
                 <figcaption className="mt-2 text-center text-xs italic text-ink-subtle">
                   {caption}

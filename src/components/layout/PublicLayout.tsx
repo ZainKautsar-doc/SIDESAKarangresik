@@ -19,6 +19,7 @@ const moreNav = [
   { label: 'Agenda Desa', to: '/agenda', desc: 'Jadwal Posyandu, Musdes & kegiatan' },
   { label: 'Galeri Dokumentasi', to: '/galeri', desc: 'Arsip foto kegiatan & wilayah' },
   { label: 'Kontak & Darurat', to: '/kontak', desc: 'Nomor penting & layanan siaga' },
+  { label: 'Panduan Warga', to: '/panduan', desc: 'Cara pakai portal & unduh PDF' },
 ];
 
 const allNav = [
@@ -26,6 +27,7 @@ const allNav = [
   { label: 'Agenda', to: '/agenda' },
   { label: 'Galeri', to: '/galeri' },
   { label: 'Kontak', to: '/kontak' },
+  { label: 'Panduan', to: '/panduan' },
 ];
 
 export function PublicLayout() {
@@ -67,6 +69,15 @@ export function PublicLayout() {
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
 
   // Scroll ke anchor hash jika ada (misal /profil#apbdes)
   useEffect(() => {
