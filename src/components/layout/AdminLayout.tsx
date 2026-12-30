@@ -9,7 +9,6 @@ import {
   ImageIcon,
   LayoutDashboard,
   LogOut,
-  MapPin,
   Menu,
   Newspaper,
   Phone,
@@ -42,7 +41,6 @@ const navGroups = [
   {
     title: 'Data Pemerintahan',
     items: [
-      { label: 'Peta & Fasum', to: '/admin/peta', icon: MapPin },
       { label: 'Layanan Surat', to: '/admin/layanan', icon: FileText },
       { label: 'Kontak Penting', to: '/admin/kontak', icon: Phone },
       { label: 'Perangkat Desa', to: '/admin/perangkat', icon: Users },

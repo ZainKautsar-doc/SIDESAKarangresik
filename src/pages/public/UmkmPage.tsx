@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   Clock,
   MapPin,
@@ -14,6 +13,7 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 import { fetchPublicUmkm } from '../../lib/publicData';
 import type { Umkm } from '../../types/database';
 import { buildWhatsAppOrderUrl } from '../../utils/formatWhatsApp';
+import { buildGoogleMapsUrl } from '../../utils/parseCoordinates';
 
 const KATEGORI_OPTIONS = ['Semua', 'Kuliner', 'Kelontong', 'Jasa', 'Kerajinan'];
 
@@ -222,13 +222,15 @@ export function UmkmPage() {
                     Pesan via WhatsApp
                   </a>
                   {item.lat !== null && item.lng !== null && (
-                    <Link
-                      to={`/peta?lat=${item.lat}&lng=${item.lng}`}
+                    <a
+                      href={buildGoogleMapsUrl(item.lat, item.lng)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1 rounded-xl border border-paper-line bg-paper px-3 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-paper-warm"
                     >
                       <MapPin className="h-3.5 w-3.5 text-forest-700" />
-                      Peta
-                    </Link>
+                      Rute Maps
+                    </a>
                   )}
                 </div>
               </div>

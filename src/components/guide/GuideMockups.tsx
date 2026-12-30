@@ -55,13 +55,13 @@ const GUIDE_VISUALS: Record<GuideMockupId, GuideVisualMeta> = {
     ],
   },
   'warga-peta': {
-    title: 'Tampilan Asli Peta Interaktif Desa',
+    title: 'Tampilan Asli Peta Administrasi Desa',
     url: 'desakarangresik.web.id/peta',
     image: '/images/guide/warga-peta.jpg',
     highlights: [
-      'Filter titik Fasilitas Umum (pin biru/hijau) dan UMKM (pin kuning/oranye)',
-      'Klik pin peta atau daftar lokasi di kanan untuk memfokuskan tempat tujuan',
-      'Tautan langsung Rute Google Maps untuk navigasi dari HP warga',
+      'Peta Administrasi Desa Karangresik skala 1:20.000 dengan batas 7 kedusunan & 20 sarana',
+      'Dilengkapi tombol Zoom In/Out, Geser, dan Layar Penuh (Fullscreen) agar mudah dibaca di HP',
+      'Tersedia tombol Unduh Peta (HD) dan daftar lengkap sarana pendidikan, ibadah, & pemerintahan',
     ],
   },
   'warga-profil': {
@@ -95,13 +95,13 @@ const GUIDE_VISUALS: Record<GuideMockupId, GuideVisualMeta> = {
     ],
   },
   'admin-koordinat': {
-    title: 'Tampilan Asli Modul Peta & Fasilitas Umum',
-    url: 'desakarangresik.web.id/admin/peta',
-    image: '/images/guide/admin-koordinat.jpg',
+    title: 'Tampilan Asli Modul UMKM (Input Koordinat Maps)',
+    url: 'desakarangresik.web.id/admin/umkm',
+    image: '/images/guide/admin-umkm.jpg',
     highlights: [
-      'Daftar seluruh titik fasilitas umum desa yang tampil di peta publik',
-      'Klik Tambah / Edit untuk menempel koordinat Google Maps secara otomatis',
-      'Dapat difilter berdasarkan kategori fasilitas dan kedusunan',
+      'Buka Tambah / Edit UMKM untuk menempel koordinat Google Maps secara otomatis',
+      'Latitude dan Longitude otomatis terpisah tanpa perlu input manual satu per satu',
+      'Kartu UMKM yang memiliki koordinat otomatis menampilkan tombol Rute Maps di publik',
     ],
   },
   'admin-umkm': {

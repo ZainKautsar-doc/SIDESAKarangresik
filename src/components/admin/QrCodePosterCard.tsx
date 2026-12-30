@@ -20,9 +20,9 @@ const PRESETS = [
     subtitle: 'Scan untuk cek syarat & alur pengurusan surat desa',
   },
   {
-    label: 'Peta Interaktif',
+    label: 'Peta Administrasi Desa',
     path: '/peta',
-    subtitle: 'Scan untuk buka peta fasilitas umum & UMKM desa',
+    subtitle: 'Scan untuk melihat & mengunduh Peta Administrasi Desa Karangresik',
   },
 ];
 

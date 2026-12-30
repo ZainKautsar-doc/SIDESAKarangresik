@@ -5,7 +5,6 @@ import {
   Calendar,
   FileText,
   ImageIcon,
-  MapPin,
   Newspaper,
   Phone,
   Plus,
@@ -22,7 +21,6 @@ interface DashboardCounts {
   beritaDraft: number;
   agenda: number;
   galeri: number;
-  fasum: number;
   layanan: number;
   kontak: number;
   perangkat: number;
@@ -37,7 +35,6 @@ export function DashboardPage() {
     beritaDraft: 0,
     agenda: 0,
     galeri: 0,
-    fasum: 0,
     layanan: 0,
     kontak: 0,
     perangkat: 0,
@@ -58,7 +55,6 @@ export function DashboardPage() {
         beritaDraftRes,
         agendaRes,
         galeriRes,
-        fasumRes,
         layananRes,
         kontakRes,
         perangkatRes,
@@ -74,7 +70,6 @@ export function DashboardPage() {
           .eq('is_published', false),
         supabase.from('agenda').select('id', { count: 'exact', head: true }),
         supabase.from('galeri').select('id', { count: 'exact', head: true }),
-        supabase.from('fasum').select('id', { count: 'exact', head: true }),
         supabase.from('layanan_surat').select('id', { count: 'exact', head: true }),
         supabase.from('kontak_penting').select('id', { count: 'exact', head: true }),
         supabase.from('perangkat_desa').select('id', { count: 'exact', head: true }),
@@ -87,7 +82,6 @@ export function DashboardPage() {
         beritaDraft: beritaDraftRes.count ?? 0,
         agenda: agendaRes.count ?? 0,
         galeri: galeriRes.count ?? 0,
-        fasum: fasumRes.count ?? 0,
         layanan: layananRes.count ?? 0,
         kontak: kontakRes.count ?? 0,
         perangkat: perangkatRes.count ?? 0,
@@ -129,13 +123,6 @@ export function DashboardPage() {
       sub: 'Dokumentasi visual',
       to: '/admin/galeri',
       icon: ImageIcon,
-    },
-    {
-      label: 'Fasilitas Umum',
-      value: counts.fasum,
-      sub: 'Titik lokasi peta',
-      to: '/admin/peta',
-      icon: MapPin,
     },
     {
       label: 'Layanan Surat',

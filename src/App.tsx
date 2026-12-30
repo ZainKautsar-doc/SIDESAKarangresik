@@ -69,11 +69,6 @@ const ManageBeritaPage = lazy(() =>
     default: m.ManageBeritaPage,
   }))
 );
-const ManagePetaPage = lazy(() =>
-  import('./pages/admin/ManagePetaPage').then((m) => ({
-    default: m.ManagePetaPage,
-  }))
-);
 const ManageLayananPage = lazy(() =>
   import('./pages/admin/ManageLayananPage').then((m) => ({
     default: m.ManageLayananPage,
@@ -153,7 +148,6 @@ export default function App() {
                 <Route path="dashboard" element={<DashboardPage />} />
                 <Route path="umkm" element={<ManageUmkmPage />} />
                 <Route path="berita" element={<ManageBeritaPage />} />
-                <Route path="peta" element={<ManagePetaPage />} />
                 <Route path="layanan" element={<ManageLayananPage />} />
                 <Route path="perangkat" element={<ManagePerangkatPage />} />
                 <Route path="profil-desa" element={<ManageProfilDesaPage />} />

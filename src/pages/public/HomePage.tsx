@@ -24,7 +24,6 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import { MapViewer, type MapMarkerItem } from '../../components/common/MapViewer';
 import { Reveal } from '../../components/common/Reveal';
 import { CardSkeleton } from '../../components/common/Skeleton';
 import { VillageLogo } from '../../components/common/VillageLogo';
@@ -32,7 +31,6 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 import {
   fetchAllInfoDesa,
   fetchPublicAgenda,
-  fetchPublicFasum,
   fetchPublicLayanan,
   fetchPublicPerangkat,
   fetchPublicUmkm,
@@ -41,7 +39,6 @@ import {
 import type {
   Agenda,
   Berita,
-  Fasum,
   InfoApbdes,
   InfoDemografi,
   InfoIdentitas,
@@ -183,7 +180,7 @@ function getOfficeStatus(): {
 export function HomePage() {
   usePageMeta(
     'Beranda',
-    'Portal resmi Pemerintah Desa Karangresik — profil desa, layanan surat, peta interaktif, berita, dan katalog UMKM lokal.'
+    'Portal resmi Pemerintah Desa Karangresik — profil desa, layanan surat, peta administrasi desa, berita, dan katalog UMKM lokal.'
   );
 
   const navigate = useNavigate();
@@ -208,7 +205,6 @@ export function HomePage() {
   const [apbdes, setApbdes] = useState<InfoApbdes | null>(null);
   const [umkmList, setUmkmList] = useState<Umkm[]>([]);
   const [beritaList, setBeritaList] = useState<Berita[]>([]);
-  const [fasumList, setFasumList] = useState<Fasum[]>([]);
   const [layananList, setLayananList] = useState<LayananSurat[]>([]);
   const [perangkatList, setPerangkatList] = useState<PerangkatDesa[]>([]);
   const [agendaList, setAgendaList] = useState<Agenda[]>([]);
@@ -216,12 +212,11 @@ export function HomePage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [info, umkm, berita, fasum, layanan, perangkat, agenda] =
+      const [info, umkm, berita, layanan, perangkat, agenda] =
         await Promise.all([
           fetchAllInfoDesa(),
           fetchPublicUmkm(),
           fetchPublishedBerita(),
-          fetchPublicFasum(),
           fetchPublicLayanan(),
           fetchPublicPerangkat(),
           fetchPublicAgenda(),
@@ -244,7 +239,6 @@ export function HomePage() {
       setApbdes(info.apbdes);
       setUmkmList(umkm);
       setBeritaList(berita);
-      setFasumList(fasum);
       setLayananList(layanan);
       setPerangkatList(perangkat);
       setAgendaList(agenda);
@@ -328,50 +322,8 @@ export function HomePage() {
         })
       );
 
-    fasumList
-      .filter(
-        (f) =>
-          f.nama.toLowerCase().includes(q) ||
-          f.kategori.toLowerCase().includes(q)
-      )
-      .slice(0, 2)
-      .forEach((f) =>
-        results.push({
-          type: 'Peta',
-          title: f.nama,
-          subtitle: `${f.kategori} • ${f.dusun || 'Desa Karangresik'}`,
-          to: `/peta?lat=${f.lat}&lng=${f.lng}`,
-        })
-      );
-
     return results.slice(0, 7);
-  }, [searchQuery, layananList, umkmList, beritaList, agendaList, fasumList]);
-
-  const mapMarkers: MapMarkerItem[] = [
-    ...fasumList.map((f) => ({
-      id: f.id,
-      title: f.nama,
-      category: f.kategori,
-      description: f.alamat,
-      dusun: f.dusun,
-      lat: f.lat,
-      lng: f.lng,
-      type: 'fasum' as const,
-    })),
-    ...umkmList
-      .filter((u) => u.lat !== null && u.lng !== null)
-      .map((u) => ({
-        id: u.id,
-        title: u.nama_usaha,
-        category: u.kategori,
-        description: u.kisaran_harga,
-        dusun: u.dusun,
-        lat: u.lat as number,
-        lng: u.lng as number,
-        type: 'umkm' as const,
-        waUrl: buildWhatsAppOrderUrl(u.no_wa, u.nama_usaha),
-      })),
-  ];
+  }, [searchQuery, layananList, umkmList, beritaList, agendaList]);
 
   const officeStatus = useMemo(() => getOfficeStatus(), []);
   const featuredNews = beritaList[0] ?? null;
@@ -1302,26 +1254,44 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Peta Interaktif + Agenda Terdekat */}
+          {/* Peta Administrasi Desa + Agenda Terdekat */}
           <div className="mt-12 grid gap-6 lg:grid-cols-12">
             <div className="rounded-2xl border border-paper-line bg-paper/40 p-5 lg:col-span-8">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="font-serif text-xl font-semibold text-ink">
-                    Peta Fasilitas Umum &amp; UMKM
+                    Peta Administrasi Desa Karangresik
                   </h3>
                   <p className="text-xs text-ink-muted">
-                    Pin hijau: Fasilitas Umum • Pin kuning: UMKM warga
+                    Skala 1:20.000 &bull; Batas 7 kedusunan &amp; 20 sarana pendidikan, ibadah, dan pemerintahan
                   </p>
                 </div>
                 <Link
                   to="/peta"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-forest-700 hover:underline"
                 >
-                  Buka Peta Penuh &rarr;
+                  Lihat &amp; Zoom Peta Penuh &rarr;
                 </Link>
               </div>
-              <MapViewer markers={mapMarkers} heightClassName="h-[320px]" />
+              <Link
+                to="/peta"
+                className="group relative block overflow-hidden rounded-xl border border-paper-line bg-white"
+              >
+                <img
+                  src="/images/desa/peta-administrasi-karangresik.jpg"
+                  alt="Peta Administrasi Desa Karangresik"
+                  loading="lazy"
+                  className="h-[320px] w-full object-cover object-center transition duration-300 group-hover:scale-[1.02]"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-950/75 via-slate-950/30 to-transparent px-4 py-3 text-white">
+                  <span className="text-xs font-medium">
+                    Klik untuk memperbesar, geser detail wilayah, atau mengunduh peta HD
+                  </span>
+                  <span className="shrink-0 rounded-lg bg-white/20 px-2.5 py-1 text-xs font-semibold backdrop-blur-sm">
+                    Buka Peta &rarr;
+                  </span>
+                </div>
+              </Link>
             </div>
 
             <div className="flex flex-col justify-between gap-4 rounded-2xl border border-paper-line bg-paper/40 p-5 lg:col-span-4">
@@ -1479,7 +1449,7 @@ export function HomePage() {
                 'Informasi syarat surat selalu terbaru & jelas',
                 'Transparansi APBDes & demografi terbuka untuk warga',
                 'Katalog UMKM langsung terhubung ke WhatsApp pemilik',
-                'Peta interaktif Fasum & UMKM terintegrasi Google Maps',
+                'Peta Administrasi Desa Karangresik lengkap & dapat diunduh HD',
               ].map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />

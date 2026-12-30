@@ -76,15 +76,16 @@ const CITIZEN_GUIDE_SECTIONS: CitizenGuideSection[] = [
   },
   {
     id: 'peta-desa',
-    title: '4. Menggunakan Peta Interaktif & Rute Google Maps',
-    summary: 'Cari lokasi Kantor Desa, sekolah, masjid, posyandu, hingga lapak UMKM.',
+    title: '4. Melihat & Mengunduh Peta Administrasi Desa',
+    summary: 'Pelajari batas 7 kedusunan dan 20 lokasi sarana pendidikan, peribadatan, serta pemerintahan.',
     icon: MapPin,
     mockupId: 'warga-peta',
     pageLink: { label: 'Buka Peta Desa', to: '/peta' },
     steps: [
-      'Buka menu Peta. Pilih filter di bagian atas (nomor ①) untuk menampilkan semua titik, khusus Fasilitas Umum (pin hijau), atau khusus UMKM (pin oranye).',
-      'Klik salah satu pin pada peta (nomor ②) untuk melihat nama tempat, kategori, dusun, dan alamat singkat.',
-      'Klik tombol "Rute Google Maps" di dalam kotak popup (nomor ③) untuk membuka petunjuk arah langsung di aplikasi Google Maps HP Anda.',
+      'Buka menu Peta pada navigasi atas untuk melihat Peta Administrasi Desa Karangresik (Skala 1:20.000).',
+      'Gunakan tombol Zoom In (+) / Zoom Out (-) atau klik gambar peta untuk membukanya dalam mode Layar Penuh (Fullscreen) dan menggeser detail wilayah.',
+      'Klik tombol "Unduh Peta (HD)" di kanan atas jika ingin menyimpan atau mencetak peta resolusi tinggi.',
+      'Gulir ke bawah peta untuk melihat daftar 7 Kedusunan serta legenda 20 sarana pendidikan, peribadatan, dan pemerintahan.',
     ],
   },
   {
